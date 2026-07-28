@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="waliapi.xiaofuge.cn.infrastructure.dao.IApiKeyDao">
+
+    <resultMap id="ApiKeyMap" type="waliapi.xiaofuge.cn.infrastructure.dao.po.ApiKeyPO">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="key" property="key"/>
+        <result column="status" property="status"/>
+        <result column="allowed_models" property="allowedModels"/>
+        <result column="allowed_channels" property="allowedChannels"/>
+        <result column="quota_limit" property="quotaLimit"/>
+        <result column="quota_used" property="quotaUsed"/>
+        <result column="expires_at" property="expiresAt"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="allColumns">
+        id, name, `key`, status, allowed_models, allowed_channels,
+        quota_limit, quota_used, expires_at, created_at, updated_at
+    </sql>
+
+    <select id="getAllApiKeys" resultMap="ApiKeyMap">
+        SELECT <include refid="allColumns"/>
+        FROM api_keys
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="getApiKeyById" parameterType="java.lang.String" resultMap="ApiKeyMap">
+        SELECT <include refid="allColumns"/>
+        FROM api_keys
+        WHERE id = #{id}
+    </select>
+
+    <select id="getApiKeyByKey" parameterType="java.lang.String" resultMap="ApiKeyMap">
+        SELECT <include refid="allColumns"/>
+        FROM api_keys
+        WHERE `key` = #{key} AND status = 1
+        LIMIT 1
+    </select>
+
+    <insert id="insertApiKey" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.ApiKeyPO">
+        INSERT INTO api_keys (id, name, `key`, status, allowed_models, allowed_channels,
+                              quota_limit, quota_used, expires_at, created_at, updated_at)
+        VALUES (#{id}, #{name}, #{key}, #{status}, #{allowedModels}, #{allowedChannels},
+                #{quotaLimit}, #{quotaUsed}, #{expiresAt}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <update id="updateApiKey" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.ApiKeyPO">
+        UPDATE api_keys
+        SET name             = #{name},
+            `key`            = #{key},
+            status           = #{status},
+            allowed_models   = #{allowedModels},
+            allowed_channels = #{allowedChannels},
+            quota_limit      = #{quotaLimit},
+            quota_used       = #{quotaUsed},
+            expires_at       = #{expiresAt},
+            updated_at       = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteApiKey" parameterType="java.lang.String">
+        DELETE FROM api_keys WHERE id = #{id}
+    </delete>
+
+    <update id="incrementQuotaUsed">
+        UPDATE api_keys
+        SET quota_used = quota_used + #{delta},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+</mapper>

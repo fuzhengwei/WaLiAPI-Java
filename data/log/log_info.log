@@ -1,0 +1,501 @@
+26-07-28.09:20:47.209 [main            ] INFO  Application            - Starting Application v1.0.0-SNAPSHOT using Java 17.0.9 with PID 95795 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/waliapi-app.jar started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java)
+26-07-28.09:20:47.210 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-28.09:20:48.525 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port 8777 (http)
+26-07-28.09:20:48.537 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8777"]
+26-07-28.09:20:48.538 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-07-28.09:20:48.538 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/10.1.36]
+26-07-28.09:20:48.576 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-07-28.09:20:48.577 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1332 ms
+26-07-28.09:20:49.063 [main            ] WARN  AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'gatewayController' defined in URL [jar:nested:/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/waliapi-app.jar/!BOOT-INF/lib/waliapi-trigger-1.0.0-SNAPSHOT.jar!/waliapi/xiaofuge/cn/trigger/http/gateway/GatewayController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'proxyServiceCase' defined in URL [jar:nested:/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/waliapi-app.jar/!BOOT-INF/lib/waliapi-case-1.0.0-SNAPSHOT.jar!/waliapi/xiaofuge/cn/cases/gateway/ProxyServiceCase.class]: Unsatisfied dependency expressed through constructor parameter 2: No qualifying bean of type 'waliapi.xiaofuge.cn.domain.security.service.SecurityScanner' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+26-07-28.09:20:49.065 [main            ] INFO  StandardService        - Stopping service [Tomcat]
+26-07-28.09:20:49.075 [main            ] INFO  ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+26-07-28.09:20:49.089 [main            ] ERROR LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Parameter 2 of constructor in waliapi.xiaofuge.cn.cases.gateway.ProxyServiceCase required a bean of type 'waliapi.xiaofuge.cn.domain.security.service.SecurityScanner' that could not be found.
+
+
+Action:
+
+Consider defining a bean of type 'waliapi.xiaofuge.cn.domain.security.service.SecurityScanner' in your configuration.
+
+26-07-28.09:22:45.481 [main            ] INFO  Application            - Starting Application v1.0.0-SNAPSHOT using Java 17.0.9 with PID 96120 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/waliapi-app.jar started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java)
+26-07-28.09:22:45.482 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-28.09:22:46.684 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port 8777 (http)
+26-07-28.09:22:46.698 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8777"]
+26-07-28.09:22:46.699 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-07-28.09:22:46.699 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/10.1.36]
+26-07-28.09:22:46.742 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-07-28.09:22:46.742 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1225 ms
+26-07-28.09:22:47.290 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-07-28.09:22:47.546 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8777"]
+26-07-28.09:22:47.565 [main            ] INFO  TomcatWebServer        - Tomcat started on port 8777 (http) with context path '/'
+26-07-28.09:22:47.607 [main            ] INFO  Application            - Started Application in 2.538 seconds (process running for 2.966)
+26-07-28.09:23:39.975 [SpringApplicationShutdownHook] INFO  GracefulShutdown       - Commencing graceful shutdown. Waiting for active requests to complete
+26-07-28.09:23:39.985 [tomcat-shutdown ] INFO  GracefulShutdown       - Graceful shutdown complete
+26-07-28.10:14:38.994 [main            ] INFO  Application            - Starting Application v1.0.0-SNAPSHOT using Java 17.0.9 with PID 97693 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/waliapi-app.jar started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java)
+26-07-28.10:14:38.995 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-28.10:14:40.314 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port 8777 (http)
+26-07-28.10:14:40.329 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8777"]
+26-07-28.10:14:40.330 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-07-28.10:14:40.330 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/10.1.36]
+26-07-28.10:14:40.370 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-07-28.10:14:40.370 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1329 ms
+26-07-28.10:14:40.968 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-07-28.10:14:41.295 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8777"]
+26-07-28.10:14:41.314 [main            ] INFO  TomcatWebServer        - Tomcat started on port 8777 (http) with context path '/'
+26-07-28.10:14:41.328 [main            ] INFO  Application            - Started Application in 2.787 seconds (process running for 3.314)
+26-07-28.10:14:41.934 [http-nio-8777-exec-1] INFO  [/]                    - Initializing Spring DispatcherServlet 'dispatcherServlet'
+26-07-28.10:14:41.934 [http-nio-8777-exec-1] INFO  DispatcherServlet      - Initializing Servlet 'dispatcherServlet'
+26-07-28.10:14:41.936 [http-nio-8777-exec-1] INFO  DispatcherServlet      - Completed initialization in 1 ms
+26-07-28.10:15:04.087 [http-nio-8777-exec-3] INFO  HikariDataSource       - WaLiAPI_HikariCP - Starting...
+26-07-28.10:15:09.192 [http-nio-8777-exec-3] ERROR [dispatcherServlet]    - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.mybatis.spring.MyBatisSystemException: 
+### Error querying database.  Cause: org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection
+### The error may exist in class path resource [mybatis/mapper/channel_mapper.xml]
+### The error may involve waliapi.xiaofuge.cn.infrastructure.dao.IChannelDao.getAllChannels
+### The error occurred while executing a query
+### Cause: org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection] with root cause
+java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:672)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:554)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:602)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:633)
+	at com.mysql.cj.protocol.StandardSocketFactory.connect(StandardSocketFactory.java:156)
+	at com.mysql.cj.protocol.a.NativeSocketConnection.connect(NativeSocketConnection.java:63)
+	at com.mysql.cj.NativeSession.connect(NativeSession.java:120)
+	at com.mysql.cj.jdbc.ConnectionImpl.connectWithRetries(ConnectionImpl.java:843)
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:824)
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:449)
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:242)
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:198)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:137)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:360)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:202)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:461)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:550)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:98)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:111)
+	at org.springframework.jdbc.datasource.DataSourceUtils.fetchConnection(DataSourceUtils.java:160)
+	at org.springframework.jdbc.datasource.DataSourceUtils.doGetConnection(DataSourceUtils.java:118)
+	at org.springframework.jdbc.datasource.DataSourceUtils.getConnection(DataSourceUtils.java:81)
+	at org.mybatis.spring.transaction.SpringManagedTransaction.openConnection(SpringManagedTransaction.java:77)
+	at org.mybatis.spring.transaction.SpringManagedTransaction.getConnection(SpringManagedTransaction.java:64)
+	at org.apache.ibatis.executor.BaseExecutor.getConnection(BaseExecutor.java:348)
+	at org.apache.ibatis.executor.ReuseExecutor.prepareStatement(ReuseExecutor.java:91)
+	at org.apache.ibatis.executor.ReuseExecutor.doQuery(ReuseExecutor.java:61)
+	at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:336)
+	at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:158)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:110)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:90)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:154)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:147)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:142)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:333)
+	at jdk.proxy2/jdk.proxy2.$Proxy81.selectList(Unknown Source)
+	at org.mybatis.spring.SqlSessionTemplate.selectList(SqlSessionTemplate.java:194)
+	at org.apache.ibatis.binding.MapperMethod.executeForMany(MapperMethod.java:147)
+	at org.apache.ibatis.binding.MapperMethod.execute(MapperMethod.java:80)
+	at org.apache.ibatis.binding.MapperProxy$PlainMethodInvoker.invoke(MapperProxy.java:141)
+	at org.apache.ibatis.binding.MapperProxy.invoke(MapperProxy.java:86)
+	at jdk.proxy2/jdk.proxy2.$Proxy83.getAllChannels(Unknown Source)
+	at waliapi.xiaofuge.cn.infrastructure.adapter.repository.ChannelRepositoryImpl.getAllChannels(ChannelRepositoryImpl.java:36)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:727)
+	at waliapi.xiaofuge.cn.infrastructure.adapter.repository.ChannelRepositoryImpl$$SpringCGLIB$$0.getAllChannels(<generated>)
+	at waliapi.xiaofuge.cn.cases.channel.ChannelServiceCase.listChannels(ChannelServiceCase.java:30)
+	at waliapi.xiaofuge.cn.trigger.http.admin.ChannelController.list(ChannelController.java:29)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:257)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:190)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:986)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:891)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1088)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:978)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at waliapi.xiaofuge.cn.trigger.filter.ApiKeyAuthFilter.doFilter(ApiKeyAuthFilter.java:61)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1743)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+26-07-28.10:15:09.290 [http-nio-8777-exec-6] INFO  HikariDataSource       - WaLiAPI_HikariCP - Starting...
+26-07-28.10:15:14.307 [http-nio-8777-exec-6] ERROR [dispatcherServlet]    - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.mybatis.spring.MyBatisSystemException: 
+### Error querying database.  Cause: org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection
+### The error may exist in class path resource [mybatis/mapper/apikey_mapper.xml]
+### The error may involve waliapi.xiaofuge.cn.infrastructure.dao.IApiKeyDao.getAllApiKeys
+### The error occurred while executing a query
+### Cause: org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection] with root cause
+java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:672)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:554)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:602)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:633)
+	at com.mysql.cj.protocol.StandardSocketFactory.connect(StandardSocketFactory.java:156)
+	at com.mysql.cj.protocol.a.NativeSocketConnection.connect(NativeSocketConnection.java:63)
+	at com.mysql.cj.NativeSession.connect(NativeSession.java:120)
+	at com.mysql.cj.jdbc.ConnectionImpl.connectWithRetries(ConnectionImpl.java:843)
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:824)
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:449)
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:242)
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:198)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:137)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:360)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:202)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:461)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:550)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:98)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:111)
+	at org.springframework.jdbc.datasource.DataSourceUtils.fetchConnection(DataSourceUtils.java:160)
+	at org.springframework.jdbc.datasource.DataSourceUtils.doGetConnection(DataSourceUtils.java:118)
+	at org.springframework.jdbc.datasource.DataSourceUtils.getConnection(DataSourceUtils.java:81)
+	at org.mybatis.spring.transaction.SpringManagedTransaction.openConnection(SpringManagedTransaction.java:77)
+	at org.mybatis.spring.transaction.SpringManagedTransaction.getConnection(SpringManagedTransaction.java:64)
+	at org.apache.ibatis.executor.BaseExecutor.getConnection(BaseExecutor.java:348)
+	at org.apache.ibatis.executor.ReuseExecutor.prepareStatement(ReuseExecutor.java:91)
+	at org.apache.ibatis.executor.ReuseExecutor.doQuery(ReuseExecutor.java:61)
+	at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:336)
+	at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:158)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:110)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:90)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:154)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:147)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:142)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:333)
+	at jdk.proxy2/jdk.proxy2.$Proxy81.selectList(Unknown Source)
+	at org.mybatis.spring.SqlSessionTemplate.selectList(SqlSessionTemplate.java:194)
+	at org.apache.ibatis.binding.MapperMethod.executeForMany(MapperMethod.java:147)
+	at org.apache.ibatis.binding.MapperMethod.execute(MapperMethod.java:80)
+	at org.apache.ibatis.binding.MapperProxy$PlainMethodInvoker.invoke(MapperProxy.java:141)
+	at org.apache.ibatis.binding.MapperProxy.invoke(MapperProxy.java:86)
+	at jdk.proxy2/jdk.proxy2.$Proxy84.getAllApiKeys(Unknown Source)
+	at waliapi.xiaofuge.cn.infrastructure.adapter.repository.ChannelRepositoryImpl.getAllApiKeys(ChannelRepositoryImpl.java:82)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:727)
+	at waliapi.xiaofuge.cn.infrastructure.adapter.repository.ChannelRepositoryImpl$$SpringCGLIB$$0.getAllApiKeys(<generated>)
+	at waliapi.xiaofuge.cn.cases.channel.ChannelServiceCase.listApiKeys(ChannelServiceCase.java:73)
+	at waliapi.xiaofuge.cn.trigger.http.admin.ApiKeyController.list(ApiKeyController.java:29)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:257)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:190)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:986)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:891)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1088)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:978)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at waliapi.xiaofuge.cn.trigger.filter.ApiKeyAuthFilter.doFilter(ApiKeyAuthFilter.java:61)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1743)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+26-07-28.10:15:21.761 [SpringApplicationShutdownHook] INFO  GracefulShutdown       - Commencing graceful shutdown. Waiting for active requests to complete
+26-07-28.10:15:21.768 [tomcat-shutdown ] INFO  GracefulShutdown       - Graceful shutdown complete
+26-07-28.10:18:27.838 [main            ] INFO  Application            - Starting Application v1.0.0-SNAPSHOT using Java 17.0.9 with PID 97923 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/waliapi-app.jar started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java)
+26-07-28.10:18:27.840 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-28.10:18:29.237 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port 8777 (http)
+26-07-28.10:18:29.251 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8777"]
+26-07-28.10:18:29.252 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-07-28.10:18:29.252 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/10.1.36]
+26-07-28.10:18:29.290 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-07-28.10:18:29.291 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1417 ms
+26-07-28.10:18:29.827 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-07-28.10:18:30.095 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8777"]
+26-07-28.10:18:30.118 [main            ] INFO  TomcatWebServer        - Tomcat started on port 8777 (http) with context path '/'
+26-07-28.10:18:30.133 [main            ] INFO  Application            - Started Application in 2.732 seconds (process running for 3.237)
+26-07-28.10:18:31.022 [http-nio-8777-exec-1] INFO  [/]                    - Initializing Spring DispatcherServlet 'dispatcherServlet'
+26-07-28.10:18:31.022 [http-nio-8777-exec-1] INFO  DispatcherServlet      - Initializing Servlet 'dispatcherServlet'
+26-07-28.10:18:31.023 [http-nio-8777-exec-1] INFO  DispatcherServlet      - Completed initialization in 1 ms
+26-07-28.10:18:48.132 [http-nio-8777-exec-3] INFO  HikariDataSource       - WaLiAPI_HikariCP - Starting...
+26-07-28.10:18:48.302 [http-nio-8777-exec-3] INFO  HikariPool             - WaLiAPI_HikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@5cc2480a
+26-07-28.10:18:48.303 [http-nio-8777-exec-3] INFO  HikariDataSource       - WaLiAPI_HikariCP - Start completed.
+26-07-28.10:18:48.762 [http-nio-8777-exec-9] ERROR [dispatcherServlet]    - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.jdbc.BadSqlGrammarException: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: Unknown column 'name' in 'field list'
+### The error may exist in class path resource [mybatis/mapper/agent_mapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT           id, agent_id, name, agent_name, agent_desc, app_name, system_prompt, description,         model, config_json, tools, metadata, enabled, created_at, updated_at               FROM agent_configs         ORDER BY created_at DESC
+### Cause: java.sql.SQLSyntaxErrorException: Unknown column 'name' in 'field list'
+; bad SQL grammar []] with root cause
+java.sql.SQLSyntaxErrorException: Unknown column 'name' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:120)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:953)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:371)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.query(PreparedStatementHandler.java:65)
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.query(RoutingStatementHandler.java:80)
+	at org.apache.ibatis.executor.ReuseExecutor.doQuery(ReuseExecutor.java:62)
+	at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:336)
+	at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:158)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:110)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:90)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:154)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:147)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:142)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:333)
+	at jdk.proxy2/jdk.proxy2.$Proxy81.selectList(Unknown Source)
+	at org.mybatis.spring.SqlSessionTemplate.selectList(SqlSessionTemplate.java:194)
+	at org.apache.ibatis.binding.MapperMethod.executeForMany(MapperMethod.java:147)
+	at org.apache.ibatis.binding.MapperMethod.execute(MapperMethod.java:80)
+	at org.apache.ibatis.binding.MapperProxy$PlainMethodInvoker.invoke(MapperProxy.java:141)
+	at org.apache.ibatis.binding.MapperProxy.invoke(MapperProxy.java:86)
+	at jdk.proxy2/jdk.proxy2.$Proxy82.getAllAgents(Unknown Source)
+	at waliapi.xiaofuge.cn.infrastructure.adapter.repository.AgentRepositoryImpl.getAllAgents(AgentRepositoryImpl.java:29)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:727)
+	at waliapi.xiaofuge.cn.infrastructure.adapter.repository.AgentRepositoryImpl$$SpringCGLIB$$0.getAllAgents(<generated>)
+	at waliapi.xiaofuge.cn.cases.agent.AgentServiceCase.listAgents(AgentServiceCase.java:39)
+	at waliapi.xiaofuge.cn.trigger.http.admin.AgentController.list(AgentController.java:29)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:257)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:190)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:986)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:891)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1088)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:978)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at waliapi.xiaofuge.cn.trigger.filter.ApiKeyAuthFilter.doFilter(ApiKeyAuthFilter.java:61)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1743)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+26-07-28.10:18:56.882 [SpringApplicationShutdownHook] INFO  GracefulShutdown       - Commencing graceful shutdown. Waiting for active requests to complete
+26-07-28.10:18:56.889 [tomcat-shutdown ] INFO  GracefulShutdown       - Graceful shutdown complete
+26-07-28.10:18:56.892 [SpringApplicationShutdownHook] INFO  HikariDataSource       - WaLiAPI_HikariCP - Shutdown initiated...
+26-07-28.10:18:56.899 [SpringApplicationShutdownHook] INFO  HikariDataSource       - WaLiAPI_HikariCP - Shutdown completed.
+26-07-28.10:20:43.831 [main            ] INFO  Application            - Starting Application v1.0.0-SNAPSHOT using Java 17.0.9 with PID 98159 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/waliapi-app.jar started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java)
+26-07-28.10:20:43.832 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-28.10:20:45.237 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port 8777 (http)
+26-07-28.10:20:45.259 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8777"]
+26-07-28.10:20:45.261 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-07-28.10:20:45.261 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/10.1.36]
+26-07-28.10:20:45.311 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-07-28.10:20:45.312 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1431 ms
+26-07-28.10:20:45.917 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-07-28.10:20:46.215 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8777"]
+26-07-28.10:20:46.234 [main            ] INFO  TomcatWebServer        - Tomcat started on port 8777 (http) with context path '/'
+26-07-28.10:20:46.250 [main            ] INFO  Application            - Started Application in 2.88 seconds (process running for 3.451)
+26-07-28.10:20:46.897 [http-nio-8777-exec-1] INFO  [/]                    - Initializing Spring DispatcherServlet 'dispatcherServlet'
+26-07-28.10:20:46.897 [http-nio-8777-exec-1] INFO  DispatcherServlet      - Initializing Servlet 'dispatcherServlet'
+26-07-28.10:20:46.898 [http-nio-8777-exec-1] INFO  DispatcherServlet      - Completed initialization in 1 ms
+26-07-28.10:21:06.731 [SpringApplicationShutdownHook] INFO  GracefulShutdown       - Commencing graceful shutdown. Waiting for active requests to complete
+26-07-28.10:21:06.741 [tomcat-shutdown ] INFO  GracefulShutdown       - Graceful shutdown complete
+26-07-28.10:21:20.279 [main            ] INFO  Application            - Starting Application v1.0.0-SNAPSHOT using Java 17.0.9 with PID 98213 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/waliapi-app.jar started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java)
+26-07-28.10:21:20.280 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-28.10:21:21.633 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port 8777 (http)
+26-07-28.10:21:21.647 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8777"]
+26-07-28.10:21:21.648 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-07-28.10:21:21.648 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/10.1.36]
+26-07-28.10:21:21.696 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-07-28.10:21:21.696 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1380 ms
+26-07-28.10:21:22.246 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-07-28.10:21:22.521 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8777"]
+26-07-28.10:21:22.539 [main            ] INFO  TomcatWebServer        - Tomcat started on port 8777 (http) with context path '/'
+26-07-28.10:21:22.552 [main            ] INFO  Application            - Started Application in 2.688 seconds (process running for 3.105)
+26-07-28.10:21:24.497 [http-nio-8777-exec-1] INFO  [/]                    - Initializing Spring DispatcherServlet 'dispatcherServlet'
+26-07-28.10:21:24.497 [http-nio-8777-exec-1] INFO  DispatcherServlet      - Initializing Servlet 'dispatcherServlet'
+26-07-28.10:21:24.498 [http-nio-8777-exec-1] INFO  DispatcherServlet      - Completed initialization in 0 ms
+26-07-28.10:21:24.566 [http-nio-8777-exec-2] INFO  HikariDataSource       - WaLiAPI_HikariCP - Starting...
+26-07-28.10:21:24.736 [http-nio-8777-exec-2] INFO  HikariPool             - WaLiAPI_HikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@5b1c6bc5
+26-07-28.10:21:24.738 [http-nio-8777-exec-2] INFO  HikariDataSource       - WaLiAPI_HikariCP - Start completed.
+26-07-28.10:25:17.973 [SpringApplicationShutdownHook] INFO  GracefulShutdown       - Commencing graceful shutdown. Waiting for active requests to complete
+26-07-28.10:25:17.980 [tomcat-shutdown ] INFO  GracefulShutdown       - Graceful shutdown complete
+26-07-28.10:25:17.983 [SpringApplicationShutdownHook] INFO  HikariDataSource       - WaLiAPI_HikariCP - Shutdown initiated...
+26-07-28.10:25:17.992 [SpringApplicationShutdownHook] INFO  HikariDataSource       - WaLiAPI_HikariCP - Shutdown completed.
+26-07-28.10:25:24.331 [main            ] INFO  Application            - Starting Application v1.0.0-SNAPSHOT using Java 17.0.9 with PID 98394 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/waliapi-app.jar started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java)
+26-07-28.10:25:24.332 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-28.10:25:25.669 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port 8777 (http)
+26-07-28.10:25:25.682 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8777"]
+26-07-28.10:25:25.683 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-07-28.10:25:25.683 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/10.1.36]
+26-07-28.10:25:25.723 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-07-28.10:25:25.724 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1342 ms
+26-07-28.10:25:26.243 [main            ] INFO  WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+26-07-28.10:25:26.262 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-07-28.10:25:26.542 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8777"]
+26-07-28.10:25:26.560 [main            ] INFO  TomcatWebServer        - Tomcat started on port 8777 (http) with context path '/'
+26-07-28.10:25:26.572 [main            ] INFO  Application            - Started Application in 2.663 seconds (process running for 3.069)
+26-07-28.10:25:28.585 [http-nio-8777-exec-1] INFO  [/]                    - Initializing Spring DispatcherServlet 'dispatcherServlet'
+26-07-28.10:25:28.586 [http-nio-8777-exec-1] INFO  DispatcherServlet      - Initializing Servlet 'dispatcherServlet'
+26-07-28.10:25:28.587 [http-nio-8777-exec-1] INFO  DispatcherServlet      - Completed initialization in 1 ms
+26-07-28.10:25:28.681 [http-nio-8777-exec-3] INFO  HikariDataSource       - WaLiAPI_HikariCP - Starting...
+26-07-28.10:25:28.851 [http-nio-8777-exec-3] INFO  HikariPool             - WaLiAPI_HikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@5fbb1a70
+26-07-28.10:25:28.853 [http-nio-8777-exec-3] INFO  HikariDataSource       - WaLiAPI_HikariCP - Start completed.

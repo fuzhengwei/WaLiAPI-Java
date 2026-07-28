@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="waliapi.xiaofuge.cn.infrastructure.dao.ILogDao">
+
+    <resultMap id="RequestLogMap" type="waliapi.xiaofuge.cn.infrastructure.dao.po.RequestLogPO">
+        <id column="id" property="id"/>
+        <result column="api_key_id" property="apiKeyId"/>
+        <result column="api_key_name" property="apiKeyName"/>
+        <result column="channel_id" property="channelId"/>
+        <result column="channel_name" property="channelName"/>
+        <result column="model" property="model"/>
+        <result column="upstream_model" property="upstreamModel"/>
+        <result column="protocol_type" property="protocolType"/>
+        <result column="stream" property="stream"/>
+        <result column="status_code" property="statusCode"/>
+        <result column="prompt_tokens" property="promptTokens"/>
+        <result column="completion_tokens" property="completionTokens"/>
+        <result column="total_tokens" property="totalTokens"/>
+        <result column="duration_ms" property="durationMs"/>
+        <result column="risk_level" property="riskLevel"/>
+        <result column="client_ip" property="clientIp"/>
+        <result column="error_message" property="errorMessage"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <sql id="allColumns">
+        id, api_key_id, api_key_name, channel_id, channel_name, model, upstream_model,
+        protocol_type, stream, status_code, prompt_tokens, completion_tokens, total_tokens,
+        duration_ms, risk_level, client_ip, error_message, created_at
+    </sql>
+
+    <insert id="insertLog" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.RequestLogPO">
+        INSERT INTO request_logs (id, api_key_id, api_key_name, channel_id, channel_name,
+                                  model, upstream_model, protocol_type, stream, status_code,
+                                  prompt_tokens, completion_tokens, total_tokens, duration_ms,
+                                  risk_level, client_ip, error_message, created_at)
+        VALUES (#{id}, #{apiKeyId}, #{apiKeyName}, #{channelId}, #{channelName},
+                #{model}, #{upstreamModel}, #{protocolType}, #{stream}, #{statusCode},
+                #{promptTokens}, #{completionTokens}, #{totalTokens}, #{durationMs},
+                #{riskLevel}, #{clientIp}, #{errorMessage}, #{createdAt})
+    </insert>
+
+    <select id="getLogById" parameterType="java.lang.String" resultMap="RequestLogMap">
+        SELECT <include refid="allColumns"/>
+        FROM request_logs
+        WHERE id = #{id}
+    </select>
+
+    <select id="queryLogs" resultMap="RequestLogMap">
+        SELECT <include refid="allColumns"/>
+        FROM request_logs
+        <where>
+            <if test="apiKeyId != null and apiKeyId != ''">
+                AND api_key_id = #{apiKeyId}
+            </if>
+            <if test="channelId != null and channelId != ''">
+                AND channel_id = #{channelId}
+            </if>
+            <if test="model != null and model != ''">
+                AND model = #{model}
+            </if>
+            <if test="riskLevel != null and riskLevel != ''">
+                AND risk_level = #{riskLevel}
+            </if>
+            <if test="startTime != null and startTime != ''">
+                AND created_at &gt;= #{startTime}
+            </if>
+            <if test="endTime != null and endTime != ''">
+                AND created_at &lt;= #{endTime}
+            </if>
+        </where>
+        ORDER BY created_at DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countLogs" resultType="int">
+        SELECT COUNT(*)
+        FROM request_logs
+        <where>
+            <if test="apiKeyId != null and apiKeyId != ''">
+                AND api_key_id = #{apiKeyId}
+            </if>
+            <if test="channelId != null and channelId != ''">
+                AND channel_id = #{channelId}
+            </if>
+            <if test="model != null and model != ''">
+                AND model = #{model}
+            </if>
+            <if test="riskLevel != null and riskLevel != ''">
+                AND risk_level = #{riskLevel}
+            </if>
+            <if test="startTime != null and startTime != ''">
+                AND created_at &gt;= #{startTime}
+            </if>
+            <if test="endTime != null and endTime != ''">
+                AND created_at &lt;= #{endTime}
+            </if>
+        </where>
+    </select>
+
+    <select id="getLogStats" resultType="java.util.Map">
+        SELECT
+            COUNT(*) AS totalRequests,
+            COALESCE(SUM(total_tokens), 0) AS totalTokens,
+            SUM(CASE WHEN status_code &gt;= 400 THEN 1 ELSE 0 END) AS totalErrors,
+            COALESCE(AVG(duration_ms), 0) AS avgDurationMs
+        FROM request_logs
+    </select>
+
+    <select id="getDashboardStats" resultType="java.util.Map">
+        SELECT
+            (SELECT COUNT(*) FROM request_logs) AS totalRequests,
+            (SELECT COALESCE(SUM(total_tokens), 0) FROM request_logs) AS totalTokens,
+            (SELECT COUNT(*) FROM request_logs WHERE status_code &gt;= 400) AS totalErrors,
+            (SELECT COALESCE(AVG(duration_ms), 0) FROM request_logs) AS avgDurationMs,
+            (SELECT COUNT(*) FROM channels WHERE status = 1) AS activeChannels,
+            (SELECT COUNT(*) FROM api_keys WHERE status = 1) AS activeApiKeys
+    </select>
+
+</mapper>

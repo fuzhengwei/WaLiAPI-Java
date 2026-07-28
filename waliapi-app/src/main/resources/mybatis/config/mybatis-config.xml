@@ -3,7 +3,21 @@
         PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-config.dtd">
 <configuration>
-    <!-- 暂时未使用 文档：https://mybatis.org/mybatis-3/zh/configuration.html#typeAliases -->
+    <settings>
+        <!-- 下划线转驼峰命名 -->
+        <setting name="mapUnderscoreToCamelCase" value="true"/>
+        <!-- 开启二级缓存 -->
+        <setting name="cacheEnabled" value="true"/>
+        <!-- 延迟加载 -->
+        <setting name="lazyLoadingEnabled" value="true"/>
+        <!-- 默认执行器 -->
+        <setting name="defaultExecutorType" value="REUSE"/>
+        <!-- 超时时间 -->
+        <setting name="defaultStatementTimeout" value="30"/>
+    </settings>
+
+    <!-- 类型别名包扫描 -->
     <typeAliases>
+        <package name="waliapi.xiaofuge.cn.infrastructure.dao.po"/>
     </typeAliases>
 </configuration>

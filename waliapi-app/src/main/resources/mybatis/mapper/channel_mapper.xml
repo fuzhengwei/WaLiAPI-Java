@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="waliapi.xiaofuge.cn.infrastructure.dao.IChannelDao">
+
+    <resultMap id="ChannelMap" type="waliapi.xiaofuge.cn.infrastructure.dao.po.ChannelPO">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="type" property="type"/>
+        <result column="base_url" property="baseUrl"/>
+        <result column="api_key" property="apiKey"/>
+        <result column="models" property="models"/>
+        <result column="status" property="status"/>
+        <result column="priority" property="priority"/>
+        <result column="weight" property="weight"/>
+        <result column="config" property="config"/>
+        <result column="model_mapping" property="modelMapping"/>
+        <result column="last_test_at" property="lastTestAt"/>
+        <result column="last_test_ok" property="lastTestOk"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="allColumns">
+        id, name, type, base_url, api_key, models, status, priority, weight,
+        config, model_mapping, last_test_at, last_test_ok, created_at, updated_at
+    </sql>
+
+    <select id="getAllChannels" resultMap="ChannelMap">
+        SELECT <include refid="allColumns"/>
+        FROM channels
+        ORDER BY priority DESC, created_at DESC
+    </select>
+
+    <select id="getChannel" parameterType="java.lang.String" resultMap="ChannelMap">
+        SELECT <include refid="allColumns"/>
+        FROM channels
+        WHERE id = #{id}
+    </select>
+
+    <select id="getEnabledChannels" resultMap="ChannelMap">
+        SELECT <include refid="allColumns"/>
+        FROM channels
+        WHERE status = 1
+        ORDER BY priority DESC, weight DESC
+    </select>
+
+    <insert id="insertChannel" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.ChannelPO">
+        INSERT INTO channels (id, name, type, base_url, api_key, models, status, priority, weight,
+                              config, model_mapping, last_test_at, last_test_ok, created_at, updated_at)
+        VALUES (#{id}, #{name}, #{type}, #{baseUrl}, #{apiKey}, #{models}, #{status}, #{priority}, #{weight},
+                #{config}, #{modelMapping}, #{lastTestAt}, #{lastTestOk}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <update id="updateChannel" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.ChannelPO">
+        UPDATE channels
+        SET name          = #{name},
+            type          = #{type},
+            base_url      = #{baseUrl},
+            api_key       = #{apiKey},
+            models        = #{models},
+            status        = #{status},
+            priority      = #{priority},
+            weight        = #{weight},
+            config        = #{config},
+            model_mapping = #{modelMapping},
+            updated_at    = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteChannel" parameterType="java.lang.String">
+        DELETE FROM channels WHERE id = #{id}
+    </delete>
+
+    <update id="updateTestResult">
+        UPDATE channels
+        SET last_test_at = #{lastTestAt},
+            last_test_ok = #{lastTestOk},
+            updated_at   = #{lastTestAt}
+        WHERE id = #{id}
+    </update>
+
+</mapper>

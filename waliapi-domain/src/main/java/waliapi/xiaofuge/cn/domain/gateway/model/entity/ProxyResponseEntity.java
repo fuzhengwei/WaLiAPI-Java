@@ -1,0 +1,21 @@
+package waliapi.xiaofuge.cn.domain.gateway.model.entity;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class ProxyResponseEntity {
+    private int statusCode;
+    private String body;
+    private boolean success;
+    private String errorMessage;
+    private long promptTokens;
+    private long completionTokens;
+    private long totalTokens;
+    private long durationMs;
+}
