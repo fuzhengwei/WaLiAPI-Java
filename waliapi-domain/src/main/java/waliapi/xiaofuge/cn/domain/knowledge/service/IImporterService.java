@@ -3,9 +3,7 @@ package waliapi.xiaofuge.cn.domain.knowledge.service;
 import java.util.List;
 
 /**
- * 多源导入服务接口
- * <p>
- * 统一入口：根据 sourceType 分发到对应的 ImportStrategy 实现。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface IImporterService {
 

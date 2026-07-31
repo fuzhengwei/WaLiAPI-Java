@@ -8,7 +8,7 @@ import waliapi.xiaofuge.cn.domain.knowledge.service.IRetrieverService;
 import java.util.List;
 
 /**
- * 混合搜索策略（向量 + 关键词加权融合）
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Component

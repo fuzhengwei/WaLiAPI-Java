@@ -9,8 +9,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Unicode 隐写扫描器 — 检测零宽字符、Bidi 控制字符、变体选择符和私有区标签字符。
- * 这些字符可用于隐写攻击（在文本中隐藏不可见信息）或 Unicode 欺骗攻击。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Component
 public class UnicodeScanner implements ISubScanner {

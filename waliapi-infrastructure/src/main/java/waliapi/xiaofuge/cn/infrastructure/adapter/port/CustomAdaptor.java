@@ -7,6 +7,9 @@ import waliapi.xiaofuge.cn.domain.channel.model.entity.ChannelEntity;
 import waliapi.xiaofuge.cn.domain.gateway.model.entity.ProxyRequestEntity;
 
 import java.util.Map;
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 
 @Component
 public class CustomAdaptor extends BaseHttpAdaptor {

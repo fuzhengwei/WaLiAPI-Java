@@ -6,8 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * 来源信息实体
- * 用于 RAG 回答中标注引用来源
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 @Builder

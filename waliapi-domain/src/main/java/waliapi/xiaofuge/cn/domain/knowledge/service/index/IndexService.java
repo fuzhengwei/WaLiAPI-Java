@@ -14,10 +14,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * 索引管理服务
- * 对应 Rust 版 index.rs 中的管理逻辑
- * <p>
- * 负责构建、查询、删除 HNSW 向量索引
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Component
@@ -25,13 +22,19 @@ public class IndexService implements IIndexService {
 
     private final IKbRepository kbRepository;
 
-    private static final String INDEX_DIR = "/tmp/waliapi-index";
+    private static final String INDEX_DIR = System.getProperty("user.dir") + "/data/index";
     private static final int DEFAULT_MAX_M = 16;
     private static final int DEFAULT_EF_CONSTRUCTION = 200;
     private static final int DEFAULT_EF_SEARCH = 50;
 
     public IndexService(IKbRepository kbRepository) {
         this.kbRepository = kbRepository;
+        // 确保索引目录存在
+        java.io.File indexDir = new java.io.File(INDEX_DIR);
+        if (!indexDir.exists()) {
+            indexDir.mkdirs();
+        }
+        log.info("HNSW 索引目录: {}", INDEX_DIR);
     }
 
     /**

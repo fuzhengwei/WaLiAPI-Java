@@ -5,10 +5,7 @@ import waliapi.xiaofuge.cn.domain.knowledge.model.entity.SearchResultEntity;
 import java.util.List;
 
 /**
- * 搜索策略接口
- * <p>
- * 每种搜索模式（vector/keyword/hybrid）实现此接口，
- * 由 RagService 根据搜索模式路由到对应策略。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface SearchStrategy {
 

@@ -6,25 +6,28 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
-import org.springframework.web.client.RestTemplate;
 import waliapi.xiaofuge.cn.domain.agent.adapter.port.IAgentRepository;
 import waliapi.xiaofuge.cn.domain.agent.model.entity.AgentConfigEntity;
 import waliapi.xiaofuge.cn.domain.channel.adapter.port.IChannelRepository;
 import waliapi.xiaofuge.cn.domain.channel.model.entity.ApiKeyEntity;
+import waliapi.xiaofuge.cn.domain.gateway.model.entity.ProxyRequestEntity;
+import waliapi.xiaofuge.cn.domain.gateway.model.entity.ProxyResponseEntity;
+import waliapi.xiaofuge.cn.domain.gateway.service.IGatewayService;
 
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 
 /**
- * Agent 对话服务 — 通过 WaLiAPI 网关调用 LLM，不直连 Google ADK。
- * 保持会话历史以实现多轮对话。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Component
@@ -33,16 +36,18 @@ public class AgentChatService implements IAgentChatService {
     private final IAgentArmoryService armoryService;
     private final IAgentRepository agentRepository;
     private final IChannelRepository channelRepository;
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final IGatewayService gatewayService;
     private final HttpClient httpClient = HttpClient.newHttpClient();
     private final ConcurrentHashMap<String, List<JSONObject>> sessionMessages = new ConcurrentHashMap<>();
 
     public AgentChatService(IAgentArmoryService armoryService,
                             IAgentRepository agentRepository,
-                            IChannelRepository channelRepository) {
+                            IChannelRepository channelRepository,
+                            IGatewayService gatewayService) {
         this.armoryService = armoryService;
         this.agentRepository = agentRepository;
         this.channelRepository = channelRepository;
+        this.gatewayService = gatewayService;
     }
 
     /**
@@ -96,6 +101,7 @@ public class AgentChatService implements IAgentChatService {
 
     /**
      * Send a message and get synchronous response via WaLiAPI gateway.
+     * 通过 IGatewayService 转发，走渠道分发、安全扫描、计费日志全链路。
      */
     public String handleMessage(String agentId, String sessionId, String userId, String message) {
         // 确保 session 存在
@@ -123,10 +129,10 @@ public class AgentChatService implements IAgentChatService {
         }
 
         // 构造 OpenAI 兼容请求
-        JSONObject request = new JSONObject();
-        request.put("model", model);
-        request.put("messages", messages);
-        request.put("stream", false);
+        JSONObject requestBody = new JSONObject();
+        requestBody.put("model", model);
+        requestBody.put("messages", messages);
+        requestBody.put("stream", false);
 
         try {
             // 获取可用 API key
@@ -135,21 +141,32 @@ public class AgentChatService implements IAgentChatService {
                 return "未找到可用的 API Key，请在管理后台创建 API Key。";
             }
 
-            // 调用 WaLiAPI-Java 本地网关
-            String url = "http://localhost:8899/v1/chat/completions";
-            org.springframework.http.HttpHeaders headers = new org.springframework.http.HttpHeaders();
-            headers.setContentType(org.springframework.http.MediaType.APPLICATION_JSON);
-            headers.set("Authorization", "Bearer " + apiKey);
+            // 通过网关转发（走渠道分发 + 安全扫描 + 日志记录）
+            Map<String, String> headers = new HashMap<>();
+            headers.put("authorization", "Bearer " + apiKey);
+            headers.put("content-type", "application/json");
 
-            org.springframework.http.HttpEntity<String> entity =
-                    new org.springframework.http.HttpEntity<>(request.toJSONString(), headers);
+            ProxyRequestEntity proxyRequest = ProxyRequestEntity.builder()
+                    .model(model)
+                    .body(requestBody)
+                    .stream(false)
+                    .apiKey(apiKey)
+                    .protocolType("openai")
+                    .headers(headers)
+                    .build();
 
-            String response = restTemplate.postForObject(url, entity, String.class);
-            if (response == null) {
+            ProxyResponseEntity proxyResponse = gatewayService.forward(proxyRequest);
+
+            if (!proxyResponse.isSuccess()) {
+                log.error("Agent chat gateway error: {}", proxyResponse.getErrorMessage());
+                return "对话失败: " + proxyResponse.getErrorMessage();
+            }
+
+            if (proxyResponse.getBody() == null) {
                 return "网关返回空响应";
             }
 
-            JSONObject respJson = JSON.parseObject(response);
+            JSONObject respJson = JSON.parseObject(proxyResponse.getBody());
             // OpenAI 格式: choices[0].message.content
             String content = respJson.getJSONArray("choices")
                     .getJSONObject(0)
@@ -171,7 +188,7 @@ public class AgentChatService implements IAgentChatService {
 
     /**
      * Send a message with streaming (SSE) callbacks.
-     * 真正的流式实现：通过 SSE 读取上游返回的每个 chunk。
+     * 通过 IGatewayService 流式转发，走渠道分发 + 安全扫描 + 日志记录全链路。
      */
     public void handleMessageStream(String agentId, String sessionId, String userId,
                                      String message,
@@ -203,10 +220,10 @@ public class AgentChatService implements IAgentChatService {
             }
 
             // 构造流式请求
-            JSONObject request = new JSONObject();
-            request.put("model", model);
-            request.put("messages", messages);
-            request.put("stream", true);
+            JSONObject requestBody = new JSONObject();
+            requestBody.put("model", model);
+            requestBody.put("messages", messages);
+            requestBody.put("stream", true);
 
             String apiKey = getAvailableApiKey();
             if (apiKey == null) {
@@ -214,54 +231,63 @@ public class AgentChatService implements IAgentChatService {
                 return;
             }
 
-            HttpRequest httpRequest = HttpRequest.newBuilder()
-                    .uri(URI.create("http://localhost:8899/v1/chat/completions"))
-                    .header("Content-Type", "application/json")
-                    .header("Authorization", "Bearer " + apiKey)
-                    .POST(HttpRequest.BodyPublishers.ofString(request.toJSONString()))
+            // 通过网关流式转发
+            Map<String, String> headers = new HashMap<>();
+            headers.put("authorization", "Bearer " + apiKey);
+            headers.put("content-type", "application/json");
+
+            ProxyRequestEntity proxyRequest = ProxyRequestEntity.builder()
+                    .model(model)
+                    .body(requestBody)
+                    .stream(true)
+                    .apiKey(apiKey)
+                    .protocolType("openai")
+                    .headers(headers)
                     .build();
 
-            HttpResponse<java.util.stream.Stream<String>> response = httpClient.send(
-                    httpRequest, HttpResponse.BodyHandlers.ofLines());
-
-            if (response.statusCode() != 200) {
-                onError.accept(new RuntimeException("HTTP " + response.statusCode()));
-                return;
-            }
-
             final StringBuilder fullContent = new StringBuilder();
-            response.body().forEach(line -> {
-                if (line.startsWith("data: ")) {
-                    String data = line.substring(6).trim();
-                    if ("[DONE]".equals(data)) {
-                        return;
-                    }
-                    try {
-                        JSONObject chunk = JSON.parseObject(data);
-                        var choices = chunk.getJSONArray("choices");
-                        if (choices != null && !choices.isEmpty()) {
-                            var delta = choices.getJSONObject(0).getJSONObject("delta");
-                            if (delta != null && delta.containsKey("content")) {
-                                String content = delta.getString("content");
-                                if (content != null) {
-                                    fullContent.append(content);
-                                    onChunk.accept(content);
+
+            gatewayService.forwardStream(proxyRequest,
+                    chunk -> {
+                        // 解析 SSE chunk
+                        if (chunk.startsWith("data: ")) {
+                            chunk = chunk.substring(6).trim();
+                        }
+                        if ("[DONE]".equals(chunk)) {
+                            return;
+                        }
+                        try {
+                            JSONObject chunkJson = JSON.parseObject(chunk);
+                            var choices = chunkJson.getJSONArray("choices");
+                            if (choices != null && !choices.isEmpty()) {
+                                var delta = choices.getJSONObject(0).getJSONObject("delta");
+                                if (delta != null && delta.containsKey("content")) {
+                                    String content = delta.getString("content");
+                                    if (content != null) {
+                                        fullContent.append(content);
+                                        onChunk.accept(content);
+                                    }
                                 }
                             }
+                        } catch (Exception e) {
+                            log.warn("解析 SSE chunk 失败: {}", e.getMessage());
                         }
-                    } catch (Exception e) {
-                        log.warn("解析 SSE chunk 失败: {}", e.getMessage());
+                    },
+                    error -> {
+                        log.error("Agent stream chat error: {}", error.getMessage(), error);
+                        onError.accept(error);
+                    },
+                    () -> {
+                        // 添加助手回复到历史
+                        if (fullContent.length() > 0) {
+                            JSONObject asstMsg = new JSONObject();
+                            asstMsg.put("role", "assistant");
+                            asstMsg.put("content", fullContent.toString());
+                            messages.add(asstMsg);
+                        }
+                        onComplete.run();
                     }
-                }
-            });
-
-            // 添加助手回复到历史
-            JSONObject asstMsg = new JSONObject();
-            asstMsg.put("role", "assistant");
-            asstMsg.put("content", fullContent.toString());
-            messages.add(asstMsg);
-
-            onComplete.run();
+            );
         } catch (Exception e) {
             log.error("Agent stream chat error: {}", e.getMessage(), e);
             onError.accept(e);

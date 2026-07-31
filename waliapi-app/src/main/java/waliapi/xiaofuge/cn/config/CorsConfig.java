@@ -7,7 +7,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.filter.CorsFilter;
 
 /**
- * CORS 配置 — 允许前端跨域访问
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Configuration
 public class CorsConfig {

@@ -6,9 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * 分块实体
- * 对应 Rust 版 kb_chunk 表
- * 向量数据以 BLOB 方式存储（Java 序列化的 float[]）
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 @Builder

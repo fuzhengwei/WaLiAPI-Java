@@ -3,8 +3,7 @@ package waliapi.xiaofuge.cn.domain.knowledge.model.valobj;
 import lombok.Getter;
 
 /**
- * 搜索模式枚举
- * 定义知识库检索的搜索策略
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Getter
 public enum SearchModeVO {

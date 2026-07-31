@@ -4,7 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * 网关代理服务接口
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface IProxyService {
     Object forward(String body, HttpServletRequest request, HttpServletResponse response);

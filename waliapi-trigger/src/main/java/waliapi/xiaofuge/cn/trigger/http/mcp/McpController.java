@@ -13,11 +13,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 /**
- * MCP (Model Context Protocol) Server
- * 对应 Rust 版 mcp/handlers.rs
- * <p>
- * 提供 SSE 传输 + 3 个工具: ask_knowledge_base / search_knowledge_base / list_knowledge_bases
- * 支持 Claude Desktop / IDE 等 MCP 客户端对接
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @RestController

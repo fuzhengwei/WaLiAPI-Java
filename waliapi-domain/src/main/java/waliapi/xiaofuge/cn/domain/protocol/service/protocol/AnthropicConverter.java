@@ -9,9 +9,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Anthropic Messages ↔ OpenAI Chat Completions 双向转换器
- * <p>
- * 完整移植自 Rust 版 protocol/mod.rs 中 anthropic_to_openai 和 openai_to_anthropic 函数。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public class AnthropicConverter {
 

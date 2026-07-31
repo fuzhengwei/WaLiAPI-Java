@@ -7,7 +7,7 @@ import waliapi.xiaofuge.cn.infrastructure.dao.po.KbTaskPO;
 import java.util.List;
 
 /**
- * 知识库任务 DAO 接口
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Mapper
 public interface IKbTaskDao {

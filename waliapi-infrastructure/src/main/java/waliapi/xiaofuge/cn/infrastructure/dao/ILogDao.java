@@ -6,6 +6,9 @@ import waliapi.xiaofuge.cn.infrastructure.dao.po.RequestLogPO;
 
 import java.util.List;
 import java.util.Map;
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 
 @Mapper
 public interface ILogDao {

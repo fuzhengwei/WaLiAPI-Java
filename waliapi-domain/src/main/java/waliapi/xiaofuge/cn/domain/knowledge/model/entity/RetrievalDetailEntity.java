@@ -6,8 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * 检索详情实体
- * 记录每条检索结果的详细评分信息
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 @Builder

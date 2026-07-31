@@ -19,8 +19,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
- * 知识库仓储实现
- * 实现 IKbRepository 接口，注入各 DAO 完成数据访问
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Repository

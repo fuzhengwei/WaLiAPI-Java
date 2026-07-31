@@ -9,10 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 搜索策略工厂
- * <p>
- * 持有所有 SearchStrategy 实现，根据搜索模式路由到对应策略。
- * 提供 fallback 机制：向量/混合搜索失败时回退到关键词搜索。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Component

@@ -3,8 +3,7 @@ package waliapi.xiaofuge.cn.infrastructure.dao.po;
 import lombok.Data;
 
 /**
- * 索引元数据PO
- * 对应 kb_index_meta 表
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 public class KbIndexMetaPO {

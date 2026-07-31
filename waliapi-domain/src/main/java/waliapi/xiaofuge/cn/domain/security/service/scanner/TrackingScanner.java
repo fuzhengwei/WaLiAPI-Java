@@ -11,7 +11,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * 追踪/指纹扫描器 — 检测追踪像素、分析脚本、浏览器指纹采集及风控相关标识。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Component
 public class TrackingScanner implements ISubScanner {

@@ -6,7 +6,7 @@ import waliapi.xiaofuge.cn.domain.log.model.entity.RequestLogEntity;
 import java.util.List;
 
 /**
- * 日志服务接口
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface ILogService {
     void recordLog(RequestLogEntity logEntry);

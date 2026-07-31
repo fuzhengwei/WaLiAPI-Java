@@ -7,7 +7,7 @@ import waliapi.xiaofuge.cn.domain.knowledge.service.rag.RagService.ConversationM
 import java.util.List;
 
 /**
- * RAG 问答服务接口
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface IRagService {
     RagAnswerEntity ask(String kbId, String query, String embeddingModel,

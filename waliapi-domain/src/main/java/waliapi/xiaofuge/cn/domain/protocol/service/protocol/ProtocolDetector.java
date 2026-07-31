@@ -7,8 +7,7 @@ import com.alibaba.fastjson.JSONObject;
 import java.util.Map;
 
 /**
- * 协议检测器
- * 根据请求头和请求体判断协议格式：OpenAI / Anthropic / Responses API
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public class ProtocolDetector {
 

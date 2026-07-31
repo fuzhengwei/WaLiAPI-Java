@@ -24,12 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 向量嵌入服务
- * 对应 Rust 版 embedder 模块
- * <p>
- * 调用渠道的 /embeddings 接口获取向量，
- * 支持渠道轮转（通过 Dispatcher 选择支持该模型的渠道），
- * 应用 model mapping，并验证向量维度一致性。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Component

@@ -5,6 +5,9 @@ import org.springframework.stereotype.Component;
 import okhttp3.Request;
 import waliapi.xiaofuge.cn.domain.channel.model.entity.ChannelEntity;
 import waliapi.xiaofuge.cn.domain.gateway.model.entity.ProxyRequestEntity;
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 
 @Component
 public class DeepSeekAdaptor extends BaseHttpAdaptor {

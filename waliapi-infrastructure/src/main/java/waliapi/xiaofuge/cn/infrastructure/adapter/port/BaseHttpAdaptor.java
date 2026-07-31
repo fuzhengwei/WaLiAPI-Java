@@ -14,6 +14,9 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 
 @Slf4j
 public abstract class BaseHttpAdaptor implements IChannelAdaptor {

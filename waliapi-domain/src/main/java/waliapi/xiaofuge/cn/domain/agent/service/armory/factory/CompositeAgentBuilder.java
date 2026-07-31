@@ -8,9 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 复合 Agent 构建器基类
- * <p>
- * SequentialAgent / ParallelAgent / LoopAgent 共享子 Agent 解析逻辑。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public abstract class CompositeAgentBuilder implements IAgentBuilder {
 

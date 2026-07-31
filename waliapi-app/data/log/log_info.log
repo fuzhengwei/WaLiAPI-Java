@@ -335,3 +335,71 @@ Consider renaming one of the beans or enabling overriding by setting spring.main
 26-07-31.20:28:44.827 [http-nio-8899-exec-1] INFO  HikariDataSource       - WaLiAPI_HikariCP - Starting...
 26-07-31.20:28:45.110 [http-nio-8899-exec-1] INFO  HikariPool             - WaLiAPI_HikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@c529d4d
 26-07-31.20:28:45.111 [http-nio-8899-exec-1] INFO  HikariDataSource       - WaLiAPI_HikariCP - Start completed.
+26-07-31.21:11:47.168 [main            ] INFO  Application            - Starting Application using Java 17.0.9 with PID 44123 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/classes started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app)
+26-07-31.21:11:47.169 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-31.21:11:48.126 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port 8899 (http)
+26-07-31.21:11:48.137 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8899"]
+26-07-31.21:11:48.138 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-07-31.21:11:48.138 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/10.1.36]
+26-07-31.21:11:48.197 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-07-31.21:11:48.197 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1000 ms
+26-07-31.21:11:48.497 [main            ] INFO  AgentArmoryService     - Agent 构建器注册完成: [parallel, loop, sequential, llm]
+26-07-31.21:11:48.692 [main            ] INFO  SearchStrategyFactory  - 搜索策略注册完成: [hybrid, vector, keyword]
+26-07-31.21:11:48.697 [main            ] INFO  ImporterService        - 导入策略注册完成: [git, local_dir, url]
+26-07-31.21:11:48.756 [main            ] INFO  WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+26-07-31.21:11:48.771 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-07-31.21:11:48.988 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8899"]
+26-07-31.21:11:49.003 [main            ] INFO  TomcatWebServer        - Tomcat started on port 8899 (http) with context path '/'
+26-07-31.21:11:49.010 [main            ] INFO  Application            - Started Application in 2.195 seconds (process running for 2.59)
+26-07-31.21:11:51.189 [http-nio-8899-exec-1] INFO  [/]                    - Initializing Spring DispatcherServlet 'dispatcherServlet'
+26-07-31.21:11:51.189 [http-nio-8899-exec-1] INFO  DispatcherServlet      - Initializing Servlet 'dispatcherServlet'
+26-07-31.21:11:51.190 [http-nio-8899-exec-1] INFO  DispatcherServlet      - Completed initialization in 1 ms
+26-07-31.21:11:53.416 [http-nio-8899-exec-2] INFO  HikariDataSource       - WaLiAPI_HikariCP - Starting...
+26-07-31.21:11:53.561 [http-nio-8899-exec-2] INFO  HikariPool             - WaLiAPI_HikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@7a4043a
+26-07-31.21:11:53.562 [http-nio-8899-exec-2] INFO  HikariDataSource       - WaLiAPI_HikariCP - Start completed.
+26-07-31.21:33:29.739 [main            ] INFO  Application            - Starting Application using Java 17.0.9 with PID 46619 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/classes started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app)
+26-07-31.21:33:29.740 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-31.21:33:30.663 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port 8899 (http)
+26-07-31.21:33:30.673 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8899"]
+26-07-31.21:33:30.674 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-07-31.21:33:30.674 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/10.1.36]
+26-07-31.21:33:30.741 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-07-31.21:33:30.742 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 977 ms
+26-07-31.21:33:31.026 [main            ] INFO  AgentArmoryService     - Agent 构建器注册完成: [parallel, loop, sequential, llm]
+26-07-31.21:33:31.202 [main            ] INFO  SearchStrategyFactory  - 搜索策略注册完成: [hybrid, vector, keyword]
+26-07-31.21:33:31.204 [main            ] INFO  IndexService           - HNSW 索引目录: /Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/data/index
+26-07-31.21:33:31.206 [main            ] INFO  ImporterService        - 导入策略注册完成: [git, local_dir, url]
+26-07-31.21:33:31.265 [main            ] INFO  WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+26-07-31.21:33:31.281 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-07-31.21:33:31.498 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8899"]
+26-07-31.21:33:31.514 [main            ] INFO  TomcatWebServer        - Tomcat started on port 8899 (http) with context path '/'
+26-07-31.21:33:31.521 [main            ] INFO  Application            - Started Application in 2.15 seconds (process running for 2.379)
+26-07-31.21:33:32.749 [http-nio-8899-exec-1] INFO  [/]                    - Initializing Spring DispatcherServlet 'dispatcherServlet'
+26-07-31.21:33:32.749 [http-nio-8899-exec-1] INFO  DispatcherServlet      - Initializing Servlet 'dispatcherServlet'
+26-07-31.21:33:32.751 [http-nio-8899-exec-1] INFO  DispatcherServlet      - Completed initialization in 2 ms
+26-07-31.21:33:32.783 [http-nio-8899-exec-1] INFO  HikariDataSource       - WaLiAPI_HikariCP - Starting...
+26-07-31.21:33:32.945 [http-nio-8899-exec-1] INFO  HikariPool             - WaLiAPI_HikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@3fa34622
+26-07-31.21:33:32.946 [http-nio-8899-exec-1] INFO  HikariDataSource       - WaLiAPI_HikariCP - Start completed.
+26-07-31.21:33:56.055 [SpringApplicationShutdownHook] INFO  GracefulShutdown       - Commencing graceful shutdown. Waiting for active requests to complete
+26-07-31.21:33:56.061 [tomcat-shutdown ] INFO  GracefulShutdown       - Graceful shutdown complete
+26-07-31.21:33:56.065 [SpringApplicationShutdownHook] INFO  HikariDataSource       - WaLiAPI_HikariCP - Shutdown initiated...
+26-07-31.21:33:56.071 [SpringApplicationShutdownHook] INFO  HikariDataSource       - WaLiAPI_HikariCP - Shutdown completed.
+26-07-31.21:34:51.707 [main            ] INFO  Application            - Starting Application using Java 17.0.9 with PID 46797 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/classes started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app)
+26-07-31.21:34:51.708 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-31.21:34:52.701 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port 8899 (http)
+26-07-31.21:34:52.711 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8899"]
+26-07-31.21:34:52.712 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-07-31.21:34:52.712 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/10.1.36]
+26-07-31.21:34:52.780 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-07-31.21:34:52.781 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1044 ms
+26-07-31.21:34:53.078 [main            ] INFO  AgentArmoryService     - Agent 构建器注册完成: [parallel, loop, sequential, llm]
+26-07-31.21:34:53.256 [main            ] INFO  SearchStrategyFactory  - 搜索策略注册完成: [hybrid, vector, keyword]
+26-07-31.21:34:53.258 [main            ] INFO  IndexService           - HNSW 索引目录: /Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/data/index
+26-07-31.21:34:53.260 [main            ] INFO  ImporterService        - 导入策略注册完成: [git, local_dir, url]
+26-07-31.21:34:53.318 [main            ] INFO  WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+26-07-31.21:34:53.334 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-07-31.21:34:53.549 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8899"]
+26-07-31.21:34:53.565 [main            ] INFO  TomcatWebServer        - Tomcat started on port 8899 (http) with context path '/'
+26-07-31.21:34:53.571 [main            ] INFO  Application            - Started Application in 2.214 seconds (process running for 2.446)
+26-07-31.21:35:17.805 [SpringApplicationShutdownHook] INFO  GracefulShutdown       - Commencing graceful shutdown. Waiting for active requests to complete
+26-07-31.21:35:17.813 [tomcat-shutdown ] INFO  GracefulShutdown       - Graceful shutdown complete

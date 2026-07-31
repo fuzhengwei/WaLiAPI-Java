@@ -6,6 +6,9 @@ import waliapi.xiaofuge.cn.domain.channel.model.entity.ChannelEntity;
 import waliapi.xiaofuge.cn.domain.channel.model.entity.ChannelStatsEntity;
 import java.util.List;
 
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 public interface IChannelRepository {
     List<ChannelEntity> getAllChannels();
     ChannelEntity getChannel(String id);

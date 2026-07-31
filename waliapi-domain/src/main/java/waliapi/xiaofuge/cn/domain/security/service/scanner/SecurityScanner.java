@@ -22,17 +22,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 安全审计主扫描器 — 移植自 Rust 版 scanner.rs。
- * <p>
- * 核心流程：
- * <ol>
- *   <li>将 body 解析为 JSON，递归遍历所有字符串值</li>
- *   <li>对每个字符串值运行所有已启用的子扫描器</li>
- *   <li>对原始文本也运行一次扫描（捕获非 JSON 嵌入的模式）</li>
- *   <li>汇总 findings，计算 riskScore</li>
- *   <li>根据 mode 决定是否 block / redact</li>
- *   <li>返回 {@link SecurityScanResultEntity}</li>
- * </ol>
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Component
 public class SecurityScanner implements ISecurityScanner {

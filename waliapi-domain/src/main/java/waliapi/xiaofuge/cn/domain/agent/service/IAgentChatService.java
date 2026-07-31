@@ -3,7 +3,7 @@ package waliapi.xiaofuge.cn.domain.agent.service;
 import java.util.function.Consumer;
 
 /**
- * Agent 对话服务接口
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface IAgentChatService {
     String createSession(String agentId, String userId);

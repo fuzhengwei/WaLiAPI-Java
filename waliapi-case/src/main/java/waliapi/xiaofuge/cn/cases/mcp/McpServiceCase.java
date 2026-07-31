@@ -8,13 +8,7 @@ import waliapi.xiaofuge.cn.api.dto.*;
 import java.util.*;
 
 /**
- * MCP 服务用例
- * 对应 Rust 版 mcp/handlers.rs
- * <p>
- * 提供 3 个 MCP 工具:
- * 1. ask_knowledge_base - RAG 问答
- * 2. search_knowledge_base - 知识库搜索
- * 3. list_knowledge_bases - 列出所有知识库
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Service

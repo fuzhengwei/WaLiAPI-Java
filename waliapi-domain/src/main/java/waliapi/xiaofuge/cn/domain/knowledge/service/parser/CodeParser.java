@@ -10,13 +10,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * 代码符号解析器
- * 对应 Rust 版 code_parser.rs
- * <p>
- * 不依赖 tree-sitter native 库，使用正则匹配提取代码符号边界，
- * 实现符号感知分块（不会把函数/类从中间切断）。
- * <p>
- * 支持 6 种语言: TypeScript/JavaScript/Python/Rust/Go/Java
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 public class CodeParser implements ICodeParser {

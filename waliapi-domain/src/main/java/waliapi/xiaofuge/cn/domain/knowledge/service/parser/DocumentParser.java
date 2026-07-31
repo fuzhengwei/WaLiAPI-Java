@@ -10,10 +10,7 @@ import java.io.IOException;
 import java.util.Set;
 
 /**
- * 文档解析器
- * 对应 Rust 版 parser.rs
- * <p>
- * 按文件扩展名分类解析：Markdown / Code / Structured / PlainText / PDF
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 public class DocumentParser implements IDocumentParser {

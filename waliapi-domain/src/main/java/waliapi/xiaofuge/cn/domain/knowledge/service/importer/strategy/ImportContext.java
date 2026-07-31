@@ -15,8 +15,7 @@ import java.time.OffsetDateTime;
 import java.util.List;
 
 /**
- * 导入上下文：封装各策略共享的辅助操作（分块、embedding、文档创建等）。
- * 策略实现通过此上下文访问底层服务，避免重复代码。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 public class ImportContext {

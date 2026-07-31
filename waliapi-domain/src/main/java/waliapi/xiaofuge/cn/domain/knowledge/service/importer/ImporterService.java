@@ -17,10 +17,7 @@ import java.util.Map;
 // 需要持有底层服务引用以创建 ImportContext
 
 /**
- * 多源导入服务（编排角色）
- * <p>
- * 持有各 ImportStrategy 实现，根据 sourceType 路由到对应策略。
- * 自身不包含导入逻辑，仅负责分发。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Component

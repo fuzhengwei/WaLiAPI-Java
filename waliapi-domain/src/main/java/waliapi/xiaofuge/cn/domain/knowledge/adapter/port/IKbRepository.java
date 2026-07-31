@@ -10,8 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 知识库仓储接口
- * 定义知识库模块所有数据访问的端口，由 Infrastructure 层实现
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface IKbRepository {
 

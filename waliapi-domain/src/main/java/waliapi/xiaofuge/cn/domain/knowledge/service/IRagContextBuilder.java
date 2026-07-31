@@ -6,7 +6,7 @@ import waliapi.xiaofuge.cn.domain.knowledge.service.rag.RagService.ConversationM
 import java.util.List;
 
 /**
- * RAG 上下文构建器接口
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface IRagContextBuilder {
     String buildContext(List<SearchResultEntity> results);

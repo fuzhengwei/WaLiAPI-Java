@@ -4,8 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 /**
- * 协议格式枚举
- * 支持 OpenAI Chat Completions / Anthropic Messages / Responses API 三种格式
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Getter
 @AllArgsConstructor

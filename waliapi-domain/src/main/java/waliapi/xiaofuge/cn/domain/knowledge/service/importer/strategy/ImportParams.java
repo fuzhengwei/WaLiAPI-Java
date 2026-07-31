@@ -6,7 +6,7 @@ import lombok.Data;
 import java.util.List;
 
 /**
- * 导入参数（从 ImportSourceDTO 映射而来，各策略按需读取）
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 @Builder

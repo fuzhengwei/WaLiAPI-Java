@@ -3,9 +3,7 @@ package waliapi.xiaofuge.cn.infrastructure.dao.po;
 import lombok.Data;
 
 /**
- * 知识库分块PO
- * 对应 kb_chunks 表
- * embedding 字段为 BLOB，存储 float[] 的二进制数据
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 public class KbChunkPO {

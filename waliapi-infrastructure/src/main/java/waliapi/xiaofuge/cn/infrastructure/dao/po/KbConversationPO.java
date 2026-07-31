@@ -3,8 +3,7 @@ package waliapi.xiaofuge.cn.infrastructure.dao.po;
 import lombok.Data;
 
 /**
- * 知识库对话历史PO
- * 对应 kb_conversations 表
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 public class KbConversationPO {

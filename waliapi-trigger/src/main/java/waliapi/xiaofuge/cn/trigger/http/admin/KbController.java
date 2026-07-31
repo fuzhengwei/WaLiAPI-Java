@@ -10,8 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 知识库管理 API
- * 提供知识库CRUD、文档管理、RAG问答等接口
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @RestController

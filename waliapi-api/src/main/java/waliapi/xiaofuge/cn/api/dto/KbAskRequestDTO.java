@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * RAG 提问请求DTO
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 @Builder

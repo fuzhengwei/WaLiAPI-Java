@@ -3,6 +3,9 @@ package waliapi.xiaofuge.cn.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import waliapi.xiaofuge.cn.domain.security.model.valobj.SecuritySettings;
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 
 @Configuration
 public class SecurityConfig {

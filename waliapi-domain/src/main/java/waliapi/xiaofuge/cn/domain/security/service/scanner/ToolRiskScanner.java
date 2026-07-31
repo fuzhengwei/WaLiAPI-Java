@@ -11,8 +11,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * 工具风险扫描器 — 检测 curl/wget、shell、PowerShell、Python 执行、
- * 危险命令（rm -rf、mkfs、dd、chmod 777）及网络工具（nc、netcat、nmap）。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Component
 public class ToolRiskScanner implements ISubScanner {

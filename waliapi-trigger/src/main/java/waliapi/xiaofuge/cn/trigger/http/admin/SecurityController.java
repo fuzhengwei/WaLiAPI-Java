@@ -11,7 +11,7 @@ import waliapi.xiaofuge.cn.api.response.Response;
 import java.util.List;
 
 /**
- * 安全审计管理 API
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @RestController

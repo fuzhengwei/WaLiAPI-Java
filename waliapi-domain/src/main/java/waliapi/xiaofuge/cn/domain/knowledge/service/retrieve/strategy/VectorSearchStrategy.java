@@ -8,7 +8,7 @@ import waliapi.xiaofuge.cn.domain.knowledge.service.IRetrieverService;
 import java.util.List;
 
 /**
- * 向量搜索策略
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Component

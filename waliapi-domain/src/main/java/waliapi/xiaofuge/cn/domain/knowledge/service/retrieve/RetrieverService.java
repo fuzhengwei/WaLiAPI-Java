@@ -12,11 +12,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * 检索服务
- * 对应 Rust 版 retriever 模块
- * <p>
- * 支持向量搜索（余弦相似度）、关键词搜索（MySQL FULLTEXT ngram）、
- * 混合搜索（加权合并）以及跨知识库搜索。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Component

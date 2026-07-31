@@ -6,9 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * 任务实体
- * 对应 Rust 版 kb_task 表
- * 用于跟踪文档处理、索引构建等异步任务
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 @Builder

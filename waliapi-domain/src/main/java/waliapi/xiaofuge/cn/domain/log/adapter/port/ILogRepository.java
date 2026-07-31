@@ -5,6 +5,9 @@ import waliapi.xiaofuge.cn.domain.log.model.entity.RequestLogEntity;
 
 import java.util.List;
 
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 public interface ILogRepository {
     void insertLog(RequestLogEntity log);
 

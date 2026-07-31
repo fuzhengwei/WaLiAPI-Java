@@ -1,2 +1,28 @@
+# IDE
 /.idea/
+.vscode/
+*.iml
+
+# Build
 /*/target/
+target/
+build/
+
+# Logs
+*.log
+**/data/log/
+
+# Bak
+*.bak
+**/*.bak
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local config
+.local-config
+**/application-local.yml
+
+# Index data
+**/data/index/

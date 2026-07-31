@@ -5,6 +5,9 @@ import waliapi.xiaofuge.cn.domain.security.model.entity.SecurityCustomRuleEntity
 import waliapi.xiaofuge.cn.domain.security.model.entity.SecurityFindingEntity;
 import java.util.List;
 
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 public interface ISecurityRepository {
     void saveFindings(List<SecurityFindingEntity> findings);
     List<SecurityFindingEntity> getFindingsByLogId(String logId);

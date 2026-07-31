@@ -8,11 +8,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * HNSW (Hierarchical Navigable Small World) 向量索引
- * 对应 Rust 版 index.rs
- * <p>
- * 轻量实现：为每个节点选取最近的 M 个邻居，搜索时从入口点扩展。
- * 支持 build / search / save / load。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 public class HnswIndex implements Serializable {

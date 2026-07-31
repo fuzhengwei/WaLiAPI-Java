@@ -6,7 +6,7 @@ import waliapi.xiaofuge.cn.domain.agent.model.entity.AgentRegisterEntity;
 import java.util.List;
 
 /**
- * Agent 装配服务接口
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface IAgentArmoryService {
     AgentRegisterEntity assemble(String agentId);

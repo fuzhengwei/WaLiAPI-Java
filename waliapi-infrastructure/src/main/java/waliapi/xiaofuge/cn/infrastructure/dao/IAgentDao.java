@@ -5,6 +5,9 @@ import org.apache.ibatis.annotations.Param;
 import waliapi.xiaofuge.cn.infrastructure.dao.po.AgentConfigPO;
 
 import java.util.List;
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 
 @Mapper
 public interface IAgentDao {

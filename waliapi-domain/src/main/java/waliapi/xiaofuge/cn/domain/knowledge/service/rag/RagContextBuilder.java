@@ -10,16 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * RAG 上下文构建器
- * <p>
- * 职责：
- * <ol>
- *   <li>从检索结果构建上下文文本（含符号元数据）</li>
- *   <li>构建 RAG 提示词（系统提示 + 历史 + 上下文 + 问题）</li>
- *   <li>按模型 token 限制裁剪上下文</li>
- *   <li>模型上下文窗口大小查询</li>
- * </ol>
- * 从 RagService 提取，使 RagService 专注于 RAG 流程编排。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Component

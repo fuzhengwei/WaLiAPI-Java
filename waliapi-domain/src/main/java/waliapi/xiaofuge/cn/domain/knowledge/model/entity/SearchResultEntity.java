@@ -7,8 +7,7 @@ import lombok.NoArgsConstructor;
 import java.util.Map;
 
 /**
- * 搜索结果实体
- * 表示单条检索结果
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 @Builder

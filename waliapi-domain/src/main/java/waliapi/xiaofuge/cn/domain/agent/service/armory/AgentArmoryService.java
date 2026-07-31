@@ -24,11 +24,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Agent 装配服务
- * <p>
- * 负责从配置构建 Agent、注册和查找。
- * Agent 构建委托给 {@link IAgentBuilder} 实现，
- * 通过策略注册表按 type 路由，支持递归构建复合 Agent。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Component

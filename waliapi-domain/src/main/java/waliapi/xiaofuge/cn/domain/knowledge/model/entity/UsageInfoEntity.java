@@ -6,8 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * Token 使用信息实体
- * 记录 RAG 问答中的 Token 消耗
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 @Builder

@@ -5,7 +5,7 @@ import waliapi.xiaofuge.cn.domain.security.model.entity.SecurityFindingEntity;
 import java.util.List;
 
 /**
- * 安全子扫描器接口，每个子扫描器实现一类安全检测规则。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface ISubScanner {
 

@@ -7,7 +7,7 @@ import waliapi.xiaofuge.cn.domain.knowledge.model.valobj.ChunkMetadataVO;
 import java.util.List;
 
 /**
- * 文本分块服务接口
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface ITextSplitter {
     List<KbChunkEntity> split(String content, String fileType, ChunkConfigVO config, ChunkMetadataVO metadata);

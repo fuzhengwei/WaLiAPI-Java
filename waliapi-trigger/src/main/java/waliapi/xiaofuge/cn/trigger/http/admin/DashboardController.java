@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * 仪表盘 + 日志查询 API
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @RestController

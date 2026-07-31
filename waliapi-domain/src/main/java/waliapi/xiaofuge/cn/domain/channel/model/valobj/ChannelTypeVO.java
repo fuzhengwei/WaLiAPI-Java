@@ -1,6 +1,9 @@
 package waliapi.xiaofuge.cn.domain.channel.model.valobj;
 
 import lombok.Getter;
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 
 @Getter
 public enum ChannelTypeVO {

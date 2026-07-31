@@ -6,8 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * 知识库标签 DTO
- * 基于分块内容词频分析提取的高频词
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 @Builder

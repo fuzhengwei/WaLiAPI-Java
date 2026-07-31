@@ -3,9 +3,7 @@ package waliapi.xiaofuge.cn.domain.knowledge.adapter.port;
 import java.util.List;
 
 /**
- * 向量嵌入接口
- * 定义文本向量化的端口，由 Infrastructure 层实现
- * 对应 Rust 版的 embedder 模块
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface IEmbedder {
 

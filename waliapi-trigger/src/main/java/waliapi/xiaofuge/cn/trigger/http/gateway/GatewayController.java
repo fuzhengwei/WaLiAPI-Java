@@ -11,19 +11,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * 网关代理 API — OpenAI 兼容端点
- *
- * 路由:
- *   POST /v1/chat/completions   — OpenAI Chat Completions
- *   POST /v1/completions        — OpenAI Completions
- *   POST /v1/responses          — OpenAI Responses API
- *   POST /v1/messages           — Anthropic Messages API
- *   POST /v1/embeddings         — Embeddings
- *   GET  /v1/models             — List models
- *   POST /v1/images/generations — Image generation
- *   POST /v1/audio/transcriptions — Audio transcription
- *   POST /v1/audio/speech       — Text to speech
- *   GET  /health                — Health check
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @RestController

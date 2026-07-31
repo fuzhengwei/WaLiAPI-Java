@@ -13,7 +13,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * 网络扫描器 — 检测 IP 地址、域名、URL 及可疑的网络探测目标。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Component
 public class NetworkScanner implements ISubScanner {

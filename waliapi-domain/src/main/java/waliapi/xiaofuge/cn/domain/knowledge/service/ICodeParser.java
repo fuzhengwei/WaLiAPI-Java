@@ -6,7 +6,7 @@ import waliapi.xiaofuge.cn.domain.knowledge.service.parser.CodeParser.SymbolChun
 import java.util.List;
 
 /**
- * 代码符号解析服务接口
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface ICodeParser {
     List<SymbolInfo> parseSymbols(String code, String language);

@@ -23,14 +23,7 @@ import waliapi.xiaofuge.cn.domain.knowledge.service.IRetrieverService;
 import java.util.*;
 
 /**
- * RAG 问答服务
- * 对应 Rust 版 rag 模块
- * <p>
- * 提供标准 RAG 问答、可配置搜索参数的 RAG 问答、
- * 以及多轮深度研究功能。
- * <p>
- * 上下文构建/裁剪/提示词组装委托给 {@link RagContextBuilder}。
- * 搜索模式分发委托给 {@link SearchStrategyFactory}。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Component

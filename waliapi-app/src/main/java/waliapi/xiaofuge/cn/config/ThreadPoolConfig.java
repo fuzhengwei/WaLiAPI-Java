@@ -8,6 +8,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableAsync;
 
 import java.util.concurrent.*;
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 
 @Slf4j
 @EnableAsync

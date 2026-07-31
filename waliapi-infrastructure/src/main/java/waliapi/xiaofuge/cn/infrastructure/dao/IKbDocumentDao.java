@@ -7,7 +7,7 @@ import waliapi.xiaofuge.cn.infrastructure.dao.po.KbDocumentPO;
 import java.util.List;
 
 /**
- * 知识库文档 DAO 接口
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Mapper
 public interface IKbDocumentDao {

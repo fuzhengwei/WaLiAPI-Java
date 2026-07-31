@@ -7,8 +7,7 @@ import lombok.NoArgsConstructor;
 import java.util.List;
 
 /**
- * RAG 回答实体
- * 封装 RAG 问答的完整返回结果
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 @Builder

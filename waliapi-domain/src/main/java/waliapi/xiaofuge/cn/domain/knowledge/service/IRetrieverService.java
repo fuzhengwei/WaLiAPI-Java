@@ -5,7 +5,7 @@ import waliapi.xiaofuge.cn.domain.knowledge.model.entity.SearchResultEntity;
 import java.util.List;
 
 /**
- * 检索服务接口
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface IRetrieverService {
     List<SearchResultEntity> search(String kbId, float[] queryEmbedding, int topK);

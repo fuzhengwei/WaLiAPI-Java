@@ -11,7 +11,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * 路径扫描器 — 检测敏感文件路径引用（.env、SSH、AWS、系统文件、数据库路径）。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Component
 public class PathScanner implements ISubScanner {

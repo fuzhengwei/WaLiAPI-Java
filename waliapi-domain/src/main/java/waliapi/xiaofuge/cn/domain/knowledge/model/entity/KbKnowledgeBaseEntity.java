@@ -6,8 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * 知识库实体
- * 对应 Rust 版 kb_knowledge_base 表
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 @Builder

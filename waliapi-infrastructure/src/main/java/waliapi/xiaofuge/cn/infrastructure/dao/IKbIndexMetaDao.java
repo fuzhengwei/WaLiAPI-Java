@@ -5,7 +5,7 @@ import org.apache.ibatis.annotations.Param;
 import waliapi.xiaofuge.cn.infrastructure.dao.po.KbIndexMetaPO;
 
 /**
- * 索引元数据 DAO 接口
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Mapper
 public interface IKbIndexMetaDao {

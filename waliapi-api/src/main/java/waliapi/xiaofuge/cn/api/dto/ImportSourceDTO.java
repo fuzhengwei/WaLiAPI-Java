@@ -4,7 +4,7 @@ import lombok.Data;
 import java.util.List;
 
 /**
- * 多源导入请求 DTO
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 public class ImportSourceDTO {

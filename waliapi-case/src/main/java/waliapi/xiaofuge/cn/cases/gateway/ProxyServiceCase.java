@@ -26,7 +26,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 网关代理用例服务 — 编排协议检测、安全扫描、调度转发、日志记录
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Service

@@ -5,6 +5,9 @@ import waliapi.xiaofuge.cn.domain.gateway.model.entity.ProxyRequestEntity;
 import waliapi.xiaofuge.cn.domain.gateway.model.entity.ProxyResponseEntity;
 import java.util.function.Consumer;
 
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 public interface IChannelAdaptor {
     String getType();
     ProxyResponseEntity forward(ChannelEntity channel, ProxyRequestEntity request);

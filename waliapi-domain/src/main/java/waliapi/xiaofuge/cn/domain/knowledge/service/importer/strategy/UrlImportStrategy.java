@@ -9,9 +9,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
 /**
- * URL 抓取导入策略
- * <p>
- * 通过 HTTP GET 抓取单个 URL 内容，分块后导入知识库。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Component

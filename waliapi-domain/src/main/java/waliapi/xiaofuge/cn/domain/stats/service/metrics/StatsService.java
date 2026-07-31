@@ -7,6 +7,9 @@ import waliapi.xiaofuge.cn.domain.log.model.entity.LogStatsEntity;
 import waliapi.xiaofuge.cn.domain.stats.service.IStatsService;
 import waliapi.xiaofuge.cn.domain.stats.adapter.port.IStatsRepository;
 import waliapi.xiaofuge.cn.domain.stats.model.valobj.DashboardStatsVO;
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 
 @Slf4j
 @Component

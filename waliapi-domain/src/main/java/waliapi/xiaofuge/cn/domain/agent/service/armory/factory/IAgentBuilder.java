@@ -8,10 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Agent 构建器接口
- * <p>
- * 每种 Agent 类型（LLM/Sequential/Parallel/Loop）实现此接口，
- * 由 AgentArmoryService 根据 AgentTypeVO 路由到对应构建器。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface IAgentBuilder {
 

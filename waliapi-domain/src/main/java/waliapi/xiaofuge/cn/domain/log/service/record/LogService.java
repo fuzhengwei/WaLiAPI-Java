@@ -10,6 +10,9 @@ import waliapi.xiaofuge.cn.domain.log.model.entity.RequestLogEntity;
 
 import java.util.List;
 import java.util.UUID;
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 
 @Slf4j
 @Component

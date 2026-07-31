@@ -331,3 +331,66 @@ Action:
 
 Identify and stop the process that's listening on port 8899 or configure this application to listen on another port.
 
+26-07-31.21:35:29.479 [main            ] INFO  Application            - Starting Application v1.0.0-SNAPSHOT using Java 17.0.9 with PID 46850 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/waliapi-app.jar started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java)
+26-07-31.21:35:29.480 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-31.21:35:31.032 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port 8899 (http)
+26-07-31.21:35:31.046 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8899"]
+26-07-31.21:35:31.047 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-07-31.21:35:31.048 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/10.1.36]
+26-07-31.21:35:31.086 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-07-31.21:35:31.087 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1557 ms
+26-07-31.21:35:31.481 [main            ] INFO  AgentArmoryService     - Agent 构建器注册完成: [parallel, loop, sequential, llm]
+26-07-31.21:35:31.678 [main            ] INFO  SearchStrategyFactory  - 搜索策略注册完成: [hybrid, vector, keyword]
+26-07-31.21:35:31.681 [main            ] INFO  IndexService           - HNSW 索引目录: /Users/fuzhengwei/DevOps/WaLiAPI-Java/data/index
+26-07-31.21:35:31.683 [main            ] INFO  ImporterService        - 导入策略注册完成: [git, local_dir, url]
+26-07-31.21:35:31.763 [main            ] INFO  WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+26-07-31.21:35:31.786 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-07-31.21:35:32.071 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8899"]
+26-07-31.21:35:32.086 [main            ] INFO  TomcatWebServer        - Tomcat started on port 8899 (http) with context path '/'
+26-07-31.21:35:32.099 [main            ] INFO  Application            - Started Application in 3.076 seconds (process running for 3.555)
+26-07-31.21:35:42.560 [http-nio-8899-exec-1] INFO  [/]                    - Initializing Spring DispatcherServlet 'dispatcherServlet'
+26-07-31.21:35:42.561 [http-nio-8899-exec-1] INFO  DispatcherServlet      - Initializing Servlet 'dispatcherServlet'
+26-07-31.21:35:42.562 [http-nio-8899-exec-1] INFO  DispatcherServlet      - Completed initialization in 1 ms
+26-07-31.21:35:43.142 [http-nio-8899-exec-5] INFO  HikariDataSource       - WaLiAPI_HikariCP - Starting...
+26-07-31.21:35:43.384 [http-nio-8899-exec-5] INFO  HikariPool             - WaLiAPI_HikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@27a709e8
+26-07-31.21:35:43.385 [http-nio-8899-exec-5] INFO  HikariDataSource       - WaLiAPI_HikariCP - Start completed.
+26-07-31.21:35:58.535 [SpringApplicationShutdownHook] INFO  GracefulShutdown       - Commencing graceful shutdown. Waiting for active requests to complete
+26-07-31.21:35:58.544 [tomcat-shutdown ] INFO  GracefulShutdown       - Graceful shutdown complete
+26-07-31.21:35:58.549 [SpringApplicationShutdownHook] INFO  HikariDataSource       - WaLiAPI_HikariCP - Shutdown initiated...
+26-07-31.21:35:58.560 [SpringApplicationShutdownHook] INFO  HikariDataSource       - WaLiAPI_HikariCP - Shutdown completed.
+26-07-31.21:36:05.854 [main            ] INFO  Application            - Starting Application v1.0.0-SNAPSHOT using Java 17.0.9 with PID 46916 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/waliapi-app.jar started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java)
+26-07-31.21:36:05.856 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-31.21:36:07.194 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port 8899 (http)
+26-07-31.21:36:07.206 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8899"]
+26-07-31.21:36:07.207 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-07-31.21:36:07.207 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/10.1.36]
+26-07-31.21:36:07.238 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-07-31.21:36:07.239 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1333 ms
+26-07-31.21:36:07.612 [main            ] INFO  AgentArmoryService     - Agent 构建器注册完成: [parallel, loop, sequential, llm]
+26-07-31.21:36:07.803 [main            ] INFO  SearchStrategyFactory  - 搜索策略注册完成: [hybrid, vector, keyword]
+26-07-31.21:36:07.806 [main            ] INFO  IndexService           - HNSW 索引目录: /Users/fuzhengwei/DevOps/WaLiAPI-Java/data/index
+26-07-31.21:36:07.809 [main            ] INFO  ImporterService        - 导入策略注册完成: [git, local_dir, url]
+26-07-31.21:36:07.891 [main            ] INFO  WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+26-07-31.21:36:07.911 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-07-31.21:36:08.217 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8899"]
+26-07-31.21:36:08.231 [main            ] INFO  TomcatWebServer        - Tomcat started on port 8899 (http) with context path '/'
+26-07-31.21:36:08.246 [main            ] INFO  Application            - Started Application in 2.817 seconds (process running for 3.233)
+26-07-31.21:36:09.092 [http-nio-8899-exec-1] INFO  [/]                    - Initializing Spring DispatcherServlet 'dispatcherServlet'
+26-07-31.21:36:09.092 [http-nio-8899-exec-1] INFO  DispatcherServlet      - Initializing Servlet 'dispatcherServlet'
+26-07-31.21:36:09.093 [http-nio-8899-exec-1] INFO  DispatcherServlet      - Completed initialization in 1 ms
+26-07-31.21:36:12.961 [http-nio-8899-exec-3] INFO  HikariDataSource       - WaLiAPI_HikariCP - Starting...
+26-07-31.21:36:13.186 [http-nio-8899-exec-3] INFO  HikariPool             - WaLiAPI_HikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@20b971ed
+26-07-31.21:36:13.187 [http-nio-8899-exec-3] INFO  HikariDataSource       - WaLiAPI_HikariCP - Start completed.
+26-07-31.21:36:58.694 [http-nio-8899-exec-8] INFO  AgentChatService       - Created session 29420eff-302b-4f2c-b159-7f2c0d4d7f67 for agent code
+26-07-31.21:36:58.717 [http-nio-8899-exec-8] INFO  Dispatcher             - Dispatched model=agnes-2.0-flash to channel=agnes upstream=agnes-2.0-flash
+26-07-31.21:37:21.373 [http-nio-8899-exec-9] INFO  RagService             - RAG问答: kbId=64467964-b0b2-45b1-84c1-889f68e13595, query=协议, chatModel=gpt-4.1, topK=3
+26-07-31.21:37:21.374 [http-nio-8899-exec-9] INFO  EmbedderService        - 嵌入请求: texts=1, model=text-embedding-3-small
+26-07-31.21:37:21.380 [http-nio-8899-exec-9] INFO  Dispatcher             - Dispatched model=text-embedding-3-small to channel=itedus upstream=text-embedding-3-small
+26-07-31.21:37:21.380 [http-nio-8899-exec-9] INFO  EmbedderService        - 调用嵌入API: channel=itedus, model=text-embedding-3-small, texts=1
+26-07-31.21:37:24.936 [http-nio-8899-exec-9] INFO  EmbedderService        - 嵌入API调用成功: channel=itedus, count=1
+26-07-31.21:37:24.936 [http-nio-8899-exec-9] INFO  EmbedderService        - 嵌入完成: count=1, dim=1536
+26-07-31.21:37:24.937 [http-nio-8899-exec-9] INFO  RetrieverService       - 混合搜索: kbId=64467964-b0b2-45b1-84c1-889f68e13595, topK=3, vectorWeight=0.7, keywordWeight=0.3
+26-07-31.21:37:24.937 [http-nio-8899-exec-9] INFO  RetrieverService       - 向量搜索: kbId=64467964-b0b2-45b1-84c1-889f68e13595, topK=10
+26-07-31.21:37:24.998 [http-nio-8899-exec-9] INFO  RetrieverService       - 关键词搜索: kbId=64467964-b0b2-45b1-84c1-889f68e13595, query=协议, topK=10
+26-07-31.21:37:24.998 [http-nio-8899-exec-9] INFO  RetrieverService       - FTS查询: +协议*
+26-07-31.21:37:25.033 [http-nio-8899-exec-9] INFO  Dispatcher             - Dispatched model=gpt-4.1 to channel=itedus upstream=gpt-4.1

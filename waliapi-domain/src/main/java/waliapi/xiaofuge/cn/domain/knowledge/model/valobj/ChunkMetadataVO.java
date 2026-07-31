@@ -6,8 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * 分块元数据值对象
- * 记录分块的来源位置和语义信息
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 @Builder

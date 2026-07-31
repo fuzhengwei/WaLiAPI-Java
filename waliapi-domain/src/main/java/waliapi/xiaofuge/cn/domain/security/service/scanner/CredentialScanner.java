@@ -11,7 +11,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * 凭证扫描器 — 检测 API Key、私钥、JWT、AWS、GitHub、Slack 及通用密码/令牌模式。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Component
 public class CredentialScanner implements ISubScanner {

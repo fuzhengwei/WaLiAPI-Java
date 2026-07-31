@@ -6,8 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * 分块配置值对象
- * 定义文本分块的大小和重叠参数
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 @Builder

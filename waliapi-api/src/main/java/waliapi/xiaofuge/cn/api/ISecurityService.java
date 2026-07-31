@@ -7,7 +7,7 @@ import waliapi.xiaofuge.cn.api.dto.SecurityFindingDTO;
 import java.util.List;
 
 /**
- * 安全管理服务接口
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface ISecurityService {
 

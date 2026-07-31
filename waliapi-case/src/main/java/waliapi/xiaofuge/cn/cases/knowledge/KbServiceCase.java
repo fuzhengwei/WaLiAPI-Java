@@ -30,8 +30,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * 知识库用例服务实现
- * 实现 IKbService 接口，调用 domain 层服务完成业务逻辑
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Service

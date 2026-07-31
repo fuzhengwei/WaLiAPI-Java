@@ -62,11 +62,15 @@
     </delete>
 
     <!-- FULLTEXT 关键词搜索，使用 ngram 解析器，BOOLEAN MODE -->
+    <!-- 注意：BOOLEAN MODE 要求通配符 +* 不被引号包裹，因此用 ${} 而非 #{}
+         Java 侧 buildFtsQuery 已做严格白名单过滤（仅允许字母数字/CJK/+*空格）
+         此处 <bind> 做二次防御：移除 SQL 元字符 -->
     <select id="fulltextSearch" resultMap="KbChunkMap">
+        <bind name="safeQuery" value="query.replaceAll('[^a-zA-Z0-9\\u4e00-\\u9fff\\s+*]', '').trim()" />
         SELECT <include refid="allColumns"/>
         FROM kb_chunks
         WHERE kb_id = #{kbId}
-          AND MATCH(content) AGAINST('${query}' IN BOOLEAN MODE)
+          AND MATCH(content) AGAINST('${safeQuery}' IN BOOLEAN MODE)
         LIMIT #{limit}
     </select>
 

@@ -6,7 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * 创建知识库请求DTO
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 @Builder

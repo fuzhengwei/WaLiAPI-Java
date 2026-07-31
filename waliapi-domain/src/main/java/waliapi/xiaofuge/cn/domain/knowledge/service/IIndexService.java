@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 索引管理服务接口
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface IIndexService {
     Map<String, Object> buildIndex(String kbId);

@@ -6,6 +6,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.util.concurrent.TimeUnit;
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 
 @Configuration
 public class GuavaConfig {

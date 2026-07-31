@@ -7,7 +7,7 @@ import waliapi.xiaofuge.cn.api.dto.AgentConfigDTO;
 import java.util.List;
 
 /**
- * Agent 管理服务接口
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface IAgentService {
     List<AgentConfigDTO> listAgents();

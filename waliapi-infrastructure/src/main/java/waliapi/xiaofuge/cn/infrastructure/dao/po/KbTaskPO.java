@@ -3,8 +3,7 @@ package waliapi.xiaofuge.cn.infrastructure.dao.po;
 import lombok.Data;
 
 /**
- * 知识库任务PO
- * 对应 kb_tasks 表
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Data
 public class KbTaskPO {

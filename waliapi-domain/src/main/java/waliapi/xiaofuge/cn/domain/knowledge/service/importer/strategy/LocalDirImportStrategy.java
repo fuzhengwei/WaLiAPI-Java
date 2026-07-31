@@ -6,9 +6,7 @@ import org.springframework.stereotype.Component;
 import java.nio.file.Paths;
 
 /**
- * 本地目录导入策略
- * <p>
- * 遍历本地目录下的文件，分块后导入知识库。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Component

@@ -3,9 +3,7 @@ package waliapi.xiaofuge.cn.domain.knowledge.service.importer.strategy;
 import java.util.List;
 
 /**
- * 导入策略接口
- * <p>
- * 每种导入源（Git/URL/本地目录）实现此接口，由 ImporterService 根据 sourceType 分发。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface ImportStrategy {
 

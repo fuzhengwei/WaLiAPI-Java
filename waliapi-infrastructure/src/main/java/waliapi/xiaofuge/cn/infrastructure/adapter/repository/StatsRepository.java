@@ -7,6 +7,9 @@ import waliapi.xiaofuge.cn.domain.stats.adapter.port.IStatsRepository;
 import waliapi.xiaofuge.cn.infrastructure.dao.ILogDao;
 
 import java.util.Map;
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 
 @Slf4j
 @Repository

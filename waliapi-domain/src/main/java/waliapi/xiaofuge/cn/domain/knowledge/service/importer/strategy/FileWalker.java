@@ -8,9 +8,7 @@ import java.nio.file.attribute.BasicFileAttributes;
 import java.util.*;
 
 /**
- * 文件遍历工具：Git 和 LocalDir 策略共享的目录遍历逻辑。
- * <p>
- * 封装了忽略目录过滤、扩展名过滤、文件大小限制等通用规则。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 public class FileWalker {

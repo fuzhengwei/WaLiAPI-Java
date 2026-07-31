@@ -3,6 +3,9 @@ package waliapi.xiaofuge.cn.cases.agent;
 import waliapi.xiaofuge.cn.api.dto.AgentConfigDTO;
 import java.util.List;
 
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 public interface IAgentArmoryCase {
     List<AgentConfigDTO> queryAgentList();
     AgentConfigDTO queryAgent(String id);

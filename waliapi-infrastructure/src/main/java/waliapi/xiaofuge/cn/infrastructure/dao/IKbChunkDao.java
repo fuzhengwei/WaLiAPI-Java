@@ -7,8 +7,7 @@ import waliapi.xiaofuge.cn.infrastructure.dao.po.KbChunkPO;
 import java.util.List;
 
 /**
- * 知识库分块 DAO 接口
- * 支持 FULLTEXT 关键词搜索（ngram 解析器）
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Mapper
 public interface IKbChunkDao {

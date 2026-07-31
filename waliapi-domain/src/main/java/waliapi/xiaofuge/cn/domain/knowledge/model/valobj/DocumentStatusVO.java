@@ -3,8 +3,7 @@ package waliapi.xiaofuge.cn.domain.knowledge.model.valobj;
 import lombok.Getter;
 
 /**
- * 文档状态枚举
- * 表示文档在知识库中的处理阶段
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Getter
 public enum DocumentStatusVO {

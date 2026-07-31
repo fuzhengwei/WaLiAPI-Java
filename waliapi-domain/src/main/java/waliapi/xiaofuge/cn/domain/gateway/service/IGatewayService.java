@@ -6,7 +6,7 @@ import waliapi.xiaofuge.cn.domain.gateway.model.entity.ProxyResponseEntity;
 import java.util.function.Consumer;
 
 /**
- * 网关代理服务接口
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 public interface IGatewayService {
     ProxyResponseEntity forward(ProxyRequestEntity request);

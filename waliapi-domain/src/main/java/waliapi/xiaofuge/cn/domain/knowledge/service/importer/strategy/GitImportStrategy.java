@@ -8,9 +8,7 @@ import java.nio.file.Path;
 import java.util.List;
 
 /**
- * Git 仓库导入策略
- * <p>
- * 克隆远程仓库到临时目录，然后通过 FileWalker 遍历文件并导入。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Component

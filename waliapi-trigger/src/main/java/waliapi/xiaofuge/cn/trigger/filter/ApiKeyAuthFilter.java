@@ -11,13 +11,7 @@ import java.io.IOException;
 import java.util.Set;
 
 /**
- * API Key Authentication Filter
- *
- * Intercepts protected API endpoints and validates the API key from:
- * - Authorization: Bearer <key>
- * - x-api-key: <key>
- *
- * Whitelisted paths (health, admin API, MCP) bypass authentication.
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Component

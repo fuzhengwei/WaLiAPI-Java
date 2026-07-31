@@ -7,6 +7,9 @@ import waliapi.xiaofuge.cn.api.dto.ChannelStatsDTO;
 import waliapi.xiaofuge.cn.api.dto.TestChannelResultDTO;
 import java.util.List;
 
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 public interface IChannelService {
     List<ChannelDTO> listChannels();
     ChannelDTO getChannel(String id);

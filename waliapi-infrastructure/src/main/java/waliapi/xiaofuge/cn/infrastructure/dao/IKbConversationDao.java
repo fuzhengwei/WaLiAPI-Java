@@ -7,7 +7,7 @@ import waliapi.xiaofuge.cn.infrastructure.dao.po.KbConversationPO;
 import java.util.List;
 
 /**
- * 知识库对话历史 DAO 接口
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Mapper
 public interface IKbConversationDao {

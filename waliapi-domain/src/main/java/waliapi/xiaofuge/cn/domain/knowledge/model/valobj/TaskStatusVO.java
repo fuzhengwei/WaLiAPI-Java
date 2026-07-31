@@ -3,8 +3,7 @@ package waliapi.xiaofuge.cn.domain.knowledge.model.valobj;
 import lombok.Getter;
 
 /**
- * 任务状态枚举
- * 表示异步任务的执行状态
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Getter
 public enum TaskStatusVO {

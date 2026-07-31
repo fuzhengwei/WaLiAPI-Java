@@ -12,11 +12,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * 文本分块服务
- * 对应 Rust 版 text_splitter 模块
- * <p>
- * 负责将原始文本或 Markdown 文档按近似 token 数切分为多个分块，
- * 保留上下文重叠区域，并为每个分块附加元数据。
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Component
