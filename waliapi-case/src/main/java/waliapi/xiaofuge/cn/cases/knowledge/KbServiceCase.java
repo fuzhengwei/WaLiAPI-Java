@@ -15,11 +15,13 @@ import waliapi.xiaofuge.cn.domain.knowledge.model.entity.RagAnswerEntity;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.SearchResultEntity;
 import waliapi.xiaofuge.cn.domain.knowledge.model.valobj.ChunkConfigVO;
 import waliapi.xiaofuge.cn.domain.knowledge.model.valobj.ChunkMetadataVO;
-import waliapi.xiaofuge.cn.domain.knowledge.service.EmbedderService;
-import waliapi.xiaofuge.cn.domain.knowledge.service.ImporterService;
-import waliapi.xiaofuge.cn.domain.knowledge.service.IndexService;
-import waliapi.xiaofuge.cn.domain.knowledge.service.RagService;
-import waliapi.xiaofuge.cn.domain.knowledge.service.TextSplitter;
+import waliapi.xiaofuge.cn.domain.knowledge.service.ITextSplitter;
+import waliapi.xiaofuge.cn.domain.knowledge.service.IEmbedderService;
+import waliapi.xiaofuge.cn.domain.knowledge.service.IImporterService;
+import waliapi.xiaofuge.cn.domain.knowledge.service.IIndexService;
+import waliapi.xiaofuge.cn.domain.knowledge.service.IRagService;
+import waliapi.xiaofuge.cn.domain.knowledge.service.rag.RagService;
+import waliapi.xiaofuge.cn.domain.knowledge.service.index.IndexService;
 import waliapi.xiaofuge.cn.types.exception.AppException;
 
 import java.nio.ByteBuffer;
@@ -36,15 +38,15 @@ import java.util.stream.Collectors;
 public class KbServiceCase implements IKbServiceCase {
 
     private final IKbRepository kbRepository;
-    private final RagService ragService;
-    private final TextSplitter textSplitter;
-    private final EmbedderService embedderService;
-    private final IndexService indexService;
-    private final ImporterService importerService;
+    private final IRagService ragService;
+    private final ITextSplitter textSplitter;
+    private final IEmbedderService embedderService;
+    private final IIndexService indexService;
+    private final IImporterService importerService;
 
-    public KbServiceCase(IKbRepository kbRepository, RagService ragService,
-                         TextSplitter textSplitter, EmbedderService embedderService,
-                         IndexService indexService, ImporterService importerService) {
+    public KbServiceCase(IKbRepository kbRepository, IRagService ragService,
+                         ITextSplitter textSplitter, IEmbedderService embedderService,
+                         IIndexService indexService, IImporterService importerService) {
         this.kbRepository = kbRepository;
         this.ragService = ragService;
         this.textSplitter = textSplitter;
@@ -605,19 +607,11 @@ public class KbServiceCase implements IKbServiceCase {
         int chunkCount = 0;
         String sourceId = UUID.randomUUID().toString();
 
-        if ("git".equals(sourceType)) {
-            chunkCount = importerService.importGitRepo(kbId, sourceId, dto.getRepoUrl(),
-                    dto.getBranch(), dto.getToken(), dto.getExcludedDirs(),
-                    dto.getIncludedFiles(), dto.getMaxFileSize() != null ? dto.getMaxFileSize() : 0);
-        } else if ("url".equals(sourceType)) {
-            chunkCount = importerService.importUrl(kbId, sourceId, dto.getUrl());
-        } else if ("local_dir".equals(sourceType)) {
-            chunkCount = importerService.importLocalDir(kbId, sourceId, dto.getDirPath(),
-                    dto.getExcludedDirs(), dto.getIncludedFiles(),
-                    dto.getMaxFileSize() != null ? dto.getMaxFileSize() : 0);
-        } else {
-            return Map.of("success", false, "message", "不支持的来源类型: " + sourceType);
-        }
+        chunkCount = importerService.importSource(kbId, sourceId, sourceType,
+                dto.getRepoUrl(), dto.getBranch(), dto.getToken(),
+                dto.getUrl(), dto.getDirPath(),
+                dto.getExcludedDirs(), dto.getIncludedFiles(),
+                dto.getMaxFileSize());
 
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("success", chunkCount > 0);

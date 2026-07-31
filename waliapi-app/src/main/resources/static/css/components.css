@@ -115,7 +115,7 @@ select.input{cursor:pointer;appearance:none;background-image:url("data:image/svg
 
 /* ===== Empty / Loading ===== */
 .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:240px;border-radius:var(--rs-2xl);text-align:center;color:var(--muted-foreground);padding:40px 24px}
-.empty svg{width:44px;height:44px;opacity:.3}
+.empty svg{width:32px;height:32px;opacity:.3}
 .empty-title{font-size:15px;font-weight:600;color:var(--foreground)}
 .empty-desc{font-size:13px;max-width:300px}
 .loading{display:inline-block;width:16px;height:16px;border:2px solid rgba(47,111,237,.2);border-top-color:var(--primary);border-radius:50%;animation:spin .6s linear infinite}

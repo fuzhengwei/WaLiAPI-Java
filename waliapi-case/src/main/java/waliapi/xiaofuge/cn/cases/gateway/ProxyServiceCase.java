@@ -8,14 +8,14 @@ import waliapi.xiaofuge.cn.api.IProxyService;
 import waliapi.xiaofuge.cn.domain.channel.adapter.port.IChannelRepository;
 import waliapi.xiaofuge.cn.domain.gateway.model.entity.ProxyRequestEntity;
 import waliapi.xiaofuge.cn.domain.gateway.model.entity.ProxyResponseEntity;
-import waliapi.xiaofuge.cn.domain.gateway.service.ProxyService;
+import waliapi.xiaofuge.cn.domain.gateway.service.IGatewayService;
 import waliapi.xiaofuge.cn.domain.log.adapter.port.ILogRepository;
 import waliapi.xiaofuge.cn.domain.log.model.entity.RequestLogEntity;
 import waliapi.xiaofuge.cn.domain.protocol.model.valobj.ProtocolFormatVO;
-import waliapi.xiaofuge.cn.domain.protocol.service.ProtocolDetector;
+import waliapi.xiaofuge.cn.domain.protocol.service.protocol.ProtocolDetector;
 import waliapi.xiaofuge.cn.domain.security.model.entity.SecurityScanResultEntity;
 import waliapi.xiaofuge.cn.domain.security.model.valobj.SecuritySettings;
-import waliapi.xiaofuge.cn.domain.security.service.SecurityScanner;
+import waliapi.xiaofuge.cn.domain.security.service.ISecurityScanner;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
@@ -32,15 +32,15 @@ import java.util.Map;
 @Service
 public class ProxyServiceCase implements IProxyService {
 
-    private final ProxyService proxyService;
+    private final IGatewayService proxyService;
     private final IChannelRepository channelRepository;
-    private final SecurityScanner securityScanner;
+    private final ISecurityScanner securityScanner;
     private final SecuritySettings securitySettings;
     private final ILogRepository logRepository;
 
-    public ProxyServiceCase(ProxyService proxyService,
+    public ProxyServiceCase(IGatewayService proxyService,
                             IChannelRepository channelRepository,
-                            SecurityScanner securityScanner,
+                            ISecurityScanner securityScanner,
                             SecuritySettings securitySettings,
                             ILogRepository logRepository) {
         this.proxyService = proxyService;

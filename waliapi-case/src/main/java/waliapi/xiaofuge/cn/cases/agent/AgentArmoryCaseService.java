@@ -6,8 +6,8 @@ import waliapi.xiaofuge.cn.api.dto.AgentChatResponseDTO;
 import waliapi.xiaofuge.cn.api.dto.AgentConfigDTO;
 import waliapi.xiaofuge.cn.domain.agent.adapter.port.IAgentRepository;
 import waliapi.xiaofuge.cn.domain.agent.model.entity.AgentConfigEntity;
-import waliapi.xiaofuge.cn.domain.agent.service.AgentArmoryService;
-import waliapi.xiaofuge.cn.domain.agent.service.AgentChatService;
+import waliapi.xiaofuge.cn.domain.agent.service.IAgentArmoryService;
+import waliapi.xiaofuge.cn.domain.agent.service.IAgentChatService;
 import waliapi.xiaofuge.cn.types.exception.AppException;
 import waliapi.xiaofuge.cn.types.enums.ResponseCode;
 
@@ -18,12 +18,12 @@ import java.util.stream.Collectors;
 public class AgentArmoryCaseService implements IAgentArmoryCase {
 
     private final IAgentRepository agentRepository;
-    private final AgentArmoryService armoryService;
-    private final AgentChatService chatService;
+    private final IAgentArmoryService armoryService;
+    private final IAgentChatService chatService;
 
     public AgentArmoryCaseService(IAgentRepository agentRepository,
-                                   AgentArmoryService armoryService,
-                                   AgentChatService chatService) {
+                                   IAgentArmoryService armoryService,
+                                   IAgentChatService chatService) {
         this.agentRepository = agentRepository;
         this.armoryService = armoryService;
         this.chatService = chatService;

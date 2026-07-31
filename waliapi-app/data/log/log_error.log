@@ -121,3 +121,33 @@ org.springframework.web.client.HttpClientErrorException$Unauthorized: 401 Unauth
 	at java.base/java.lang.Thread.run(Thread.java:842)
 26-07-31.16:15:33.208 [http-nio-8899-exec-5] WARN  DefaultHandlerExceptionResolver - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'PUT' is not supported]
 26-07-31.16:17:43.545 [http-nio-8899-exec-6] WARN  DefaultHandlerExceptionResolver - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'PUT' is not supported]
+26-07-31.20:27:08.092 [main            ] WARN  AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.support.BeanDefinitionOverrideException: Invalid bean definition with name 'dispatcher' defined in class path resource [waliapi/xiaofuge/cn/config/WaLiApiConfig.class]: Cannot register bean definition [Root bean: class=null; scope=; abstract=false; lazyInit=null; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; fallback=false; factoryBeanName=waLiApiConfig; factoryMethodName=dispatcher; initMethodNames=null; destroyMethodNames=[(inferred)]; defined in class path resource [waliapi/xiaofuge/cn/config/WaLiApiConfig.class]] for bean 'dispatcher' since there is already [Generic bean: class=waliapi.xiaofuge.cn.domain.channel.service.dispatcher.Dispatcher; scope=singleton; abstract=false; lazyInit=null; autowireMode=0; dependencyCheck=0; autowireCandidate=true; primary=false; fallback=false; factoryBeanName=null; factoryMethodName=null; initMethodNames=null; destroyMethodNames=null; defined in URL [jar:file:/Users/fuzhengwei/.m2/repository/waliapi/xiaofuge/waliapi-domain/1.0.0-SNAPSHOT/waliapi-domain-1.0.0-SNAPSHOT.jar!/waliapi/xiaofuge/cn/domain/channel/service/dispatcher/Dispatcher.class]] bound.
+26-07-31.20:27:08.127 [main            ] ERROR LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+The bean 'dispatcher', defined in class path resource [waliapi/xiaofuge/cn/config/WaLiApiConfig.class], could not be registered. A bean with that name has already been defined in URL [jar:file:/Users/fuzhengwei/.m2/repository/waliapi/xiaofuge/waliapi-domain/1.0.0-SNAPSHOT/waliapi-domain-1.0.0-SNAPSHOT.jar!/waliapi/xiaofuge/cn/domain/channel/service/dispatcher/Dispatcher.class] and overriding is disabled.
+
+Action:
+
+Consider renaming one of the beans or enabling overriding by setting spring.main.allow-bean-definition-overriding=true
+
+26-07-31.20:27:26.786 [main            ] WARN  AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.support.BeanDefinitionOverrideException: Invalid bean definition with name 'dispatcher' defined in class path resource [waliapi/xiaofuge/cn/config/WaLiApiConfig.class]: Cannot register bean definition [Root bean: class=null; scope=; abstract=false; lazyInit=null; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; fallback=false; factoryBeanName=waLiApiConfig; factoryMethodName=dispatcher; initMethodNames=null; destroyMethodNames=[(inferred)]; defined in class path resource [waliapi/xiaofuge/cn/config/WaLiApiConfig.class]] for bean 'dispatcher' since there is already [Generic bean: class=waliapi.xiaofuge.cn.domain.channel.service.dispatcher.Dispatcher; scope=singleton; abstract=false; lazyInit=null; autowireMode=0; dependencyCheck=0; autowireCandidate=true; primary=false; fallback=false; factoryBeanName=null; factoryMethodName=null; initMethodNames=null; destroyMethodNames=null; defined in URL [jar:file:/Users/fuzhengwei/.m2/repository/waliapi/xiaofuge/waliapi-domain/1.0.0-SNAPSHOT/waliapi-domain-1.0.0-SNAPSHOT.jar!/waliapi/xiaofuge/cn/domain/channel/service/dispatcher/Dispatcher.class]] bound.
+26-07-31.20:27:26.827 [main            ] ERROR LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+The bean 'dispatcher', defined in class path resource [waliapi/xiaofuge/cn/config/WaLiApiConfig.class], could not be registered. A bean with that name has already been defined in URL [jar:file:/Users/fuzhengwei/.m2/repository/waliapi/xiaofuge/waliapi-domain/1.0.0-SNAPSHOT/waliapi-domain-1.0.0-SNAPSHOT.jar!/waliapi/xiaofuge/cn/domain/channel/service/dispatcher/Dispatcher.class] and overriding is disabled.
+
+Action:
+
+Consider renaming one of the beans or enabling overriding by setting spring.main.allow-bean-definition-overriding=true
+

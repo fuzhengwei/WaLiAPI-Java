@@ -269,3 +269,69 @@ org.springframework.web.client.HttpClientErrorException$Unauthorized: 401 Unauth
 26-07-31.16:26:47.241 [http-nio-8899-exec-4] INFO  RetrieverService       - FTS查询: +road* +map*
 26-07-31.16:26:47.271 [http-nio-8899-exec-4] INFO  Dispatcher             - Dispatched model=gpt-4.1 to channel=itedus upstream=gpt-4.1
 26-07-31.16:26:47.271 [http-nio-8899-exec-5] INFO  Dispatcher             - Dispatched model=gpt-4.1 to channel=itedus upstream=gpt-4.1
+26-07-31.16:46:41.359 [SpringApplicationShutdownHook] INFO  GracefulShutdown       - Commencing graceful shutdown. Waiting for active requests to complete
+26-07-31.16:46:41.369 [tomcat-shutdown ] INFO  GracefulShutdown       - Graceful shutdown complete
+26-07-31.16:46:41.375 [SpringApplicationShutdownHook] INFO  HikariDataSource       - WaLiAPI_HikariCP - Shutdown initiated...
+26-07-31.16:46:41.377 [SpringApplicationShutdownHook] INFO  HikariDataSource       - WaLiAPI_HikariCP - Shutdown completed.
+26-07-31.20:27:07.723 [main            ] INFO  Application            - Starting Application using Java 17.0.9 with PID 41386 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/classes started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app)
+26-07-31.20:27:07.724 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-31.20:27:08.092 [main            ] WARN  AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.support.BeanDefinitionOverrideException: Invalid bean definition with name 'dispatcher' defined in class path resource [waliapi/xiaofuge/cn/config/WaLiApiConfig.class]: Cannot register bean definition [Root bean: class=null; scope=; abstract=false; lazyInit=null; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; fallback=false; factoryBeanName=waLiApiConfig; factoryMethodName=dispatcher; initMethodNames=null; destroyMethodNames=[(inferred)]; defined in class path resource [waliapi/xiaofuge/cn/config/WaLiApiConfig.class]] for bean 'dispatcher' since there is already [Generic bean: class=waliapi.xiaofuge.cn.domain.channel.service.dispatcher.Dispatcher; scope=singleton; abstract=false; lazyInit=null; autowireMode=0; dependencyCheck=0; autowireCandidate=true; primary=false; fallback=false; factoryBeanName=null; factoryMethodName=null; initMethodNames=null; destroyMethodNames=null; defined in URL [jar:file:/Users/fuzhengwei/.m2/repository/waliapi/xiaofuge/waliapi-domain/1.0.0-SNAPSHOT/waliapi-domain-1.0.0-SNAPSHOT.jar!/waliapi/xiaofuge/cn/domain/channel/service/dispatcher/Dispatcher.class]] bound.
+26-07-31.20:27:08.117 [main            ] INFO  ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+26-07-31.20:27:08.127 [main            ] ERROR LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+The bean 'dispatcher', defined in class path resource [waliapi/xiaofuge/cn/config/WaLiApiConfig.class], could not be registered. A bean with that name has already been defined in URL [jar:file:/Users/fuzhengwei/.m2/repository/waliapi/xiaofuge/waliapi-domain/1.0.0-SNAPSHOT/waliapi-domain-1.0.0-SNAPSHOT.jar!/waliapi/xiaofuge/cn/domain/channel/service/dispatcher/Dispatcher.class] and overriding is disabled.
+
+Action:
+
+Consider renaming one of the beans or enabling overriding by setting spring.main.allow-bean-definition-overriding=true
+
+26-07-31.20:27:26.426 [main            ] INFO  Application            - Starting Application using Java 17.0.9 with PID 41480 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/classes started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app)
+26-07-31.20:27:26.427 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-31.20:27:26.786 [main            ] WARN  AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.support.BeanDefinitionOverrideException: Invalid bean definition with name 'dispatcher' defined in class path resource [waliapi/xiaofuge/cn/config/WaLiApiConfig.class]: Cannot register bean definition [Root bean: class=null; scope=; abstract=false; lazyInit=null; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; fallback=false; factoryBeanName=waLiApiConfig; factoryMethodName=dispatcher; initMethodNames=null; destroyMethodNames=[(inferred)]; defined in class path resource [waliapi/xiaofuge/cn/config/WaLiApiConfig.class]] for bean 'dispatcher' since there is already [Generic bean: class=waliapi.xiaofuge.cn.domain.channel.service.dispatcher.Dispatcher; scope=singleton; abstract=false; lazyInit=null; autowireMode=0; dependencyCheck=0; autowireCandidate=true; primary=false; fallback=false; factoryBeanName=null; factoryMethodName=null; initMethodNames=null; destroyMethodNames=null; defined in URL [jar:file:/Users/fuzhengwei/.m2/repository/waliapi/xiaofuge/waliapi-domain/1.0.0-SNAPSHOT/waliapi-domain-1.0.0-SNAPSHOT.jar!/waliapi/xiaofuge/cn/domain/channel/service/dispatcher/Dispatcher.class]] bound.
+26-07-31.20:27:26.817 [main            ] INFO  ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+26-07-31.20:27:26.827 [main            ] ERROR LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+The bean 'dispatcher', defined in class path resource [waliapi/xiaofuge/cn/config/WaLiApiConfig.class], could not be registered. A bean with that name has already been defined in URL [jar:file:/Users/fuzhengwei/.m2/repository/waliapi/xiaofuge/waliapi-domain/1.0.0-SNAPSHOT/waliapi-domain-1.0.0-SNAPSHOT.jar!/waliapi/xiaofuge/cn/domain/channel/service/dispatcher/Dispatcher.class] and overriding is disabled.
+
+Action:
+
+Consider renaming one of the beans or enabling overriding by setting spring.main.allow-bean-definition-overriding=true
+
+26-07-31.20:28:36.369 [main            ] INFO  Application            - Starting Application using Java 17.0.9 with PID 41709 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/classes started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app)
+26-07-31.20:28:36.370 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-31.20:28:37.334 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port 8899 (http)
+26-07-31.20:28:37.344 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8899"]
+26-07-31.20:28:37.345 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-07-31.20:28:37.345 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/10.1.36]
+26-07-31.20:28:37.405 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-07-31.20:28:37.405 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1012 ms
+26-07-31.20:28:37.679 [main            ] INFO  AgentArmoryService     - Agent 构建器注册完成: [parallel, loop, sequential, llm]
+26-07-31.20:28:37.865 [main            ] INFO  SearchStrategyFactory  - 搜索策略注册完成: [hybrid, vector, keyword]
+26-07-31.20:28:37.870 [main            ] INFO  ImporterService        - 导入策略注册完成: [git, local_dir, url]
+26-07-31.20:28:37.930 [main            ] INFO  WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+26-07-31.20:28:37.947 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-07-31.20:28:38.164 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8899"]
+26-07-31.20:28:38.179 [main            ] INFO  TomcatWebServer        - Tomcat started on port 8899 (http) with context path '/'
+26-07-31.20:28:38.186 [main            ] INFO  Application            - Started Application in 2.157 seconds (process running for 2.472)
+26-07-31.20:28:44.785 [http-nio-8899-exec-1] INFO  [/]                    - Initializing Spring DispatcherServlet 'dispatcherServlet'
+26-07-31.20:28:44.786 [http-nio-8899-exec-1] INFO  DispatcherServlet      - Initializing Servlet 'dispatcherServlet'
+26-07-31.20:28:44.787 [http-nio-8899-exec-1] INFO  DispatcherServlet      - Completed initialization in 1 ms
+26-07-31.20:28:44.827 [http-nio-8899-exec-1] INFO  HikariDataSource       - WaLiAPI_HikariCP - Starting...
+26-07-31.20:28:45.110 [http-nio-8899-exec-1] INFO  HikariPool             - WaLiAPI_HikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@c529d4d
+26-07-31.20:28:45.111 [http-nio-8899-exec-1] INFO  HikariDataSource       - WaLiAPI_HikariCP - Start completed.

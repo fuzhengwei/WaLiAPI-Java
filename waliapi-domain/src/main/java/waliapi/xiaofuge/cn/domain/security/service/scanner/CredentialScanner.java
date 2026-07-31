@@ -3,7 +3,6 @@ package waliapi.xiaofuge.cn.domain.security.service.scanner;
 import org.springframework.stereotype.Component;
 
 import waliapi.xiaofuge.cn.domain.security.model.entity.SecurityFindingEntity;
-import waliapi.xiaofuge.cn.domain.security.service.SecurityScanner;
 
 import java.util.ArrayList;
 import java.util.List;
