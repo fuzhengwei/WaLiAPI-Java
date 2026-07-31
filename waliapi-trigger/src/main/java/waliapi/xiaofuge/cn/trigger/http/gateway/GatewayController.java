@@ -92,9 +92,9 @@ public class GatewayController {
         return "{\"object\":\"list\",\"data\":[{\"id\":\"gpt-4o\",\"object\":\"model\",\"owned_by\":\"openai\"}]}";
     }
 
-    @GetMapping("/health")
+    @GetMapping({"/health", "/api/v1/health"})
     public Object health() {
-        return "{\"status\":\"ok\",\"service\":\"WaLiAPI-Java\",\"version\":\"1.0.0\"}";
+        return java.util.Map.of("status", "ok", "service", "WaLiAPI-Java", "version", "1.0.0");
     }
 
     private void forwardStream(String body, HttpServletRequest request, HttpServletResponse response) {

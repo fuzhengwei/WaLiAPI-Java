@@ -73,14 +73,18 @@ public class AgentServiceCase implements IAgentService {
 
     @Override
     public AgentChatResponseDTO chat(AgentChatRequestDTO request) {
+        String userId = request.getUserId();
+        if (userId == null || userId.isEmpty()) {
+            userId = "web";
+        }
         String sessionId = request.getSessionId();
         if (sessionId == null || sessionId.isEmpty()) {
-            sessionId = chatService.createSession(request.getAgentId(), request.getUserId());
+            sessionId = chatService.createSession(request.getAgentId(), userId);
         }
         String response = chatService.handleMessage(
                 request.getAgentId(),
                 sessionId,
-                request.getUserId(),
+                userId,
                 request.getMessage()
         );
         return AgentChatResponseDTO.builder()

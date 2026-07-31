@@ -1,5 +1,5 @@
 server:
-  port: 8777
+  port: 8899
 
 # 线程池配置
 thread:

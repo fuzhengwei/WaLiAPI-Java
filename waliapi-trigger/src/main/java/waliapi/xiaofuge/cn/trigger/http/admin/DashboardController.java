@@ -58,10 +58,24 @@ public class DashboardController {
             @RequestParam(required = false) String riskLevel,
             @RequestParam(required = false) String startTime,
             @RequestParam(required = false) String endTime,
-            @RequestParam(defaultValue = "1") int page,
-            @RequestParam(defaultValue = "20") int size) {
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false, defaultValue = "1") Integer page,
+            @RequestParam(required = false, defaultValue = "20") Integer size,
+            @RequestParam(required = false) Integer limit) {
+        // 兼容前端 limit 参数
+        if (limit != null) {
+            size = limit;
+            if (page == null || page == 1) {
+                page = 1;
+            }
+        }
         int offset = (page - 1) * size;
-        List<RequestLogEntity> logs = logRepository.queryLogs(offset, size, apiKeyId, channelId, model, riskLevel, startTime, endTime);
+        List<RequestLogEntity> logs;
+        if (keyword != null && !keyword.isEmpty()) {
+            logs = logRepository.searchLogs(offset, size, keyword, null, null, model, startTime, endTime, null);
+        } else {
+            logs = logRepository.queryLogs(offset, size, apiKeyId, channelId, model, riskLevel, startTime, endTime);
+        }
         List<RequestLogDTO> dtos = logs.stream().map(this::toDTO).collect(Collectors.toList());
         return Response.<List<RequestLogDTO>>builder()
                 .code("0000").info("成功")
@@ -78,16 +92,34 @@ public class DashboardController {
                 .build();
     }
 
+    @DeleteMapping("/logs/{id}")
+    public Response<Boolean> deleteLog(@PathVariable String id) {
+        return Response.<Boolean>builder()
+                .code("0000").info("成功")
+                .data(logRepository.deleteLog(id))
+                .build();
+    }
+
+    @DeleteMapping("/logs")
+    public Response<Boolean> deleteAllLogs() {
+        return Response.<Boolean>builder()
+                .code("0000").info("成功")
+                .data(logRepository.deleteAllLogs())
+                .build();
+    }
+
     private RequestLogDTO toDTO(RequestLogEntity entity) {
         if (entity == null) return null;
         return RequestLogDTO.builder()
                 .id(entity.getId())
+                .seq(entity.getSeq())
                 .apiKeyId(entity.getApiKeyId())
                 .apiKeyName(entity.getApiKeyName())
                 .channelId(entity.getChannelId())
                 .channelName(entity.getChannelName())
                 .model(entity.getModel())
                 .upstreamModel(entity.getUpstreamModel())
+                .mode(entity.getMode())
                 .statusCode(entity.getStatusCode())
                 .promptTokens(entity.getPromptTokens())
                 .completionTokens(entity.getCompletionTokens())
@@ -95,7 +127,16 @@ public class DashboardController {
                 .durationMs(entity.getDurationMs())
                 .errorMessage(entity.getErrorMessage())
                 .isStream(entity.getStream())
+                .isRetry(entity.getRetry())
                 .riskLevel(entity.getRiskLevel())
+                .riskScore(entity.getRiskScore())
+                .riskSummary(entity.getRiskSummary())
+                .securityAction(entity.getSecurityAction())
+                .sanitized(entity.getSanitized())
+                .blockedReason(entity.getBlockedReason())
+                .traceId(entity.getTraceId())
+                .requestBody(entity.getRequestBody())
+                .responseChoices(entity.getResponseChoices())
                 .createdAt(entity.getCreatedAt())
                 .build();
     }

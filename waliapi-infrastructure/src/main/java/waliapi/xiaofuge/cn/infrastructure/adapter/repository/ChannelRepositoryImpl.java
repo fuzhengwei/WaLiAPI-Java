@@ -5,7 +5,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 import waliapi.xiaofuge.cn.domain.channel.adapter.port.IChannelRepository;
 import waliapi.xiaofuge.cn.domain.channel.model.entity.ApiKeyEntity;
+import waliapi.xiaofuge.cn.domain.channel.model.entity.ApiKeyStatsEntity;
 import waliapi.xiaofuge.cn.domain.channel.model.entity.ChannelEntity;
+import waliapi.xiaofuge.cn.domain.channel.model.entity.ChannelStatsEntity;
 import waliapi.xiaofuge.cn.infrastructure.dao.IApiKeyDao;
 import waliapi.xiaofuge.cn.infrastructure.dao.IChannelDao;
 import waliapi.xiaofuge.cn.infrastructure.dao.po.ApiKeyPO;
@@ -121,6 +123,45 @@ public class ChannelRepositoryImpl implements IChannelRepository {
         return apiKeyDao.incrementQuotaUsed(id, delta) > 0;
     }
 
+    // ==================== Stats ====================
+
+    @Override
+    public boolean toggleChannelStatus(String id, Integer status) {
+        return channelDao.toggleStatus(id, status) > 0;
+    }
+
+    @Override
+    public List<ChannelStatsEntity> getChannelStats() {
+        List<Map<String, Object>> rows = channelDao.getChannelStats();
+        if (rows == null) return List.of();
+        return rows.stream().map(row -> ChannelStatsEntity.builder()
+                .channelId((String) row.get("channelId"))
+                .channelName((String) row.get("channelName"))
+                .totalCalls(toLong(row.get("totalCalls")))
+                .successCalls(toLong(row.get("successCalls")))
+                .failedCalls(toLong(row.get("failedCalls")))
+                .totalTokens(toLong(row.get("totalTokens")))
+                .avgDurationMs(toDouble(row.get("avgDurationMs")))
+                .build()
+        ).collect(Collectors.toList());
+    }
+
+    @Override
+    public List<ApiKeyStatsEntity> getApiKeyStats() {
+        List<Map<String, Object>> rows = channelDao.getApiKeyStats();
+        if (rows == null) return List.of();
+        return rows.stream().map(row -> ApiKeyStatsEntity.builder()
+                .apiKeyId((String) row.get("apiKeyId"))
+                .apiKeyName((String) row.get("apiKeyName"))
+                .totalCalls(toLong(row.get("totalCalls")))
+                .successCalls(toLong(row.get("successCalls")))
+                .failedCalls(toLong(row.get("failedCalls")))
+                .totalTokens(toLong(row.get("totalTokens")))
+                .avgDurationMs(toDouble(row.get("avgDurationMs")))
+                .build()
+        ).collect(Collectors.toList());
+    }
+
     // ==================== Conversion ====================
 
     private ChannelEntity toEntity(ChannelPO po) {
@@ -193,5 +234,17 @@ public class ChannelRepositoryImpl implements IChannelRepository {
         po.setCreatedAt(entity.getCreatedAt() != null ? entity.getCreatedAt() : OffsetDateTime.now().toString());
         po.setUpdatedAt(OffsetDateTime.now().toString());
         return po;
+    }
+
+    private long toLong(Object val) {
+        if (val == null) return 0;
+        if (val instanceof Number) return ((Number) val).longValue();
+        return Long.parseLong(val.toString());
+    }
+
+    private double toDouble(Object val) {
+        if (val == null) return 0;
+        if (val instanceof Number) return ((Number) val).doubleValue();
+        return Double.parseDouble(val.toString());
     }
 }

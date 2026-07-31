@@ -47,6 +47,9 @@ public class ProxyService {
 
         ProxyResponseEntity response = adaptor.forward(channel, request);
         response.setDurationMs(System.currentTimeMillis() - start);
+        response.setChannelId(channel.getId());
+        response.setChannelName(channel.getName());
+        response.setUpstreamModel(dispatchResult.getUpstreamModel());
         return response;
     }
 

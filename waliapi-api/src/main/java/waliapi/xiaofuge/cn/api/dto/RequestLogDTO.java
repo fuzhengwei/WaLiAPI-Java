@@ -37,5 +37,7 @@ public class RequestLogDTO {
     private Boolean sanitized;
     private String blockedReason;
     private String traceId;
+    private String requestBody;
+    private String responseChoices;
     private String createdAt;
 }

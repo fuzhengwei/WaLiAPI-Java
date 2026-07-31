@@ -1,515 +1,84 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WaLiAPI - 管理</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <style>
-        [x-cloak] { display: none !important; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>WaLiAPI - 本地 LLM API 网关</title>
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
 </head>
-<body class="bg-gray-50" x-data="waliapiApp()">
-    <!-- 侧边栏 -->
-    <div class="flex h-screen">
-        <aside class="w-64 bg-gray-900 text-white flex flex-col">
-            <div class="p-6 border-b border-gray-700">
-                <h1 class="text-xl font-bold">WaLiAPI</h1>
-                <p class="text-xs text-gray-400 mt-1">本地 LLM API 网关</p>
-            </div>
-            <nav class="flex-1 p-4 space-y-1">
-                <template x-for="item in menuItems" :key="item.id">
-                    <a href="#" @click.prevent="activeTab = item.id"
-                       :class="activeTab === item.id ? 'bg-gray-700 text-white' : 'text-gray-400 hover:text-white hover:bg-gray-800'"
-                       class="flex items-center px-4 py-3 rounded-lg text-sm font-medium transition-colors">
-                        <span x-text="item.icon" class="mr-3 text-lg"></span>
-                        <span x-text="item.label"></span>
-                    </a>
-                </template>
-            </nav>
-            <div class="p-4 border-t border-gray-700">
-                <div class="flex items-center text-xs text-gray-400">
-                    <span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>
-                    <span>服务运行中 · :8777</span>
-                </div>
-            </div>
-        </aside>
-
-        <!-- 主内容区 -->
-        <main class="flex-1 overflow-y-auto">
-            <!-- 仪表盘 -->
-            <div x-show="activeTab === 'dashboard'" x-cloak class="p-8">
-                <h2 class="text-2xl font-bold mb-6">仪表盘</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                    <template x-for="card in dashboardCards" :key="card.label">
-                        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
-                            <div class="flex items-center justify-between mb-4">
-                                <span class="text-3xl" x-text="card.icon"></span>
-                                <span class="text-xs px-2 py-1 rounded-full"
-                                      :class="card.badge === 'excellent' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'"
-                                      x-text="card.badge"></span>
-                            </div>
-                            <p class="text-2xl font-bold text-gray-800" x-text="card.value"></p>
-                            <p class="text-sm text-gray-500 mt-1" x-text="card.label"></p>
-                        </div>
-                    </template>
-                </div>
-                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
-                    <h3 class="font-semibold mb-4">系统健康度</h3>
-                    <div class="flex items-center gap-4">
-                        <div class="flex-1 bg-gray-200 rounded-full h-3 overflow-hidden">
-                            <div class="h-full bg-gradient-to-r from-green-400 to-green-500 rounded-full transition-all"
-                                 :style="`width: ${dashboard.healthScore}%`"></div>
-                        </div>
-                        <span class="text-2xl font-bold" x-text="dashboard.healthScore"></span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 渠道管理 -->
-            <div x-show="activeTab === 'channels'" x-cloak class="p-8">
-                <div class="flex justify-between items-center mb-6">
-                    <h2 class="text-2xl font-bold">渠道管理</h2>
-                    <button @click="showChannelModal = true" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">+ 添加渠道</button>
-                </div>
-                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-                    <table class="w-full">
-                        <thead class="bg-gray-50 border-b border-gray-100">
-                            <tr>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">名称</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">类型</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">模型</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">优先级</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">状态</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">操作</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-50">
-                            <template x-for="ch in channels" :key="ch.id">
-                                <tr class="hover:bg-gray-50">
-                                    <td class="px-6 py-4 text-sm font-medium text-gray-800" x-text="ch.name"></td>
-                                    <td class="px-6 py-4"><span class="text-xs px-2 py-1 bg-blue-50 text-blue-700 rounded" x-text="ch.type"></span></td>
-                                    <td class="px-6 py-4 text-sm text-gray-600">
-                                        <template x-for="m in (ch.models || [])" :key="m">
-                                            <span class="text-xs px-2 py-0.5 bg-gray-100 text-gray-600 rounded mr-1" x-text="m"></span>
-                                        </template>
-                                    </td>
-                                    <td class="px-6 py-4 text-sm text-gray-600" x-text="ch.priority"></td>
-                                    <td class="px-6 py-4">
-                                        <span class="text-xs px-2 py-1 rounded-full"
-                                              :class="ch.status === 1 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'"
-                                              x-text="ch.status === 1 ? '启用' : '禁用'"></span>
-                                    </td>
-                                    <td class="px-6 py-4 text-sm">
-                                        <button @click="testChannel(ch.id)" class="text-blue-600 hover:text-blue-800 mr-3">测试</button>
-                                        <button @click="deleteChannel(ch.id)" class="text-red-600 hover:text-red-800">删除</button>
-                                    </td>
-                                </tr>
-                            </template>
-                            <tr x-show="channels.length === 0">
-                                <td colspan="6" class="px-6 py-12 text-center text-gray-400">暂无渠道，点击右上角添加</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- API 密钥 -->
-            <div x-show="activeTab === 'apikeys'" x-cloak class="p-8">
-                <div class="flex justify-between items-center mb-6">
-                    <h2 class="text-2xl font-bold">API 密钥</h2>
-                    <button @click="showKeyModal = true" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">+ 添加密钥</button>
-                </div>
-                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-                    <table class="w-full">
-                        <thead class="bg-gray-50 border-b border-gray-100">
-                            <tr>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">名称</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">密钥</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">状态</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">额度</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">创建时间</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-50">
-                            <template x-for="key in apiKeys" :key="key.id">
-                                <tr class="hover:bg-gray-50">
-                                    <td class="px-6 py-4 text-sm font-medium text-gray-800" x-text="key.name"></td>
-                                    <td class="px-6 py-4 text-sm text-gray-600 font-mono" x-text="key.key"></td>
-                                    <td class="px-6 py-4">
-                                        <span class="text-xs px-2 py-1 rounded-full"
-                                              :class="key.status === 1 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'"
-                                              x-text="key.status === 1 ? '启用' : '禁用'"></span>
-                                    </td>
-                                    <td class="px-6 py-4 text-sm text-gray-600">
-                                        <span x-text="key.quotaUsed"></span> / <span x-text="key.quotaLimit === 0 ? '∞' : key.quotaLimit"></span>
-                                    </td>
-                                    <td class="px-6 py-4 text-sm text-gray-500" x-text="key.createdAt"></td>
-                                </tr>
-                            </template>
-                            <tr x-show="apiKeys.length === 0">
-                                <td colspan="5" class="px-6 py-12 text-center text-gray-400">暂无密钥</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Agent -->
-            <div x-show="activeTab === 'agents'" x-cloak class="p-8">
-                <div class="flex justify-between items-center mb-6">
-                    <h2 class="text-2xl font-bold">Agent 管理</h2>
-                    <button @click="showAgentModal = true" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">+ 添加 Agent</button>
-                </div>
-                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-                    <table class="w-full">
-                        <thead class="bg-gray-50 border-b border-gray-100">
-                            <tr>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">名称</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">Agent ID</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">模型</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">状态</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">创建时间</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-50">
-                            <template x-for="agent in agents" :key="agent.id">
-                                <tr class="hover:bg-gray-50">
-                                    <td class="px-6 py-4 text-sm font-medium text-gray-800" x-text="agent.agentName || agent.name"></td>
-                                    <td class="px-6 py-4 text-sm text-gray-600 font-mono" x-text="agent.agentId"></td>
-                                    <td class="px-6 py-4 text-sm text-gray-600" x-text="agent.model || '-'"></td>
-                                    <td class="px-6 py-4">
-                                        <span class="text-xs px-2 py-1 rounded-full"
-                                              :class="(agent.enabled === 1 || agent.status === 1) ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'"
-                                              x-text="(agent.enabled === 1 || agent.status === 1) ? '启用' : '禁用'"></span>
-                                    </td>
-                                    <td class="px-6 py-4 text-sm text-gray-500" x-text="agent.createdAt"></td>
-                                </tr>
-                            </template>
-                            <tr x-show="agents.length === 0">
-                                <td colspan="5" class="px-6 py-12 text-center text-gray-400">暂无 Agent</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- 请求日志 -->
-            <div x-show="activeTab === 'logs'" x-cloak class="p-8">
-                <h2 class="text-2xl font-bold mb-6">请求日志</h2>
-                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-                    <table class="w-full">
-                        <thead class="bg-gray-50 border-b border-gray-100">
-                            <tr>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">时间</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">模型</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">渠道</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">Token</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">耗时</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">状态</th>
-                                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">风险</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-50">
-                            <template x-for="log in logs" :key="log.id">
-                                <tr class="hover:bg-gray-50">
-                                    <td class="px-6 py-4 text-sm text-gray-500" x-text="log.createdAt"></td>
-                                    <td class="px-6 py-4 text-sm font-medium text-gray-800" x-text="log.model"></td>
-                                    <td class="px-6 py-4 text-sm text-gray-600" x-text="log.channelName || '-'"></td>
-                                    <td class="px-6 py-4 text-sm text-gray-600" x-text="log.totalTokens || 0"></td>
-                                    <td class="px-6 py-4 text-sm text-gray-600" x-text="(log.durationMs || 0) + 'ms'"></td>
-                                    <td class="px-6 py-4">
-                                        <span class="text-xs px-2 py-1 rounded"
-                                              :class="log.statusCode === 200 ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'"
-                                              x-text="log.statusCode || '-'"></span>
-                                    </td>
-                                    <td class="px-6 py-4">
-                                        <span class="text-xs px-2 py-1 rounded-full"
-                                              :class="{
-                                                'bg-green-100 text-green-700': log.riskLevel === 'Clean',
-                                                'bg-yellow-100 text-yellow-700': log.riskLevel === 'Low' || log.riskLevel === 'Medium',
-                                                'bg-red-100 text-red-700': log.riskLevel === 'High' || log.riskLevel === 'Critical'
-                                              }"
-                                              x-text="log.riskLevel || 'Clean'"></span>
-                                    </td>
-                                </tr>
-                            </template>
-                            <tr x-show="logs.length === 0">
-                                <td colspan="7" class="px-6 py-12 text-center text-gray-400">暂无日志</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- 安全审计 -->
-            <div x-show="activeTab === 'security'" x-cloak class="p-8">
-                <h2 class="text-2xl font-bold mb-6">安全审计</h2>
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
-                        <h3 class="font-semibold mb-4">安全策略</h3>
-                        <div class="space-y-3 text-sm">
-                            <div class="flex justify-between"><span class="text-gray-500">扫描模式</span><span class="font-medium">审计 (audit)</span></div>
-                            <div class="flex justify-between"><span class="text-gray-500">Unicode 扫描</span><span class="text-green-600 font-medium">已启用</span></div>
-                            <div class="flex justify-between"><span class="text-gray-500">工具风险扫描</span><span class="text-green-600 font-medium">已启用</span></div>
-                            <div class="flex justify-between"><span class="text-gray-500">网络扫描</span><span class="text-green-600 font-medium">已启用</span></div>
-                            <div class="flex justify-between"><span class="text-gray-500">密钥脱敏</span><span class="text-green-600 font-medium">已启用</span></div>
-                            <div class="flex justify-between"><span class="text-gray-500">Critical 阻断</span><span class="text-green-600 font-medium">已启用</span></div>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 lg:col-span-2">
-                        <h3 class="font-semibold mb-4">安全发现 (最近)</h3>
-                        <div class="text-center text-gray-400 py-12">暂无安全发现记录</div>
-                    </div>
-                </div>
-            </div>
-        </main>
-    </div>
-
-    <!-- 添加渠道弹窗 -->
-    <div x-show="showChannelModal" x-cloak class="fixed inset-0 bg-black/40 flex items-center justify-center z-50" @click.self="showChannelModal = false">
-        <div class="bg-white rounded-xl p-6 w-full max-w-md mx-4">
-            <h3 class="text-lg font-bold mb-4">添加渠道</h3>
-            <div class="space-y-4">
-                <div>
-                    <label class="text-sm font-medium text-gray-700">渠道名称</label>
-                    <input x-model="newChannel.name" type="text" class="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" placeholder="如：OpenAI 官方">
-                </div>
-                <div>
-                    <label class="text-sm font-medium text-gray-700">渠道类型</label>
-                    <select x-model="newChannel.type" class="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
-                        <option value="openai">OpenAI</option>
-                        <option value="deepseek">DeepSeek</option>
-                        <option value="anthropic">Claude</option>
-                        <option value="gemini">Gemini</option>
-                        <option value="qwen">通义千问</option>
-                        <option value="zhipu">智谱</option>
-                        <option value="moonshot">Moonshot</option>
-                        <option value="doubao">豆包</option>
-                        <option value="ollama">Ollama</option>
-                        <option value="custom">自定义</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="text-sm font-medium text-gray-700">Base URL</label>
-                    <input x-model="newChannel.baseUrl" type="text" class="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" placeholder="https://api.openai.com/v1">
-                </div>
-                <div>
-                    <label class="text-sm font-medium text-gray-700">API Key</label>
-                    <input x-model="newChannel.apiKey" type="password" class="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" placeholder="sk-...">
-                </div>
-                <div>
-                    <label class="text-sm font-medium text-gray-700">模型列表 (逗号分隔)</label>
-                    <input x-model="newChannel.modelsStr" type="text" class="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" placeholder="gpt-4o, gpt-4o-mini">
-                </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="text-sm font-medium text-gray-700">优先级</label>
-                        <input x-model.number="newChannel.priority" type="number" class="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" value="0">
-                    </div>
-                    <div>
-                        <label class="text-sm font-medium text-gray-700">权重</label>
-                        <input x-model.number="newChannel.weight" type="number" class="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" value="1">
-                    </div>
-                </div>
-            </div>
-            <div class="flex justify-end gap-3 mt-6">
-                <button @click="showChannelModal = false" class="px-4 py-2 text-sm text-gray-600 hover:text-gray-800">取消</button>
-                <button @click="addChannel()" class="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700">确认添加</button>
-            </div>
+<body>
+<button class="menu-toggle" onclick="toggleSidebar()" aria-label="菜单">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo-card">
+      <div class="sidebar-logo">
+        <div class="logo-icon">W</div>
+        <div style="min-width:0;flex:1">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <h1>WaLiAPI</h1>
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="切换主题"></button>
+          </div>
+          <p>AI 网关 · 统一模型配置和负载</p>
         </div>
+      </div>
     </div>
-
-    <!-- 添加密钥弹窗 -->
-    <div x-show="showKeyModal" x-cloak class="fixed inset-0 bg-black/40 flex items-center justify-center z-50" @click.self="showKeyModal = false">
-        <div class="bg-white rounded-xl p-6 w-full max-w-md mx-4">
-            <h3 class="text-lg font-bold mb-4">添加 API 密钥</h3>
-            <div class="space-y-4">
-                <div>
-                    <label class="text-sm font-medium text-gray-700">密钥名称</label>
-                    <input x-model="newKey.name" type="text" class="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" placeholder="如：测试密钥">
-                </div>
-            </div>
-            <div class="flex justify-end gap-3 mt-6">
-                <button @click="showKeyModal = false" class="px-4 py-2 text-sm text-gray-600 hover:text-gray-800">取消</button>
-                <button @click="addKey()" class="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700">确认添加</button>
-            </div>
-        </div>
+    <nav class="sidebar-nav" id="nav"></nav>
+    <div class="sidebar-footer" id="sidebarFooter"></div>
+  </aside>
+  <div class="sidebar-backdrop" id="backdrop" onclick="toggleSidebar()"></div>
+  <main class="main">
+    <div class="main-scroll">
+      <div class="page-container" data-page="dashboard"></div>
+      <div class="page-container" data-page="channels" style="display:none"></div>
+      <div class="page-container" data-page="apikeys" style="display:none"></div>
+      <div class="page-container" data-page="agents" style="display:none"></div>
+      <div class="page-container" data-page="logs" style="display:none"></div>
+      <div class="page-container" data-page="knowledge" style="display:none"></div>
+      <div class="page-container" data-page="security" style="display:none"></div>
+      <div class="page-container" data-page="usage" style="display:none"></div>
     </div>
+  </main>
+</div>
 
-    <!-- 添加 Agent 弹窗 -->
-    <div x-show="showAgentModal" x-cloak class="fixed inset-0 bg-black/40 flex items-center justify-center z-50" @click.self="showAgentModal = false">
-        <div class="bg-white rounded-xl p-6 w-full max-w-md mx-4">
-            <h3 class="text-lg font-bold mb-4">添加 Agent</h3>
-            <div class="space-y-4">
-                <div>
-                    <label class="text-sm font-medium text-gray-700">Agent 名称</label>
-                    <input x-model="newAgent.agentName" type="text" class="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" placeholder="如：代码助手">
-                </div>
-                <div>
-                    <label class="text-sm font-medium text-gray-700">Agent ID</label>
-                    <input x-model="newAgent.agentId" type="text" class="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" placeholder="如：code-assistant">
-                </div>
-                <div>
-                    <label class="text-sm font-medium text-gray-700">应用名称</label>
-                    <input x-model="newAgent.appName" type="text" class="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" placeholder="如：waliapi">
-                </div>
-                <div>
-                    <label class="text-sm font-medium text-gray-700">模型</label>
-                    <input x-model="newAgent.model" type="text" class="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" placeholder="如：gpt-4o">
-                </div>
-                <div>
-                    <label class="text-sm font-medium text-gray-700">系统提示词</label>
-                    <textarea x-model="newAgent.systemPrompt" rows="3" class="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" placeholder="你是一个..."></textarea>
-                </div>
-            </div>
-            <div class="flex justify-end gap-3 mt-6">
-                <button @click="showAgentModal = false" class="px-4 py-2 text-sm text-gray-600 hover:text-gray-800">取消</button>
-                <button @click="addAgent()" class="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700">确认添加</button>
-            </div>
-        </div>
-    </div>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
 
-    <script>
-        function waliapiApp() {
-            return {
-                activeTab: 'dashboard',
-                menuItems: [
-                    { id: 'dashboard', label: '仪表盘', icon: '📊' },
-                    { id: 'channels', label: '渠道管理', icon: '🔌' },
-                    { id: 'apikeys', label: 'API 密钥', icon: '🔑' },
-                    { id: 'agents', label: 'Agent', icon: '🤖' },
-                    { id: 'logs', label: '请求日志', icon: '📋' },
-                    { id: 'security', label: '安全审计', icon: '🛡️' },
-                ],
-                dashboard: { totalRequests: 0, totalTokens: 0, totalErrors: 0, avgDurationMs: 0, activeChannels: 0, activeApiKeys: 0, healthScore: 100, healthBadge: 'excellent' },
-                channels: [],
-                apiKeys: [],
-                agents: [],
-                logs: [],
-                showChannelModal: false,
-                showKeyModal: false,
-                showAgentModal: false,
-                newChannel: { name: '', type: 'openai', baseUrl: '', apiKey: '', modelsStr: '', priority: 0, weight: 1 },
-                newKey: { name: '' },
-                newAgent: { agentName: '', agentId: '', appName: '', model: '', systemPrompt: '' },
+<div class="toast-container" id="toastContainer"></div>
 
-                init() {
-                    this.loadDashboard();
-                    this.loadChannels();
-                    this.loadApiKeys();
-                    this.loadAgents();
-                    this.loadLogs();
-                },
+<script src="js/icons.js"></script>
+<script src="js/helpers.js"></script>
+<script src="js/api.js"></script>
+<script src="js/state.js"></script>
+<script src="js/components.js"></script>
+<script src="js/pages/dashboard.js"></script>
+<script src="js/pages/channels.js"></script>
+<script src="js/pages/apikeys.js"></script>
+<script src="js/pages/agents.js"></script>
+<script src="js/pages/logs.js"></script>
+<script src="js/pages/knowledge.js"></script>
+<script src="js/pages/security.js"></script>
+<script src="js/pages/usage.js"></script>
+<script>
+document.getElementById('modalOverlay').addEventListener('click',function(e){
+  if(e.target.id==='modalOverlay')closeModal();
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
 
-                get dashboardCards() {
-                    return [
-                        { icon: '📨', label: '总请求数', value: this.dashboard.totalRequests, badge: this.dashboard.healthBadge },
-                        { icon: '🎯', label: '总 Token', value: this.dashboard.totalTokens, badge: this.dashboard.healthBadge },
-                        { icon: '🔌', label: '活跃渠道', value: this.dashboard.activeChannels, badge: this.dashboard.healthBadge },
-                        { icon: '🔑', label: '活跃密钥', value: this.dashboard.activeApiKeys, badge: this.dashboard.healthBadge },
-                    ];
-                },
-
-                async api(path, opts = {}) {
-                    const res = await fetch('/api/v1' + path, {
-                        headers: { 'Content-Type': 'application/json' },
-                        ...opts
-                    });
-                    return res.json();
-                },
-
-                async loadDashboard() {
-                    try {
-                        const r = await this.api('/dashboard');
-                        if (r.code === '0000') this.dashboard = r.data;
-                    } catch (e) { console.error(e); }
-                },
-                async loadChannels() {
-                    try {
-                        const r = await this.api('/channels');
-                        if (r.code === '0000') this.channels = r.data || [];
-                    } catch (e) { console.error(e); }
-                },
-                async loadApiKeys() {
-                    try {
-                        const r = await this.api('/api-keys');
-                        if (r.code === '0000') this.apiKeys = r.data || [];
-                    } catch (e) { console.error(e); }
-                },
-                async loadAgents() {
-                    try {
-                        const r = await this.api('/agents');
-                        if (r.code === '0000') this.agents = r.data || [];
-                    } catch (e) { console.error(e); }
-                },
-                async loadLogs() {
-                    try {
-                        const r = await this.api('/dashboard/logs');
-                        if (r.code === '0000') this.logs = r.data || [];
-                    } catch (e) { console.error(e); }
-                },
-
-                async addChannel() {
-                    const models = this.newChannel.modelsStr.split(',').map(s => s.trim()).filter(Boolean);
-                    const body = {
-                        name: this.newChannel.name,
-                        type: this.newChannel.type,
-                        baseUrl: this.newChannel.baseUrl,
-                        apiKey: this.newChannel.apiKey,
-                        models: models,
-                        priority: this.newChannel.priority,
-                        weight: this.newChannel.weight,
-                        status: 1,
-                    };
-                    await this.api('/channels', { method: 'POST', body: JSON.stringify(body) });
-                    this.showChannelModal = false;
-                    this.newChannel = { name: '', type: 'openai', baseUrl: '', apiKey: '', modelsStr: '', priority: 0, weight: 1 };
-                    this.loadChannels();
-                    this.loadDashboard();
-                },
-
-                async deleteChannel(id) {
-                    if (!confirm('确认删除？')) return;
-                    await this.api('/channels/' + id, { method: 'DELETE' });
-                    this.loadChannels();
-                    this.loadDashboard();
-                },
-
-                async testChannel(id) {
-                    try {
-                        const r = await this.api('/channels/' + id + '/test', { method: 'POST' });
-                        alert(r.code === '0000' ? '测试成功' : '测试失败: ' + (r.info || ''));
-                    } catch (e) { alert('测试失败'); }
-                },
-
-                async addKey() {
-                    const body = { name: this.newKey.name, status: 1 };
-                    await this.api('/api-keys', { method: 'POST', body: JSON.stringify(body) });
-                    this.showKeyModal = false;
-                    this.newKey = { name: '' };
-                    this.loadApiKeys();
-                    this.loadDashboard();
-                },
-
-                async addAgent() {
-                    const body = {
-                        agentName: this.newAgent.agentName,
-                        agentId: this.newAgent.agentId,
-                        appName: this.newAgent.appName,
-                        model: this.newAgent.model,
-                        systemPrompt: this.newAgent.systemPrompt,
-                        status: 1,
-                    };
-                    await this.api('/agents', { method: 'POST', body: JSON.stringify(body) });
-                    this.showAgentModal = false;
-                    this.newAgent = { agentName: '', agentId: '', appName: '', model: '', systemPrompt: '' };
-                    this.loadAgents();
-                },
-            };
-        }
-    </script>
+initTheme();
+renderNav();
+renderSidebarFooter();
+['dashboard','channels','apikeys','agents','logs','knowledge','security','usage'].forEach(id=>{
+  updatePage(id);
+});
+loadDashboard();
+// 定时刷新服务状态
+setInterval(renderSidebarFooter,5000);
+</script>
 </body>
 </html>

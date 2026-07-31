@@ -1,0 +1,271 @@
+26-07-31.14:05:04.927 [main            ] INFO  Application            - Starting Application using Java 17.0.9 with PID 21899 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/classes started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app)
+26-07-31.14:05:04.928 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-31.14:05:05.274 [main            ] WARN  AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: java.lang.IllegalStateException: Error processing condition on waliapi.xiaofuge.cn.config.ThreadPoolConfig.threadPoolExecutor
+26-07-31.14:05:05.402 [main            ] INFO  ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+26-07-31.14:05:05.415 [main            ] ERROR SpringApplication      - Application run failed
+java.lang.IllegalStateException: Error processing condition on waliapi.xiaofuge.cn.config.ThreadPoolConfig.threadPoolExecutor
+	at org.springframework.boot.autoconfigure.condition.SpringBootCondition.matches(SpringBootCondition.java:60)
+	at org.springframework.context.annotation.ConditionEvaluator.shouldSkip(ConditionEvaluator.java:99)
+	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsForBeanMethod(ConfigurationClassBeanDefinitionReader.java:184)
+	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsForConfigurationClass(ConfigurationClassBeanDefinitionReader.java:145)
+	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitions(ConfigurationClassBeanDefinitionReader.java:121)
+	at org.springframework.context.annotation.ConfigurationClassPostProcessor.processConfigBeanDefinitions(ConfigurationClassPostProcessor.java:430)
+	at org.springframework.context.annotation.ConfigurationClassPostProcessor.postProcessBeanDefinitionRegistry(ConfigurationClassPostProcessor.java:290)
+	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanDefinitionRegistryPostProcessors(PostProcessorRegistrationDelegate.java:349)
+	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanFactoryPostProcessors(PostProcessorRegistrationDelegate.java:118)
+	at org.springframework.context.support.AbstractApplicationContext.invokeBeanFactoryPostProcessors(AbstractApplicationContext.java:791)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:609)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at waliapi.xiaofuge.cn.Application.main(Application.java:14)
+Caused by: java.lang.IllegalStateException: Failed to introspect Class [waliapi.xiaofuge.cn.config.SecurityConfig] from ClassLoader [jdk.internal.loader.ClassLoaders$AppClassLoader@22d8cfe0]
+	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:483)
+	at org.springframework.util.ReflectionUtils.doWithMethods(ReflectionUtils.java:360)
+	at org.springframework.util.ReflectionUtils.getUniqueDeclaredMethods(ReflectionUtils.java:417)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.lambda$getTypeForFactoryMethod$1(AbstractAutowireCapableBeanFactory.java:751)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1708)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.getTypeForFactoryMethod(AbstractAutowireCapableBeanFactory.java:750)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.determineTargetType(AbstractAutowireCapableBeanFactory.java:683)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.predictBeanType(AbstractAutowireCapableBeanFactory.java:654)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.isFactoryBean(AbstractBeanFactory.java:1704)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doGetBeanNamesForType(DefaultListableBeanFactory.java:618)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.getBeanNamesForType(DefaultListableBeanFactory.java:590)
+	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.collectBeanDefinitionsForType(OnBeanCondition.java:332)
+	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getBeanDefinitionsForType(OnBeanCondition.java:324)
+	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getBeanDefinitionsForType(OnBeanCondition.java:314)
+	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getMatchingBeans(OnBeanCondition.java:213)
+	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.evaluateConditionalOnMissingBean(OnBeanCondition.java:196)
+	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getMatchOutcome(OnBeanCondition.java:143)
+	at org.springframework.boot.autoconfigure.condition.SpringBootCondition.matches(SpringBootCondition.java:47)
+	... 17 common frames omitted
+Caused by: java.lang.NoClassDefFoundError: waliapi/xiaofuge/cn/domain/security/model/valobj/SecuritySettings
+	at java.base/java.lang.Class.getDeclaredMethods0(Native Method)
+	at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3402)
+	at java.base/java.lang.Class.getDeclaredMethods(Class.java:2504)
+	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:465)
+	... 34 common frames omitted
+Caused by: java.lang.ClassNotFoundException: waliapi.xiaofuge.cn.domain.security.model.valobj.SecuritySettings
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:520)
+	... 38 common frames omitted
+26-07-31.14:06:15.648 [main            ] INFO  Application            - Starting Application using Java 17.0.9 with PID 22134 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/classes started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app)
+26-07-31.14:06:15.649 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-31.14:06:16.692 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port 8899 (http)
+26-07-31.14:06:16.703 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8899"]
+26-07-31.14:06:16.704 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-07-31.14:06:16.704 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/10.1.36]
+26-07-31.14:06:16.772 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-07-31.14:06:16.772 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1093 ms
+26-07-31.14:06:17.395 [main            ] INFO  WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+26-07-31.14:06:17.411 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-07-31.14:06:17.647 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8899"]
+26-07-31.14:06:17.663 [main            ] INFO  TomcatWebServer        - Tomcat started on port 8899 (http) with context path '/'
+26-07-31.14:06:17.670 [main            ] INFO  Application            - Started Application in 2.652 seconds (process running for 2.932)
+26-07-31.14:06:20.251 [http-nio-8899-exec-1] INFO  [/]                    - Initializing Spring DispatcherServlet 'dispatcherServlet'
+26-07-31.14:06:20.251 [http-nio-8899-exec-1] INFO  DispatcherServlet      - Initializing Servlet 'dispatcherServlet'
+26-07-31.14:06:20.252 [http-nio-8899-exec-1] INFO  DispatcherServlet      - Completed initialization in 1 ms
+26-07-31.14:06:20.283 [http-nio-8899-exec-1] INFO  HikariDataSource       - WaLiAPI_HikariCP - Starting...
+26-07-31.14:06:20.524 [http-nio-8899-exec-1] INFO  HikariPool             - WaLiAPI_HikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@ab39daf
+26-07-31.14:06:20.525 [http-nio-8899-exec-1] INFO  HikariDataSource       - WaLiAPI_HikariCP - Start completed.
+26-07-31.14:20:50.215 [http-nio-8899-exec-10] INFO  RagService             - RAG问答: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, query=111, chatModel=gpt-4.1, topK=3
+26-07-31.14:20:50.216 [http-nio-8899-exec-10] INFO  EmbedderService        - 嵌入请求: texts=1, model=text-embedding-3-small
+26-07-31.14:20:50.311 [http-nio-8899-exec-10] INFO  Dispatcher             - Dispatched model=text-embedding-3-small to channel=itedus upstream=text-embedding-3-small
+26-07-31.14:20:50.312 [http-nio-8899-exec-10] INFO  EmbedderService        - 调用嵌入API: channel=itedus, model=text-embedding-3-small, texts=1
+26-07-31.14:20:52.736 [http-nio-8899-exec-10] INFO  EmbedderService        - 嵌入API调用成功: channel=itedus, count=1
+26-07-31.14:20:52.736 [http-nio-8899-exec-10] INFO  EmbedderService        - 嵌入完成: count=1, dim=1536
+26-07-31.14:20:52.736 [http-nio-8899-exec-10] INFO  RetrieverService       - 混合搜索: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, topK=3, vectorWeight=0.7, keywordWeight=0.3
+26-07-31.14:20:52.736 [http-nio-8899-exec-10] INFO  RetrieverService       - 向量搜索: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, topK=10
+26-07-31.14:20:52.779 [http-nio-8899-exec-10] INFO  RetrieverService       - 关键词搜索: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, query=111, topK=10
+26-07-31.14:20:52.779 [http-nio-8899-exec-10] INFO  RetrieverService       - FTS查询: +111*
+26-07-31.14:20:52.794 [http-nio-8899-exec-10] INFO  Dispatcher             - Dispatched model=gpt-4.1 to channel=itedus upstream=gpt-4.1
+26-07-31.14:36:11.190 [SpringApplicationShutdownHook] INFO  GracefulShutdown       - Commencing graceful shutdown. Waiting for active requests to complete
+26-07-31.14:36:11.199 [tomcat-shutdown ] INFO  GracefulShutdown       - Graceful shutdown complete
+26-07-31.14:36:11.204 [SpringApplicationShutdownHook] INFO  HikariDataSource       - WaLiAPI_HikariCP - Shutdown initiated...
+26-07-31.14:36:11.206 [SpringApplicationShutdownHook] INFO  HikariDataSource       - WaLiAPI_HikariCP - Shutdown completed.
+26-07-31.14:49:43.854 [main            ] INFO  Application            - Starting Application using Java 17.0.9 with PID 24611 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/classes started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app)
+26-07-31.14:49:43.855 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-31.14:49:44.813 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port 8899 (http)
+26-07-31.14:49:44.825 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8899"]
+26-07-31.14:49:44.826 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-07-31.14:49:44.826 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/10.1.36]
+26-07-31.14:49:44.890 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-07-31.14:49:44.890 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1006 ms
+26-07-31.14:49:45.421 [main            ] INFO  WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+26-07-31.14:49:45.435 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-07-31.14:49:45.647 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8899"]
+26-07-31.14:49:45.662 [main            ] INFO  TomcatWebServer        - Tomcat started on port 8899 (http) with context path '/'
+26-07-31.14:49:45.668 [main            ] INFO  Application            - Started Application in 2.165 seconds (process running for 2.42)
+26-07-31.14:50:44.682 [http-nio-8899-exec-1] INFO  [/]                    - Initializing Spring DispatcherServlet 'dispatcherServlet'
+26-07-31.14:50:44.683 [http-nio-8899-exec-1] INFO  DispatcherServlet      - Initializing Servlet 'dispatcherServlet'
+26-07-31.14:50:44.685 [http-nio-8899-exec-1] INFO  DispatcherServlet      - Completed initialization in 2 ms
+26-07-31.14:50:44.723 [http-nio-8899-exec-1] INFO  HikariDataSource       - WaLiAPI_HikariCP - Starting...
+26-07-31.14:50:45.076 [http-nio-8899-exec-1] INFO  HikariPool             - WaLiAPI_HikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@111d6712
+26-07-31.14:50:45.077 [http-nio-8899-exec-1] INFO  HikariDataSource       - WaLiAPI_HikariCP - Start completed.
+26-07-31.15:19:38.720 [SpringApplicationShutdownHook] INFO  GracefulShutdown       - Commencing graceful shutdown. Waiting for active requests to complete
+26-07-31.15:19:38.727 [tomcat-shutdown ] INFO  GracefulShutdown       - Graceful shutdown complete
+26-07-31.15:19:38.731 [SpringApplicationShutdownHook] INFO  HikariDataSource       - WaLiAPI_HikariCP - Shutdown initiated...
+26-07-31.15:19:38.741 [SpringApplicationShutdownHook] INFO  HikariDataSource       - WaLiAPI_HikariCP - Shutdown completed.
+26-07-31.16:06:04.246 [main            ] INFO  Application            - Starting Application using Java 17.0.9 with PID 26637 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/classes started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app)
+26-07-31.16:06:04.247 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-31.16:06:05.261 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port 8899 (http)
+26-07-31.16:06:05.273 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8899"]
+26-07-31.16:06:05.274 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-07-31.16:06:05.274 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/10.1.36]
+26-07-31.16:06:05.337 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-07-31.16:06:05.337 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1061 ms
+26-07-31.16:06:05.912 [main            ] INFO  WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+26-07-31.16:06:05.928 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-07-31.16:06:06.161 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8899"]
+26-07-31.16:06:06.176 [main            ] INFO  TomcatWebServer        - Tomcat started on port 8899 (http) with context path '/'
+26-07-31.16:06:06.183 [main            ] INFO  Application            - Started Application in 2.303 seconds (process running for 2.552)
+26-07-31.16:06:37.144 [http-nio-8899-exec-1] INFO  [/]                    - Initializing Spring DispatcherServlet 'dispatcherServlet'
+26-07-31.16:06:37.145 [http-nio-8899-exec-1] INFO  DispatcherServlet      - Initializing Servlet 'dispatcherServlet'
+26-07-31.16:06:37.146 [http-nio-8899-exec-1] INFO  DispatcherServlet      - Completed initialization in 1 ms
+26-07-31.16:06:44.668 [http-nio-8899-exec-2] INFO  HikariDataSource       - WaLiAPI_HikariCP - Starting...
+26-07-31.16:06:44.844 [http-nio-8899-exec-2] INFO  HikariPool             - WaLiAPI_HikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@12fc9923
+26-07-31.16:06:44.845 [http-nio-8899-exec-2] INFO  HikariDataSource       - WaLiAPI_HikariCP - Start completed.
+26-07-31.16:07:28.286 [http-nio-8899-exec-9] INFO  RagService             - RAG问答: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, query=架构, chatModel=gpt-4.1, topK=3
+26-07-31.16:07:28.287 [http-nio-8899-exec-9] INFO  EmbedderService        - 嵌入请求: texts=1, model=text-embedding-3-small
+26-07-31.16:07:28.292 [http-nio-8899-exec-9] INFO  Dispatcher             - Dispatched model=text-embedding-3-small to channel=itedus upstream=text-embedding-3-small
+26-07-31.16:07:28.293 [http-nio-8899-exec-9] INFO  EmbedderService        - 调用嵌入API: channel=itedus, model=text-embedding-3-small, texts=1
+26-07-31.16:07:31.510 [http-nio-8899-exec-9] INFO  EmbedderService        - 嵌入API调用成功: channel=itedus, count=1
+26-07-31.16:07:31.510 [http-nio-8899-exec-9] INFO  EmbedderService        - 嵌入完成: count=1, dim=1536
+26-07-31.16:07:31.510 [http-nio-8899-exec-9] INFO  RetrieverService       - 混合搜索: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, topK=3, vectorWeight=0.7, keywordWeight=0.3
+26-07-31.16:07:31.510 [http-nio-8899-exec-9] INFO  RetrieverService       - 向量搜索: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, topK=10
+26-07-31.16:07:31.548 [http-nio-8899-exec-9] INFO  RetrieverService       - 关键词搜索: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, query=架构, topK=10
+26-07-31.16:07:31.549 [http-nio-8899-exec-9] INFO  RetrieverService       - FTS查询: +架构*
+26-07-31.16:07:31.601 [http-nio-8899-exec-9] INFO  Dispatcher             - Dispatched model=gpt-4.1 to channel=itedus upstream=gpt-4.1
+26-07-31.16:08:11.446 [http-nio-8899-exec-9] INFO  AgentChatService       - Created session 6040c4a5-97d0-410b-824e-8eac23325d2a for agent code
+26-07-31.16:08:11.514 [http-nio-8899-exec-9] ERROR AgentChatService       - Agent chat error: 401 Unauthorized on POST request for "http://localhost:8777/v1/chat/completions": [no body]
+org.springframework.web.client.HttpClientErrorException$Unauthorized: 401 Unauthorized on POST request for "http://localhost:8777/v1/chat/completions": [no body]
+	at org.springframework.web.client.HttpClientErrorException.create(HttpClientErrorException.java:106)
+	at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:186)
+	at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:147)
+	at org.springframework.web.client.RestTemplate.handleResponse(RestTemplate.java:952)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:901)
+	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:800)
+	at org.springframework.web.client.RestTemplate.postForObject(RestTemplate.java:517)
+	at waliapi.xiaofuge.cn.domain.agent.service.AgentChatService.handleMessage(AgentChatService.java:139)
+	at waliapi.xiaofuge.cn.cases.agent.AgentServiceCase.chat(AgentServiceCase.java:84)
+	at waliapi.xiaofuge.cn.trigger.http.admin.AgentController.chat(AgentController.java:79)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:257)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:190)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:986)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:891)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1088)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:978)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at waliapi.xiaofuge.cn.trigger.filter.ApiKeyAuthFilter.doFilter(ApiKeyAuthFilter.java:61)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1743)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+26-07-31.16:14:45.201 [http-nio-8899-exec-2] INFO  ProxyServiceCase       - Forward request protocol=openai
+26-07-31.16:14:45.217 [http-nio-8899-exec-2] INFO  Dispatcher             - Dispatched model=agnes-2-flash to channel=agens upstream=agnes-2-flash
+26-07-31.16:15:00.513 [http-nio-8899-exec-4] INFO  ProxyServiceCase       - Forward request protocol=openai
+26-07-31.16:15:00.668 [http-nio-8899-exec-4] INFO  Dispatcher             - Dispatched model=gpt-4.1 to channel=itedus upstream=gpt-4.1
+26-07-31.16:15:33.208 [http-nio-8899-exec-5] WARN  DefaultHandlerExceptionResolver - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'PUT' is not supported]
+26-07-31.16:16:03.853 [SpringApplicationShutdownHook] INFO  GracefulShutdown       - Commencing graceful shutdown. Waiting for active requests to complete
+26-07-31.16:16:03.864 [tomcat-shutdown ] INFO  GracefulShutdown       - Graceful shutdown complete
+26-07-31.16:16:03.870 [SpringApplicationShutdownHook] INFO  HikariDataSource       - WaLiAPI_HikariCP - Shutdown initiated...
+26-07-31.16:16:03.876 [SpringApplicationShutdownHook] INFO  HikariDataSource       - WaLiAPI_HikariCP - Shutdown completed.
+26-07-31.16:16:45.001 [main            ] INFO  Application            - Starting Application using Java 17.0.9 with PID 27982 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/classes started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app)
+26-07-31.16:16:45.002 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-31.16:16:45.958 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port 8899 (http)
+26-07-31.16:16:45.968 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8899"]
+26-07-31.16:16:45.969 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-07-31.16:16:45.970 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/10.1.36]
+26-07-31.16:16:46.030 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-07-31.16:16:46.030 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 999 ms
+26-07-31.16:16:46.733 [main            ] INFO  WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+26-07-31.16:16:46.749 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-07-31.16:16:46.979 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8899"]
+26-07-31.16:16:46.994 [main            ] INFO  TomcatWebServer        - Tomcat started on port 8899 (http) with context path '/'
+26-07-31.16:16:47.001 [main            ] INFO  Application            - Started Application in 2.372 seconds (process running for 2.606)
+26-07-31.16:16:50.140 [http-nio-8899-exec-1] INFO  [/]                    - Initializing Spring DispatcherServlet 'dispatcherServlet'
+26-07-31.16:16:50.141 [http-nio-8899-exec-1] INFO  DispatcherServlet      - Initializing Servlet 'dispatcherServlet'
+26-07-31.16:16:50.142 [http-nio-8899-exec-1] INFO  DispatcherServlet      - Completed initialization in 1 ms
+26-07-31.16:16:50.172 [http-nio-8899-exec-1] INFO  HikariDataSource       - WaLiAPI_HikariCP - Starting...
+26-07-31.16:16:50.329 [http-nio-8899-exec-1] INFO  HikariPool             - WaLiAPI_HikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@49bef5ad
+26-07-31.16:16:50.330 [http-nio-8899-exec-1] INFO  HikariDataSource       - WaLiAPI_HikariCP - Start completed.
+26-07-31.16:17:43.545 [http-nio-8899-exec-6] WARN  DefaultHandlerExceptionResolver - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'PUT' is not supported]
+26-07-31.16:18:05.268 [http-nio-8899-exec-5] INFO  AgentChatService       - Created session 3f491231-c992-4594-b328-c8401a8ee885 for agent ae44435a-4d4f-4342-a70d-ec3424c32cfc
+26-07-31.16:18:05.327 [http-nio-8899-exec-6] INFO  ProxyServiceCase       - Forward request protocol=openai
+26-07-31.16:18:05.348 [http-nio-8899-exec-6] INFO  Dispatcher             - Dispatched model=agnes-2.0-flash to channel=agnes upstream=agnes-2.0-flash
+26-07-31.16:26:11.260 [http-nio-8899-exec-5] INFO  AgentChatService       - Created session 18598cd9-ff38-4afc-948a-a075da5510dc for agent code
+26-07-31.16:26:11.279 [http-nio-8899-exec-4] INFO  ProxyServiceCase       - Forward request protocol=openai
+26-07-31.16:26:11.286 [http-nio-8899-exec-4] INFO  Dispatcher             - Dispatched model=agnes-2.0-flash to channel=agnes upstream=agnes-2.0-flash
+26-07-31.16:26:42.263 [http-nio-8899-exec-4] INFO  RagService             - RAG问答: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, query=road-map, chatModel=gpt-4.1, topK=3
+26-07-31.16:26:42.264 [http-nio-8899-exec-4] INFO  EmbedderService        - 嵌入请求: texts=1, model=text-embedding-3-small
+26-07-31.16:26:42.273 [http-nio-8899-exec-4] INFO  Dispatcher             - Dispatched model=text-embedding-3-small to channel=itedus upstream=text-embedding-3-small
+26-07-31.16:26:42.273 [http-nio-8899-exec-4] INFO  EmbedderService        - 调用嵌入API: channel=itedus, model=text-embedding-3-small, texts=1
+26-07-31.16:26:42.567 [http-nio-8899-exec-5] INFO  RagService             - RAG问答: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, query=road-map, chatModel=gpt-4.1, topK=3
+26-07-31.16:26:42.567 [http-nio-8899-exec-5] INFO  EmbedderService        - 嵌入请求: texts=1, model=text-embedding-3-small
+26-07-31.16:26:42.576 [http-nio-8899-exec-5] INFO  Dispatcher             - Dispatched model=text-embedding-3-small to channel=itedus upstream=text-embedding-3-small
+26-07-31.16:26:42.576 [http-nio-8899-exec-5] INFO  EmbedderService        - 调用嵌入API: channel=itedus, model=text-embedding-3-small, texts=1
+26-07-31.16:26:47.213 [http-nio-8899-exec-4] INFO  EmbedderService        - 嵌入API调用成功: channel=itedus, count=1
+26-07-31.16:26:47.213 [http-nio-8899-exec-4] INFO  EmbedderService        - 嵌入完成: count=1, dim=1536
+26-07-31.16:26:47.213 [http-nio-8899-exec-4] INFO  RetrieverService       - 混合搜索: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, topK=3, vectorWeight=0.7, keywordWeight=0.3
+26-07-31.16:26:47.213 [http-nio-8899-exec-4] INFO  RetrieverService       - 向量搜索: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, topK=10
+26-07-31.16:26:47.213 [http-nio-8899-exec-5] INFO  EmbedderService        - 嵌入API调用成功: channel=itedus, count=1
+26-07-31.16:26:47.214 [http-nio-8899-exec-5] INFO  EmbedderService        - 嵌入完成: count=1, dim=1536
+26-07-31.16:26:47.214 [http-nio-8899-exec-5] INFO  RetrieverService       - 混合搜索: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, topK=3, vectorWeight=0.7, keywordWeight=0.3
+26-07-31.16:26:47.214 [http-nio-8899-exec-5] INFO  RetrieverService       - 向量搜索: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, topK=10
+26-07-31.16:26:47.241 [http-nio-8899-exec-4] INFO  RetrieverService       - 关键词搜索: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, query=road-map, topK=10
+26-07-31.16:26:47.241 [http-nio-8899-exec-5] INFO  RetrieverService       - 关键词搜索: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, query=road-map, topK=10
+26-07-31.16:26:47.241 [http-nio-8899-exec-5] INFO  RetrieverService       - FTS查询: +road* +map*
+26-07-31.16:26:47.241 [http-nio-8899-exec-4] INFO  RetrieverService       - FTS查询: +road* +map*
+26-07-31.16:26:47.271 [http-nio-8899-exec-4] INFO  Dispatcher             - Dispatched model=gpt-4.1 to channel=itedus upstream=gpt-4.1
+26-07-31.16:26:47.271 [http-nio-8899-exec-5] INFO  Dispatcher             - Dispatched model=gpt-4.1 to channel=itedus upstream=gpt-4.1

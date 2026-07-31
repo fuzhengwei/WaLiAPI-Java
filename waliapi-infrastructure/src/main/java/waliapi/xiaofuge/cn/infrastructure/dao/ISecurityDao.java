@@ -7,6 +7,7 @@ import waliapi.xiaofuge.cn.infrastructure.dao.po.SecurityBuiltinRulePO;
 import waliapi.xiaofuge.cn.infrastructure.dao.po.SecurityCustomRulePO;
 
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface ISecurityDao {
@@ -14,6 +15,10 @@ public interface ISecurityDao {
     int insertFindings(@Param("findings") List<SecurityFindingPO> findings);
 
     List<SecurityFindingPO> getFindingsByLogId(@Param("logId") String logId);
+
+    List<SecurityFindingPO> getAllFindings(@Param("offset") int offset, @Param("limit") int limit);
+
+    int countFindings();
 
     // Builtin rules
     List<SecurityBuiltinRulePO> getAllBuiltinRules();
@@ -23,6 +28,8 @@ public interface ISecurityDao {
     int insertBuiltinRule(SecurityBuiltinRulePO rule);
 
     int updateBuiltinRuleToggle(@Param("id") String id, @Param("enabled") Integer enabled);
+
+    int updateBuiltinRule(@Param("id") String id, @Param("enabled") Integer enabled, @Param("severity") String severity);
 
     // Custom rules
     List<SecurityCustomRulePO> getAllCustomRules();

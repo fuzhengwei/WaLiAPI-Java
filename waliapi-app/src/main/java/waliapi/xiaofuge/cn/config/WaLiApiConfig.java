@@ -31,7 +31,9 @@ public class WaLiApiConfig {
     }
 
     @Bean
-    public AgentChatService agentChatService(AgentArmoryService armoryService) {
-        return new AgentChatService(armoryService);
+    public AgentChatService agentChatService(AgentArmoryService armoryService,
+                                             IAgentRepository agentRepository,
+                                             IChannelRepository channelRepository) {
+        return new AgentChatService(armoryService, agentRepository, channelRepository);
     }
 }

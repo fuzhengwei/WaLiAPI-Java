@@ -46,7 +46,15 @@ public class AgentArmoryService {
     public AgentRegisterEntity assemble(AgentConfigEntity config) {
         log.info("Assembling agent: {}", config.getAgentId());
 
-        JSONObject configJson = JSON.parseObject(config.getConfigJson());
+        String configJsonStr = config.getConfigJson();
+        if (configJsonStr == null || configJsonStr.trim().isEmpty()) {
+            configJsonStr = String.format(
+                    "{\"type\":\"llm\",\"name\":\"%s\",\"model\":\"gemini-2.0-flash\",\"instruction\":\"You are a helpful assistant.\"}",
+                    config.getAgentName() != null ? config.getAgentName() : config.getAgentId());
+            log.warn("Agent {} has no configJson, using default LLM config", config.getAgentId());
+        }
+
+        JSONObject configJson = JSON.parseObject(configJsonStr);
         BaseAgent agent = buildAgent(configJson);
         String appName = config.getAppName() != null ? config.getAppName() : config.getAgentId();
 

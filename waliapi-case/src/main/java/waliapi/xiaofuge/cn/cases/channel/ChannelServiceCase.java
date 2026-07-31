@@ -103,6 +103,43 @@ public class ChannelServiceCase implements IChannelServiceCase {
         return channelRepository.deleteApiKey(id);
     }
 
+    // ==================== Stats ====================
+
+    @Override
+    public boolean toggleChannelStatus(String id, Integer status) {
+        return channelRepository.toggleChannelStatus(id, status);
+    }
+
+    @Override
+    public List<ChannelStatsDTO> getChannelStats() {
+        return channelRepository.getChannelStats().stream()
+                .map(e -> ChannelStatsDTO.builder()
+                        .channelId(e.getChannelId())
+                        .channelName(e.getChannelName())
+                        .totalCalls(e.getTotalCalls())
+                        .successCalls(e.getSuccessCalls())
+                        .failedCalls(e.getFailedCalls())
+                        .totalTokens(e.getTotalTokens())
+                        .avgDurationMs(e.getAvgDurationMs())
+                        .build())
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<ApiKeyStatsDTO> getApiKeyStats() {
+        return channelRepository.getApiKeyStats().stream()
+                .map(e -> ApiKeyStatsDTO.builder()
+                        .apiKeyId(e.getApiKeyId())
+                        .apiKeyName(e.getApiKeyName())
+                        .totalCalls(e.getTotalCalls())
+                        .successCalls(e.getSuccessCalls())
+                        .failedCalls(e.getFailedCalls())
+                        .totalTokens(e.getTotalTokens())
+                        .avgDurationMs(e.getAvgDurationMs())
+                        .build())
+                .collect(Collectors.toList());
+    }
+
     private ChannelDTO toDTO(ChannelEntity entity) {
         if (entity == null) return null;
         return ChannelDTO.builder()

@@ -60,27 +60,64 @@ public class LogRepositoryImpl implements ILogRepository {
         return mapToStats(stats);
     }
 
+    @Override
+    public boolean deleteLog(String id) {
+        return logDao.deleteLog(id) > 0;
+    }
+
+    @Override
+    public boolean deleteAllLogs() {
+        return logDao.deleteAllLogs() > 0;
+    }
+
+    // ==================== Extended Query ====================
+
+    @Override
+    public List<RequestLogEntity> searchLogs(int offset, int limit, String keyword, String apiKeyName,
+                                             String channelName, String model, String dateFrom, String dateTo,
+                                             String traceId) {
+        return logDao.searchLogs(offset, limit, keyword, apiKeyName, channelName, model, dateFrom, dateTo, traceId)
+                .stream().map(this::toEntity).collect(Collectors.toList());
+    }
+
+    @Override
+    public int countSearchLogs(String keyword, String apiKeyName, String channelName, String model,
+                               String dateFrom, String dateTo, String traceId) {
+        return logDao.countSearchLogs(keyword, apiKeyName, channelName, model, dateFrom, dateTo, traceId);
+    }
+
     // ==================== Conversion ====================
 
     private RequestLogPO toPO(RequestLogEntity entity) {
         RequestLogPO po = new RequestLogPO();
         po.setId(entity.getId());
+        po.setSeq(entity.getSeq());
         po.setApiKeyId(entity.getApiKeyId());
         po.setApiKeyName(entity.getApiKeyName());
         po.setChannelId(entity.getChannelId());
         po.setChannelName(entity.getChannelName());
         po.setModel(entity.getModel());
         po.setUpstreamModel(entity.getUpstreamModel());
+        po.setMode(entity.getMode());
         po.setProtocolType(entity.getProtocolType());
         po.setStream(entity.getStream());
+        po.setRetry(entity.getRetry());
         po.setStatusCode(entity.getStatusCode());
         po.setPromptTokens(entity.getPromptTokens());
         po.setCompletionTokens(entity.getCompletionTokens());
         po.setTotalTokens(entity.getTotalTokens());
         po.setDurationMs(entity.getDurationMs());
         po.setRiskLevel(entity.getRiskLevel());
+        po.setRiskScore(entity.getRiskScore());
+        po.setRiskSummary(entity.getRiskSummary());
+        po.setSecurityAction(entity.getSecurityAction());
+        po.setSanitized(entity.getSanitized());
+        po.setBlockedReason(entity.getBlockedReason());
         po.setClientIp(entity.getClientIp());
         po.setErrorMessage(entity.getErrorMessage());
+        po.setRequestBody(entity.getRequestBody());
+        po.setResponseChoices(entity.getResponseChoices());
+        po.setTraceId(entity.getTraceId());
         po.setCreatedAt(entity.getCreatedAt());
         return po;
     }
@@ -88,22 +125,33 @@ public class LogRepositoryImpl implements ILogRepository {
     private RequestLogEntity toEntity(RequestLogPO po) {
         return RequestLogEntity.builder()
                 .id(po.getId())
+                .seq(po.getSeq())
                 .apiKeyId(po.getApiKeyId())
                 .apiKeyName(po.getApiKeyName())
                 .channelId(po.getChannelId())
                 .channelName(po.getChannelName())
                 .model(po.getModel())
                 .upstreamModel(po.getUpstreamModel())
+                .mode(po.getMode())
                 .protocolType(po.getProtocolType())
                 .stream(po.getStream())
+                .retry(po.getRetry())
                 .statusCode(po.getStatusCode())
                 .promptTokens(po.getPromptTokens())
                 .completionTokens(po.getCompletionTokens())
                 .totalTokens(po.getTotalTokens())
                 .durationMs(po.getDurationMs())
                 .riskLevel(po.getRiskLevel())
+                .riskScore(po.getRiskScore())
+                .riskSummary(po.getRiskSummary())
+                .securityAction(po.getSecurityAction())
+                .sanitized(po.getSanitized())
+                .blockedReason(po.getBlockedReason())
                 .clientIp(po.getClientIp())
                 .errorMessage(po.getErrorMessage())
+                .requestBody(po.getRequestBody())
+                .responseChoices(po.getResponseChoices())
+                .traceId(po.getTraceId())
                 .createdAt(po.getCreatedAt())
                 .build();
     }

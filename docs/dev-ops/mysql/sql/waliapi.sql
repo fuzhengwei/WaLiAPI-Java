@@ -198,6 +198,84 @@ CREATE TABLE IF NOT EXISTS `kb_chunks` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='知识库分块表';
 
 -- ============================================================
+-- 10a. kb_knowledge_bases 扩展列
+-- ============================================================
+ALTER TABLE `kb_knowledge_bases`
+  ADD COLUMN IF NOT EXISTS `status` TINYINT DEFAULT 1 COMMENT '状态: 0=禁用 1=启用' AFTER `chunk_overlap`,
+  ADD COLUMN IF NOT EXISTS `embedding_model` VARCHAR(128) DEFAULT NULL COMMENT '嵌入模型名称' AFTER `status`,
+  ADD COLUMN IF NOT EXISTS `embedding_channel_id` VARCHAR(64) DEFAULT NULL COMMENT '嵌入渠道ID' AFTER `embedding_model`,
+  ADD COLUMN IF NOT EXISTS `embedding_dim` INT DEFAULT 0 COMMENT '嵌入向量维度' AFTER `embedding_channel_id`,
+  ADD COLUMN IF NOT EXISTS `index_status` VARCHAR(32) DEFAULT 'none' COMMENT '索引状态(none/pending/indexing/ready/error)' AFTER `embedding_dim`;
+
+-- ============================================================
+-- 10b. kb_tasks - 知识库任务表
+-- ============================================================
+CREATE TABLE IF NOT EXISTS `kb_tasks` (
+  `id` VARCHAR(64) NOT NULL COMMENT '任务ID',
+  `kb_id` VARCHAR(64) NOT NULL COMMENT '知识库ID',
+  `doc_id` VARCHAR(64) DEFAULT NULL COMMENT '关联文档ID',
+  `task_type` VARCHAR(32) NOT NULL COMMENT '任务类型(import/embed/index)',
+  `status` VARCHAR(32) NOT NULL DEFAULT 'pending' COMMENT '任务状态(pending/running/completed/failed)',
+  `progress` INT DEFAULT 0 COMMENT '进度百分比',
+  `total_items` INT DEFAULT 0 COMMENT '总条目数',
+  `done_items` INT DEFAULT 0 COMMENT '已完成条目数',
+  `error_message` TEXT COMMENT '错误信息',
+  `created_at` VARCHAR(32) NOT NULL COMMENT '创建时间',
+  `completed_at` VARCHAR(32) DEFAULT NULL COMMENT '完成时间',
+  PRIMARY KEY (`id`),
+  KEY `idx_kb_id` (`kb_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='知识库任务表';
+
+-- ============================================================
+-- 10c. kb_conversations - 知识库对话历史表
+-- ============================================================
+CREATE TABLE IF NOT EXISTS `kb_conversations` (
+  `id` VARCHAR(64) NOT NULL COMMENT '记录ID',
+  `kb_id` VARCHAR(64) NOT NULL COMMENT '知识库ID',
+  `role` VARCHAR(32) NOT NULL COMMENT '角色(user/assistant)',
+  `content` TEXT NOT NULL COMMENT '内容',
+  `sources` TEXT COMMENT '来源信息(JSON)',
+  `model` VARCHAR(128) DEFAULT NULL COMMENT '使用的模型',
+  `tokens_used` INT DEFAULT 0 COMMENT '消耗Token数',
+  `created_at` VARCHAR(32) NOT NULL COMMENT '创建时间',
+  PRIMARY KEY (`id`),
+  KEY `idx_kb_id` (`kb_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='知识库对话历史表';
+
+-- ============================================================
+-- 10d. kb_sources - 知识库来源表
+-- ============================================================
+CREATE TABLE IF NOT EXISTS `kb_sources` (
+  `id` VARCHAR(64) NOT NULL COMMENT '来源ID',
+  `kb_id` VARCHAR(64) NOT NULL COMMENT '知识库ID',
+  `source_type` VARCHAR(32) NOT NULL COMMENT '来源类型(git/url/local_dir)',
+  `source_url` VARCHAR(512) DEFAULT NULL COMMENT '来源URL',
+  `source_path` VARCHAR(512) DEFAULT NULL COMMENT '来源路径',
+  `branch` VARCHAR(128) DEFAULT NULL COMMENT '分支',
+  `status` VARCHAR(32) DEFAULT 'pending' COMMENT '状态',
+  `file_count` INT DEFAULT 0 COMMENT '文件数量',
+  `error` TEXT COMMENT '错误信息',
+  `created_at` VARCHAR(32) NOT NULL COMMENT '创建时间',
+  `updated_at` VARCHAR(32) NOT NULL COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  KEY `idx_kb_id` (`kb_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='知识库来源表';
+
+-- ============================================================
+-- 10e. kb_index_meta - 索引元数据表
+-- ============================================================
+CREATE TABLE IF NOT EXISTS `kb_index_meta` (
+  `kb_id` VARCHAR(64) NOT NULL COMMENT '知识库ID',
+  `index_type` VARCHAR(32) NOT NULL DEFAULT 'hnsw' COMMENT '索引类型',
+  `embedding_dim` INT DEFAULT 0 COMMENT '向量维度',
+  `chunk_count` INT DEFAULT 0 COMMENT '分块数量',
+  `index_path` VARCHAR(512) DEFAULT NULL COMMENT '索引文件路径',
+  `built_at` VARCHAR(32) DEFAULT NULL COMMENT '构建时间',
+  `status` VARCHAR(32) DEFAULT 'none' COMMENT '状态(none/building/ready/error)',
+  PRIMARY KEY (`kb_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='索引元数据表';
+
+-- ============================================================
 -- 10. agent_configs - Agent配置表
 -- ============================================================
 CREATE TABLE IF NOT EXISTS `agent_configs` (

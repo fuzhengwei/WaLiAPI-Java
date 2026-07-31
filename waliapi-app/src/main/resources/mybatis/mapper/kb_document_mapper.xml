@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="waliapi.xiaofuge.cn.infrastructure.dao.IKbDocumentDao">
+
+    <resultMap id="KbDocumentMap" type="waliapi.xiaofuge.cn.infrastructure.dao.po.KbDocumentPO">
+        <id column="id" property="id"/>
+        <result column="kb_id" property="kbId"/>
+        <result column="name" property="name"/>
+        <result column="source_type" property="sourceType"/>
+        <result column="source_path" property="sourcePath"/>
+        <result column="status" property="status"/>
+        <result column="chunk_count" property="chunkCount"/>
+        <result column="total_tokens" property="totalTokens"/>
+        <result column="error_message" property="errorMessage"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="allColumns">
+        id, kb_id, name, source_type, source_path, status, chunk_count, total_tokens,
+        error_message, created_at, updated_at
+    </sql>
+
+    <insert id="insert" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.KbDocumentPO">
+        INSERT INTO kb_documents (id, kb_id, name, source_type, source_path, status,
+                                  chunk_count, total_tokens, error_message, created_at, updated_at)
+        VALUES (#{id}, #{kbId}, #{name}, #{sourceType}, #{sourcePath}, #{status},
+                #{chunkCount}, #{totalTokens}, #{errorMessage}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <select id="findById" parameterType="java.lang.String" resultMap="KbDocumentMap">
+        SELECT <include refid="allColumns"/>
+        FROM kb_documents
+        WHERE id = #{id}
+    </select>
+
+    <select id="findByKbId" parameterType="java.lang.String" resultMap="KbDocumentMap">
+        SELECT <include refid="allColumns"/>
+        FROM kb_documents
+        WHERE kb_id = #{kbId}
+        ORDER BY created_at DESC
+    </select>
+
+    <update id="update" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.KbDocumentPO">
+        UPDATE kb_documents
+        SET name          = #{name},
+            source_type   = #{sourceType},
+            source_path   = #{sourcePath},
+            status        = #{status},
+            chunk_count   = #{chunkCount},
+            total_tokens  = #{totalTokens},
+            error_message = #{errorMessage},
+            updated_at    = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE kb_documents
+        SET status        = #{status},
+            error_message = #{errorMessage},
+            updated_at    = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.String">
+        DELETE FROM kb_documents WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteByKbId" parameterType="java.lang.String">
+        DELETE FROM kb_documents WHERE kb_id = #{kbId}
+    </delete>
+
+</mapper>

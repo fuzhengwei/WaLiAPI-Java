@@ -18,4 +18,8 @@ public class ProxyResponseEntity {
     private long completionTokens;
     private long totalTokens;
     private long durationMs;
+    private String channelId;
+    private String channelName;
+    private String upstreamModel;
+    private boolean retry;
 }

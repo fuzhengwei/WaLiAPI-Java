@@ -68,11 +68,11 @@
             metadata      = #{metadata},
             enabled       = #{enabled},
             updated_at    = #{updatedAt}
-        WHERE id = #{id}
+        WHERE agent_id = #{agentId}
     </update>
 
     <delete id="deleteAgent" parameterType="java.lang.String">
-        DELETE FROM agent_configs WHERE id = #{id}
+        DELETE FROM agent_configs WHERE agent_id = #{id}
     </delete>
 
 </mapper>

@@ -1,0 +1,201 @@
+10:58:13,613 |-INFO in ch.qos.logback.classic.LoggerContext[logback] - This is logback-classic version 1.5.16
+10:58:13,616 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ea8c23 - Here is a list of configurators discovered as a service, by rank: 
+10:58:13,616 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ea8c23 -   org.springframework.boot.logging.logback.RootLogLevelConfigurator
+10:58:13,616 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ea8c23 - They will be invoked in order until ExecutionStatus.DO_NOT_INVOKE_NEXT_IF_ANY is returned.
+10:58:13,616 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ea8c23 - Constructed configurator of type class org.springframework.boot.logging.logback.RootLogLevelConfigurator
+10:58:13,621 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ea8c23 - org.springframework.boot.logging.logback.RootLogLevelConfigurator.configure() call lasted 1 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+10:58:13,621 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ea8c23 - Trying to configure with ch.qos.logback.classic.joran.SerializedModelConfigurator
+10:58:13,622 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ea8c23 - Constructed configurator of type class ch.qos.logback.classic.joran.SerializedModelConfigurator
+10:58:13,660 |-INFO in ch.qos.logback.classic.LoggerContext[logback] - Could NOT find resource [logback-test.scmo]
+10:58:13,662 |-INFO in ch.qos.logback.classic.LoggerContext[logback] - Could NOT find resource [logback.scmo]
+10:58:13,662 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ea8c23 - ch.qos.logback.classic.joran.SerializedModelConfigurator.configure() call lasted 40 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+10:58:13,662 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ea8c23 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:58:13,662 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ea8c23 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:58:13,664 |-INFO in ch.qos.logback.classic.LoggerContext[logback] - Could NOT find resource [logback-test.xml]
+10:58:13,665 |-INFO in ch.qos.logback.classic.LoggerContext[logback] - Could NOT find resource [logback.xml]
+10:58:13,665 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ea8c23 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 3 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+10:58:13,665 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ea8c23 - Trying to configure with ch.qos.logback.classic.BasicConfigurator
+10:58:13,666 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ea8c23 - Constructed configurator of type class ch.qos.logback.classic.BasicConfigurator
+10:58:13,666 |-INFO in ch.qos.logback.classic.BasicConfigurator@7b139eab - Setting up default configuration.
+10:58:13,678 |-INFO in ch.qos.logback.core.ConsoleAppender[console] - BEWARE: Writing to the console can be very slow. Avoid logging to the 
+10:58:13,678 |-INFO in ch.qos.logback.core.ConsoleAppender[console] - console in production environments, especially in high volume systems.
+10:58:13,678 |-INFO in ch.qos.logback.core.ConsoleAppender[console] - See also https://logback.qos.ch/codes.html#slowConsole
+10:58:13,678 |-INFO in ch.qos.logback.classic.util.ContextInitializer@30ea8c23 - ch.qos.logback.classic.BasicConfigurator.configure() call lasted 12 milliseconds. ExecutionStatus=NEUTRAL
+10:58:14,014 |-INFO in ConfigurationWatchList(mainURL=jar:nested:/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/waliapi-app.jar/!BOOT-INF/classes/!/logback-spring.xml, fileWatchList={}, urlWatchList=[}) - URL [jar:nested:/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/waliapi-app.jar/!BOOT-INF/classes/!/logback-spring.xml] is not of type file
+10:58:14,050 |-WARN in ch.qos.logback.core.joran.action.ConversionRuleAction - [converterClass] attribute is deprecated and replaced by [class]. See element [conversionRule] near line 9
+10:58:14,050 |-WARN in ch.qos.logback.core.joran.action.ConversionRuleAction - [converterClass] attribute is deprecated and replaced by [class]. See element [conversionRule] near line 11
+10:58:14,050 |-WARN in ch.qos.logback.core.joran.action.ConversionRuleAction - [converterClass] attribute is deprecated and replaced by [class]. See element [conversionRule] near line 13
+10:58:14,076 |-INFO in ch.qos.logback.classic.model.processor.ContextNameModelHandler - Setting logger context name as [logback]
+10:58:14,077 |-INFO in ch.qos.logback.core.model.processor.ConversionRuleModelHandler - registering conversion word clr with class [org.springframework.boot.logging.logback.ColorConverter]
+10:58:14,078 |-INFO in ch.qos.logback.core.model.processor.ConversionRuleModelHandler - registering conversion word wex with class [org.springframework.boot.logging.logback.WhitespaceThrowableProxyConverter]
+10:58:14,078 |-INFO in ch.qos.logback.core.model.processor.ConversionRuleModelHandler - registering conversion word wEx with class [org.springframework.boot.logging.logback.ExtendedWhitespaceThrowableProxyConverter]
+10:58:14,080 |-WARN in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Missing watchable .xml or .properties files.
+10:58:14,080 |-WARN in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Watching .xml files requires that the main configuration file is reachable as a URL
+10:58:14,080 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [CONSOLE]
+10:58:14,080 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+10:58:14,086 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:58:14,102 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE] - BEWARE: Writing to the console can be very slow. Avoid logging to the 
+10:58:14,102 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE] - console in production environments, especially in high volume systems.
+10:58:14,102 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE] - See also https://logback.qos.ch/codes.html#slowConsole
+10:58:14,102 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [INFO_FILE]
+10:58:14,102 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
+10:58:14,104 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:58:14,109 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@99808631 - setting totalSizeCap to 10 GB
+10:58:14,110 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@99808631 - No compression will be used
+10:58:14,111 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@99808631 - Will use the pattern ./data/log/log-info-%d{yyyy-MM-dd}.%i.log for the active file
+10:58:14,111 |-WARN in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@6273c5a4 - SizeAndTimeBasedFNATP class was renamed as SizeAndTimeBasedFileNamingAndTriggeringPolicy.
+10:58:14,125 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@6273c5a4 - The date pattern is 'yyyy-MM-dd' from file name pattern './data/log/log-info-%d{yyyy-MM-dd}.%i.log'.
+10:58:14,125 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@6273c5a4 - Roll-over at midnight.
+10:58:14,129 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@6273c5a4 - Setting initial period to 2026-07-29T02:52:37.986Z
+10:58:14,129 |-WARN in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@6273c5a4 - Direct use of either SizeAndTimeBasedFNATP or SizeAndTimeBasedFileNamingAndTriggeringPolicy 
+10:58:14,129 |-WARN in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@6273c5a4 - is deprecated. Please use SizeAndTimeBasedRollingPolicy instead.
+10:58:14,129 |-WARN in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@6273c5a4 - For more information see https://logback.qos.ch/manual/appenders.html#SizeAndTimeBasedRollingPolicy
+10:58:14,132 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[INFO_FILE] - Active log file name: ./data/log/log_info.log
+10:58:14,133 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[INFO_FILE] - Setting currentFileLength to 249084 for ./data/log/log_info.log
+10:58:14,134 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[INFO_FILE] - File property is set to [./data/log/log_info.log]
+10:58:14,134 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ERROR_FILE]
+10:58:14,134 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.rolling.RollingFileAppender]
+10:58:14,135 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:58:14,135 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@1564892747 - setting totalSizeCap to 5 GB
+10:58:14,136 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@1564892747 - No compression will be used
+10:58:14,136 |-INFO in c.q.l.core.rolling.TimeBasedRollingPolicy@1564892747 - Will use the pattern ./data/log/log-error-%d{yyyy-MM-dd}.%i.log for the active file
+10:58:14,136 |-WARN in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@53e211ee - SizeAndTimeBasedFNATP class was renamed as SizeAndTimeBasedFileNamingAndTriggeringPolicy.
+10:58:14,136 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@53e211ee - The date pattern is 'yyyy-MM-dd' from file name pattern './data/log/log-error-%d{yyyy-MM-dd}.%i.log'.
+10:58:14,136 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@53e211ee - Roll-over at midnight.
+10:58:14,136 |-INFO in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@53e211ee - Setting initial period to 2026-07-29T02:26:27.376Z
+10:58:14,136 |-WARN in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@53e211ee - Direct use of either SizeAndTimeBasedFNATP or SizeAndTimeBasedFileNamingAndTriggeringPolicy 
+10:58:14,136 |-WARN in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@53e211ee - is deprecated. Please use SizeAndTimeBasedRollingPolicy instead.
+10:58:14,136 |-WARN in ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP@53e211ee - For more information see https://logback.qos.ch/manual/appenders.html#SizeAndTimeBasedRollingPolicy
+10:58:14,137 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[ERROR_FILE] - Active log file name: ./data/log/log_error.log
+10:58:14,137 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[ERROR_FILE] - Setting currentFileLength to 160070 for ./data/log/log_error.log
+10:58:14,137 |-INFO in ch.qos.logback.core.rolling.RollingFileAppender[ERROR_FILE] - File property is set to [./data/log/log_error.log]
+10:58:14,137 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ASYNC_FILE_INFO]
+10:58:14,137 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.classic.AsyncAppender]
+10:58:14,138 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [INFO_FILE] to ch.qos.logback.classic.AsyncAppender[ASYNC_FILE_INFO]
+10:58:14,138 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_FILE_INFO] - Attaching appender named [INFO_FILE] to AsyncAppender.
+10:58:14,138 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_FILE_INFO] - Setting discardingThreshold to 0
+10:58:14,139 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [ASYNC_FILE_ERROR]
+10:58:14,139 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.classic.AsyncAppender]
+10:58:14,139 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ERROR_FILE] to ch.qos.logback.classic.AsyncAppender[ASYNC_FILE_ERROR]
+10:58:14,139 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_FILE_ERROR] - Attaching appender named [ERROR_FILE] to AsyncAppender.
+10:58:14,139 |-INFO in ch.qos.logback.classic.AsyncAppender[ASYNC_FILE_ERROR] - Setting discardingThreshold to 0
+10:58:14,139 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [com.nmys.view] to DEBUG
+10:58:14,139 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@41a90fa8 - Propagating DEBUG level on Logger[com.nmys.view] onto the JUL framework
+10:58:14,139 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+10:58:14,140 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@41a90fa8 - Propagating INFO level on Logger[ROOT] onto the JUL framework
+10:58:14,140 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [CONSOLE] to Logger[ROOT]
+10:58:14,140 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ASYNC_FILE_INFO] to Logger[ROOT]
+10:58:14,140 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [ASYNC_FILE_ERROR] to Logger[ROOT]
+10:58:14,140 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@3d8bbcdc - End of configuration.
+10:58:14,140 |-INFO in org.springframework.boot.logging.logback.SpringBootJoranConfigurator@52500920 - Registering current configuration as safe fallback point
+
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.3)
+
+26-07-29.10:58:14.226 [main            ] INFO  Application            - Starting Application v1.0.0-SNAPSHOT using Java 17.0.9 with PID 58973 (/Users/fuzhengwei/DevOps/WaLiAPI-Java/waliapi-app/target/waliapi-app.jar started by fuzhengwei in /Users/fuzhengwei/DevOps/WaLiAPI-Java)
+26-07-29.10:58:14.227 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+26-07-29.10:58:15.705 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port 8777 (http)
+26-07-29.10:58:15.720 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8777"]
+26-07-29.10:58:15.721 [main            ] INFO  StandardService        - Starting service [Tomcat]
+26-07-29.10:58:15.721 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/10.1.36]
+26-07-29.10:58:15.755 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+26-07-29.10:58:15.755 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1488 ms
+26-07-29.10:58:16.463 [main            ] INFO  WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+26-07-29.10:58:16.481 [main            ] INFO  OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+26-07-29.10:58:16.758 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8777"]
+26-07-29.10:58:16.773 [main            ] INFO  TomcatWebServer        - Tomcat started on port 8777 (http) with context path '/'
+26-07-29.10:58:16.789 [main            ] INFO  Application            - Started Application in 3.02 seconds (process running for 3.498)
+26-07-29.10:58:17.937 [http-nio-8777-exec-1] INFO  [/]                    - Initializing Spring DispatcherServlet 'dispatcherServlet'
+26-07-29.10:58:17.937 [http-nio-8777-exec-1] INFO  DispatcherServlet      - Initializing Servlet 'dispatcherServlet'
+26-07-29.10:58:17.938 [http-nio-8777-exec-1] INFO  DispatcherServlet      - Completed initialization in 1 ms
+26-07-29.10:58:17.981 [http-nio-8777-exec-1] INFO  HikariDataSource       - WaLiAPI_HikariCP - Starting...
+26-07-29.10:58:18.211 [http-nio-8777-exec-1] INFO  HikariPool             - WaLiAPI_HikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@47297004
+26-07-29.10:58:18.213 [http-nio-8777-exec-1] INFO  HikariDataSource       - WaLiAPI_HikariCP - Start completed.
+26-07-29.10:58:59.574 [http-nio-8777-exec-9] INFO  RagService             - 搜索: kbId=64467964-b0b2-45b1-84c1-889f68e13595, mode=keyword, query=spring, topK=3, embeddingModel=text-embedding-3-small
+26-07-29.10:58:59.574 [http-nio-8777-exec-9] INFO  RetrieverService       - 关键词搜索: kbId=64467964-b0b2-45b1-84c1-889f68e13595, query=spring, topK=3
+26-07-29.10:58:59.574 [http-nio-8777-exec-9] INFO  RetrieverService       - FTS查询: +spring*
+26-07-29.10:58:59.750 [http-nio-8777-exec-1] INFO  RagService             - RAG问答: kbId=64467964-b0b2-45b1-84c1-889f68e13595, query=Tauri是什么, chatModel=gpt-4.1, topK=3
+26-07-29.10:58:59.750 [http-nio-8777-exec-1] INFO  EmbedderService        - 嵌入请求: texts=1, model=text-embedding-3-small
+26-07-29.10:58:59.760 [http-nio-8777-exec-1] INFO  Dispatcher             - Dispatched model=text-embedding-3-small to channel=itedus upstream=text-embedding-3-small
+26-07-29.10:58:59.761 [http-nio-8777-exec-1] INFO  EmbedderService        - 调用嵌入API: channel=itedus, model=text-embedding-3-small, texts=1
+26-07-29.10:59:04.281 [http-nio-8777-exec-1] INFO  EmbedderService        - 嵌入API调用成功: channel=itedus, count=1
+26-07-29.10:59:04.281 [http-nio-8777-exec-1] INFO  EmbedderService        - 嵌入完成: count=1, dim=1536
+26-07-29.10:59:04.281 [http-nio-8777-exec-1] INFO  RetrieverService       - 混合搜索: kbId=64467964-b0b2-45b1-84c1-889f68e13595, topK=3, vectorWeight=0.7, keywordWeight=0.3
+26-07-29.10:59:04.281 [http-nio-8777-exec-1] INFO  RetrieverService       - 向量搜索: kbId=64467964-b0b2-45b1-84c1-889f68e13595, topK=10
+26-07-29.10:59:04.331 [http-nio-8777-exec-1] INFO  RetrieverService       - 关键词搜索: kbId=64467964-b0b2-45b1-84c1-889f68e13595, query=Tauri是什么, topK=10
+26-07-29.10:59:04.331 [http-nio-8777-exec-1] INFO  RetrieverService       - FTS查询: +Tauri是什么*
+26-07-29.10:59:04.345 [http-nio-8777-exec-1] INFO  Dispatcher             - Dispatched model=gpt-4.1 to channel=itedus upstream=gpt-4.1
+26-07-29.10:59:09.258 [http-nio-8777-exec-7] INFO  AgentChatService       - Created session e0d94816-8d41-495c-939d-5d10af049dd0 for agent code
+26-07-29.10:59:09.299 [http-nio-8777-exec-8] INFO  ProxyServiceCase       - Forward request protocol=openai
+26-07-29.10:59:09.307 [http-nio-8777-exec-8] INFO  Dispatcher             - Dispatched model=gpt-4.1 to channel=itedus upstream=gpt-4.1
+26-07-29.10:59:32.752 [http-nio-8777-exec-4] INFO  TextSplitter           - splitText: 切分完成, 总长度=777, 分块数=2
+26-07-29.10:59:32.752 [http-nio-8777-exec-4] INFO  TextSplitter           - splitText: 切分完成, 总长度=402, 分块数=1
+26-07-29.10:59:32.753 [http-nio-8777-exec-4] INFO  TextSplitter           - splitText: 切分完成, 总长度=1264, 分块数=3
+26-07-29.10:59:32.753 [http-nio-8777-exec-4] INFO  TextSplitter           - splitText: 切分完成, 总长度=1589, 分块数=4
+26-07-29.10:59:32.754 [http-nio-8777-exec-4] INFO  TextSplitter           - splitText: 切分完成, 总长度=404, 分块数=1
+26-07-29.10:59:32.754 [http-nio-8777-exec-4] INFO  TextSplitter           - splitMarkdown: 切分完成, 分块数=31
+26-07-29.10:59:33.092 [http-nio-8777-exec-4] INFO  EmbedderService        - 嵌入请求: texts=31, model=text-embedding-3-small
+26-07-29.10:59:33.098 [http-nio-8777-exec-4] INFO  Dispatcher             - Dispatched model=text-embedding-3-small to channel=itedus upstream=text-embedding-3-small
+26-07-29.10:59:33.098 [http-nio-8777-exec-4] INFO  EmbedderService        - 调用嵌入API: channel=itedus, model=text-embedding-3-small, texts=31
+26-07-29.10:59:40.070 [http-nio-8777-exec-4] INFO  EmbedderService        - 嵌入API调用成功: channel=itedus, count=31
+26-07-29.10:59:40.070 [http-nio-8777-exec-4] INFO  EmbedderService        - 嵌入完成: count=31, dim=1536
+26-07-29.11:00:03.392 [http-nio-8777-exec-4] INFO  KbServiceCase          - 知识库标签自动提取完成: kbId=64467964-b0b2-45b1-84c1-889f68e13595, tags=[协议, 配置, 项目, 支持, 服务, 网关, 管理, 模型, 渠道, spring]
+26-07-29.11:00:03.393 [http-nio-8777-exec-4] INFO  KbServiceCase          - 文档导入流水线完成: kbId=64467964-b0b2-45b1-84c1-889f68e13595, docId=05c652f5-10a8-416d-9b90-0127b3781954, chunks=31
+26-07-29.11:03:18.072 [http-nio-8777-exec-5] INFO  RagService             - 搜索: kbId=64467964-b0b2-45b1-84c1-889f68e13595, mode=keyword, query=spring, topK=3, embeddingModel=text-embedding-3-small
+26-07-29.11:03:18.073 [http-nio-8777-exec-5] INFO  RetrieverService       - 关键词搜索: kbId=64467964-b0b2-45b1-84c1-889f68e13595, query=spring, topK=3
+26-07-29.11:03:18.074 [http-nio-8777-exec-5] INFO  RetrieverService       - FTS查询: +spring*
+26-07-29.11:03:18.109 [http-nio-8777-exec-4] INFO  RagService             - RAG问答: kbId=64467964-b0b2-45b1-84c1-889f68e13595, query=Tauri是什么, chatModel=gpt-4.1, topK=3
+26-07-29.11:03:18.110 [http-nio-8777-exec-4] INFO  EmbedderService        - 嵌入请求: texts=1, model=text-embedding-3-small
+26-07-29.11:03:18.115 [http-nio-8777-exec-4] INFO  Dispatcher             - Dispatched model=text-embedding-3-small to channel=itedus upstream=text-embedding-3-small
+26-07-29.11:03:18.115 [http-nio-8777-exec-4] INFO  EmbedderService        - 调用嵌入API: channel=itedus, model=text-embedding-3-small, texts=1
+26-07-29.11:03:21.251 [http-nio-8777-exec-4] INFO  EmbedderService        - 嵌入API调用成功: channel=itedus, count=1
+26-07-29.11:03:21.251 [http-nio-8777-exec-4] INFO  EmbedderService        - 嵌入完成: count=1, dim=1536
+26-07-29.11:03:21.251 [http-nio-8777-exec-4] INFO  RetrieverService       - 混合搜索: kbId=64467964-b0b2-45b1-84c1-889f68e13595, topK=3, vectorWeight=0.7, keywordWeight=0.3
+26-07-29.11:03:21.251 [http-nio-8777-exec-4] INFO  RetrieverService       - 向量搜索: kbId=64467964-b0b2-45b1-84c1-889f68e13595, topK=10
+26-07-29.11:03:21.299 [http-nio-8777-exec-4] INFO  RetrieverService       - 关键词搜索: kbId=64467964-b0b2-45b1-84c1-889f68e13595, query=Tauri是什么, topK=10
+26-07-29.11:03:21.299 [http-nio-8777-exec-4] INFO  RetrieverService       - FTS查询: +Tauri是什么*
+26-07-29.11:03:21.309 [http-nio-8777-exec-4] INFO  Dispatcher             - Dispatched model=gpt-4.1 to channel=itedus upstream=gpt-4.1
+26-07-29.11:03:27.524 [http-nio-8777-exec-10] INFO  AgentChatService       - Created session 59d87231-fe97-405e-9ea8-0b719f1facd4 for agent code
+26-07-29.11:03:27.546 [http-nio-8777-exec-2] INFO  ProxyServiceCase       - Forward request protocol=openai
+26-07-29.11:03:27.554 [http-nio-8777-exec-2] INFO  Dispatcher             - Dispatched model=gpt-4.1 to channel=itedus upstream=gpt-4.1
+26-07-29.11:51:30.866 [http-nio-8777-exec-2] INFO  RagService             - RAG问答: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, query=很好, chatModel=gpt-4.1, topK=3
+26-07-29.11:51:30.867 [http-nio-8777-exec-2] INFO  EmbedderService        - 嵌入请求: texts=1, model=text-embedding-3-small
+26-07-29.11:51:30.876 [http-nio-8777-exec-2] INFO  Dispatcher             - Dispatched model=text-embedding-3-small to channel=itedus upstream=text-embedding-3-small
+26-07-29.11:51:30.876 [http-nio-8777-exec-2] INFO  EmbedderService        - 调用嵌入API: channel=itedus, model=text-embedding-3-small, texts=1
+26-07-29.11:51:33.731 [http-nio-8777-exec-2] INFO  EmbedderService        - 嵌入API调用成功: channel=itedus, count=1
+26-07-29.11:51:33.731 [http-nio-8777-exec-2] INFO  EmbedderService        - 嵌入完成: count=1, dim=1536
+26-07-29.11:51:33.731 [http-nio-8777-exec-2] INFO  RetrieverService       - 混合搜索: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, topK=3, vectorWeight=0.7, keywordWeight=0.3
+26-07-29.11:51:33.731 [http-nio-8777-exec-2] INFO  RetrieverService       - 向量搜索: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, topK=10
+26-07-29.11:51:33.760 [http-nio-8777-exec-2] INFO  RetrieverService       - 关键词搜索: kbId=0e79a678-02bd-48ab-a42c-e3b161cd594a, query=很好, topK=10
+26-07-29.11:51:33.760 [http-nio-8777-exec-2] INFO  RetrieverService       - FTS查询: +很好*
+26-07-29.11:51:33.771 [http-nio-8777-exec-2] INFO  Dispatcher             - Dispatched model=gpt-4.1 to channel=itedus upstream=gpt-4.1
+26-07-29.11:51:53.932 [http-nio-8777-exec-5] INFO  AgentChatService       - Created session 6e1565c9-bd1d-4c5d-b142-75319e1a5155 for agent code
+26-07-29.11:51:53.949 [http-nio-8777-exec-10] INFO  ProxyServiceCase       - Forward request protocol=openai
+26-07-29.11:51:53.955 [http-nio-8777-exec-10] INFO  Dispatcher             - Dispatched model=gpt-4.1 to channel=itedus upstream=gpt-4.1
+26-07-29.11:57:42.211 [http-nio-8777-exec-3] INFO  AgentChatService       - Created session 0544250a-a11b-4a8f-8416-9ec13668d185 for agent code
+26-07-29.11:57:42.228 [http-nio-8777-exec-9] INFO  ProxyServiceCase       - Forward request protocol=openai
+26-07-29.11:57:42.234 [http-nio-8777-exec-9] INFO  Dispatcher             - Dispatched model=gpt-4.1 to channel=itedus upstream=gpt-4.1
+26-07-29.11:57:51.196 [http-nio-8777-exec-10] INFO  ProxyServiceCase       - Forward request protocol=openai
+26-07-29.11:57:51.204 [http-nio-8777-exec-10] INFO  Dispatcher             - Dispatched model=gpt-4.1 to channel=itedus upstream=gpt-4.1
+Exception in thread "SpringApplicationShutdownHook" java.lang.NoClassDefFoundError: ch/qos/logback/classic/spi/ThrowableProxy
+	at ch.qos.logback.classic.spi.LoggingEvent.<init>(LoggingEvent.java:145)
+	at ch.qos.logback.classic.Logger.buildLoggingEventAndAppend(Logger.java:424)
+	at ch.qos.logback.classic.Logger.filterAndLog_0_Or3Plus(Logger.java:386)
+	at ch.qos.logback.classic.Logger.log(Logger.java:780)
+	at org.apache.commons.logging.LogAdapter$Slf4jLocationAwareLog.warn(LogAdapter.java:445)
+	at org.springframework.context.support.AbstractApplicationContext.doClose(AbstractApplicationContext.java:1175)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.doClose(ServletWebServerApplicationContext.java:179)
+	at org.springframework.context.support.AbstractApplicationContext.close(AbstractApplicationContext.java:1126)
+	at org.springframework.boot.SpringApplicationShutdownHook.closeAndWait(SpringApplicationShutdownHook.java:147)
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75)
+	at org.springframework.boot.SpringApplicationShutdownHook.run(SpringApplicationShutdownHook.java:116)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: java.lang.ClassNotFoundException: ch.qos.logback.classic.spi.ThrowableProxy
+	... 12 more

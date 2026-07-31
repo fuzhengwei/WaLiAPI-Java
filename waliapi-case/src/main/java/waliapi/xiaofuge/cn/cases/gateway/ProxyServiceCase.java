@@ -9,8 +9,11 @@ import waliapi.xiaofuge.cn.domain.channel.adapter.port.IChannelRepository;
 import waliapi.xiaofuge.cn.domain.gateway.model.entity.ProxyRequestEntity;
 import waliapi.xiaofuge.cn.domain.gateway.model.entity.ProxyResponseEntity;
 import waliapi.xiaofuge.cn.domain.gateway.service.ProxyService;
+import waliapi.xiaofuge.cn.domain.log.adapter.port.ILogRepository;
+import waliapi.xiaofuge.cn.domain.log.model.entity.RequestLogEntity;
 import waliapi.xiaofuge.cn.domain.protocol.model.valobj.ProtocolFormatVO;
 import waliapi.xiaofuge.cn.domain.protocol.service.ProtocolDetector;
+import waliapi.xiaofuge.cn.domain.security.model.entity.SecurityScanResultEntity;
 import waliapi.xiaofuge.cn.domain.security.model.valobj.SecuritySettings;
 import waliapi.xiaofuge.cn.domain.security.service.SecurityScanner;
 
@@ -33,15 +36,18 @@ public class ProxyServiceCase implements IProxyService {
     private final IChannelRepository channelRepository;
     private final SecurityScanner securityScanner;
     private final SecuritySettings securitySettings;
+    private final ILogRepository logRepository;
 
     public ProxyServiceCase(ProxyService proxyService,
                             IChannelRepository channelRepository,
                             SecurityScanner securityScanner,
-                            SecuritySettings securitySettings) {
+                            SecuritySettings securitySettings,
+                            ILogRepository logRepository) {
         this.proxyService = proxyService;
         this.channelRepository = channelRepository;
         this.securityScanner = securityScanner;
         this.securitySettings = securitySettings;
+        this.logRepository = logRepository;
     }
 
     @Override
@@ -74,9 +80,19 @@ public class ProxyServiceCase implements IProxyService {
         }
 
         // 4. Security scan
+        SecurityScanResultEntity scanResult = null;
         if (securitySettings.isEnabled()) {
-            var scanResult = securityScanner.scan(body, "request", securitySettings);
+            scanResult = securityScanner.scan(body, "request", securitySettings);
             if (scanResult.isBlocked()) {
+                // Record blocked request log
+                recordLog(buildLogEntry(
+                        java.util.UUID.randomUUID().toString().replace("-", ""),
+                        ProtocolDetector.extractApiKey(headers), null, null,
+                        model, null, protocol, bodyJson.getBooleanValue("stream"),
+                        403, 0, 0, 0, System.currentTimeMillis() - start,
+                        scanResult, request.getRemoteAddr(), body, null,
+                        "Request blocked: " + scanResult.getBlockedReason()
+                ));
                 response.setStatus(403);
                 response.setContentType("application/json");
                 return errorResponse("Request blocked by security policy: " + scanResult.getBlockedReason(),
@@ -85,10 +101,11 @@ public class ProxyServiceCase implements IProxyService {
         }
 
         // 5. Build proxy request
+        boolean isStream = bodyJson.getBooleanValue("stream");
         ProxyRequestEntity proxyRequest = ProxyRequestEntity.builder()
                 .model(model)
                 .body(bodyJson)
-                .stream(false)
+                .stream(isStream)
                 .apiKey(ProtocolDetector.extractApiKey(headers))
                 .protocolType(protocol.getValue())
                 .headers(headers)
@@ -97,7 +114,44 @@ public class ProxyServiceCase implements IProxyService {
         // 6. Forward
         ProxyResponseEntity proxyResponse = proxyService.forward(proxyRequest);
 
-        // 7. Return response
+        // 7. Determine mode
+        String mode = "chat";
+        if (bodyJson.containsKey("messages")) mode = "chat";
+        else if (bodyJson.containsKey("input")) mode = "completion";
+        else if (bodyJson.containsKey("input_text") || bodyJson.containsKey("input")) mode = "embedding";
+
+        // 8. Extract response choices (first choice content)
+        String responseChoices = null;
+        if (proxyResponse.isSuccess() && proxyResponse.getBody() != null) {
+            try {
+                JSONObject respJson = JSON.parseObject(proxyResponse.getBody());
+                if (respJson.containsKey("choices")) {
+                    responseChoices = respJson.getJSONArray("choices").toJSONString();
+                } else if (respJson.containsKey("content")) {
+                    responseChoices = respJson.getJSONArray("content").toJSONString();
+                }
+            } catch (Exception ignored) {}
+        }
+
+        // 9. Log request
+        long duration = System.currentTimeMillis() - start;
+        try {
+            recordLog(buildLogEntry(
+                    java.util.UUID.randomUUID().toString().replace("-", ""),
+                    ProtocolDetector.extractApiKey(headers),
+                    proxyResponse.getChannelId(), proxyResponse.getChannelName(),
+                    model, proxyResponse.getUpstreamModel(), protocol, isStream,
+                    proxyResponse.getStatusCode(),
+                    proxyResponse.getPromptTokens(), proxyResponse.getCompletionTokens(), proxyResponse.getTotalTokens(),
+                    duration, scanResult, request.getRemoteAddr(),
+                    body, responseChoices,
+                    proxyResponse.isSuccess() ? null : proxyResponse.getErrorMessage()
+            ));
+        } catch (Exception e) {
+            log.warn("Failed to insert request log", e);
+        }
+
+        // 10. Return response
         if (proxyResponse.isSuccess()) {
             response.setStatus(proxyResponse.getStatusCode());
             response.setContentType("application/json");
@@ -138,10 +192,21 @@ public class ProxyServiceCase implements IProxyService {
             return;
         }
 
+        long start = System.currentTimeMillis();
+
         // 4. Security scan
+        SecurityScanResultEntity scanResult = null;
         if (securitySettings.isEnabled()) {
-            var scanResult = securityScanner.scan(body, "request", securitySettings);
+            scanResult = securityScanner.scan(body, "request", securitySettings);
             if (scanResult.isBlocked()) {
+                recordLog(buildLogEntry(
+                        java.util.UUID.randomUUID().toString().replace("-", ""),
+                        ProtocolDetector.extractApiKey(headers), null, null,
+                        model, null, protocol, true,
+                        403, 0, 0, 0, System.currentTimeMillis() - start,
+                        scanResult, request.getRemoteAddr(), body, null,
+                        "Request blocked: " + scanResult.getBlockedReason()
+                ));
                 try {
                     response.setStatus(403);
                     response.getWriter().write(errorResponse(
@@ -163,28 +228,65 @@ public class ProxyServiceCase implements IProxyService {
                 .build();
 
         // 6. Forward stream
+        final SecurityScanResultEntity finalScanResult = scanResult;
+        final String finalApiKey = ProtocolDetector.extractApiKey(headers);
+        final String finalModel = model;
+        final ProtocolFormatVO finalProtocol = protocol;
+        final String finalBody = body;
+        final String finalClientIp = request.getRemoteAddr();
+
         try {
             response.setContentType("text/event-stream");
             response.setHeader("Cache-Control", "no-cache");
             response.setHeader("Connection", "keep-alive");
             response.flushBuffer();
 
+            StringBuilder responseBuffer = new StringBuilder();
             PrintWriter writer = response.getWriter();
+
             proxyService.forwardStream(proxyRequest,
                     chunk -> {
+                        if (writer.checkError()) return;
                         writer.write("data: " + chunk + "\n\n");
                         writer.flush();
+                        if (responseBuffer.length() < 65536) {
+                            responseBuffer.append(chunk);
+                        }
                     },
                     error -> {
                         log.error("Stream error", error);
+                        long dur = System.currentTimeMillis() - start;
+                        recordLog(buildLogEntry(
+                                java.util.UUID.randomUUID().toString().replace("-", ""),
+                                finalApiKey, null, null,
+                                finalModel, null, finalProtocol, true,
+                                502, 0, 0, 0, dur,
+                                finalScanResult, finalClientIp, finalBody,
+                                responseBuffer.length() > 0 ? responseBuffer.toString() : null,
+                                error.getMessage()
+                        ));
                         try {
-                            writer.write("data: [DONE]\n\n");
-                            writer.flush();
+                            if (!writer.checkError()) {
+                                writer.write("data: [DONE]\n\n");
+                                writer.flush();
+                            }
                         } catch (Exception ignored) {}
                     },
                     () -> {
-                        writer.write("data: [DONE]\n\n");
-                        writer.flush();
+                        if (!writer.checkError()) {
+                            writer.write("data: [DONE]\n\n");
+                            writer.flush();
+                        }
+                        long dur = System.currentTimeMillis() - start;
+                        recordLog(buildLogEntry(
+                                java.util.UUID.randomUUID().toString().replace("-", ""),
+                                finalApiKey, null, null,
+                                finalModel, null, finalProtocol, true,
+                                200, 0, 0, 0, dur,
+                                finalScanResult, finalClientIp, finalBody,
+                                responseBuffer.length() > 0 ? responseBuffer.toString() : null,
+                                null
+                        ));
                     }
             );
         } catch (IOException e) {
@@ -200,6 +302,83 @@ public class ProxyServiceCase implements IProxyService {
             headers.put(name.toLowerCase(), request.getHeader(name));
         }
         return headers;
+    }
+
+    private void recordLog(RequestLogEntity entry) {
+        try {
+            logRepository.insertLog(entry);
+        } catch (Exception e) {
+            log.warn("Failed to insert request log", e);
+        }
+    }
+
+    private RequestLogEntity buildLogEntry(
+            String id, String apiKeyId,
+            String channelId, String channelName,
+            String model, String upstreamModel,
+            ProtocolFormatVO protocol, boolean isStream,
+            int statusCode, long promptTokens, long completionTokens, long totalTokens,
+            long durationMs, SecurityScanResultEntity scanResult,
+            String clientIp, String requestBody, String responseChoices,
+            String errorMessage) {
+        String traceId = id; // use log id as trace id
+        String riskLevel = "Clean";
+        int riskScore = 0;
+        String riskSummary = null;
+        String securityAction = "Allow";
+        boolean sanitized = false;
+        String blockedReason = null;
+        if (scanResult != null) {
+            riskLevel = scanResult.getRiskLevel() != null ? scanResult.getRiskLevel() : "Clean";
+            riskScore = scanResult.getRiskScore();
+            riskSummary = scanResult.getSummary();
+            if (scanResult.isBlocked()) {
+                securityAction = "Block";
+                blockedReason = scanResult.getBlockedReason();
+            } else if (scanResult.isSanitized()) {
+                securityAction = "Sanitize";
+                sanitized = true;
+            }
+        }
+        // Truncate request_body to avoid overly large logs (max 64KB)
+        String truncatedBody = requestBody;
+        if (truncatedBody != null && truncatedBody.length() > 65536) {
+            truncatedBody = truncatedBody.substring(0, 65536);
+        }
+        // Truncate response_choices (max 64KB)
+        String truncatedChoices = responseChoices;
+        if (truncatedChoices != null && truncatedChoices.length() > 65536) {
+            truncatedChoices = truncatedChoices.substring(0, 65536);
+        }
+        return RequestLogEntity.builder()
+                .id(id)
+                .apiKeyId(apiKeyId)
+                .channelId(channelId)
+                .channelName(channelName)
+                .model(model)
+                .upstreamModel(upstreamModel)
+                .mode("chat")
+                .protocolType(protocol != null ? protocol.getValue() : null)
+                .stream(isStream)
+                .retry(false)
+                .statusCode(statusCode)
+                .promptTokens(promptTokens)
+                .completionTokens(completionTokens)
+                .totalTokens(totalTokens)
+                .durationMs(durationMs)
+                .riskLevel(riskLevel)
+                .riskScore(riskScore)
+                .riskSummary(riskSummary)
+                .securityAction(securityAction)
+                .sanitized(sanitized)
+                .blockedReason(blockedReason)
+                .clientIp(clientIp)
+                .errorMessage(errorMessage)
+                .requestBody(truncatedBody)
+                .responseChoices(truncatedChoices)
+                .traceId(traceId)
+                .createdAt(java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")))
+                .build();
     }
 
     private String errorResponse(String message, String type) {

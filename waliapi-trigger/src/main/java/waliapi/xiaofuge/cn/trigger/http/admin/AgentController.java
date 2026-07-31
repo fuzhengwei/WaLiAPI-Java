@@ -46,8 +46,9 @@ public class AgentController {
                 .build();
     }
 
-    @PutMapping
-    public Response<Boolean> update(@RequestBody AgentConfigDTO agent) {
+    @PutMapping("/{id}")
+    public Response<Boolean> update(@PathVariable String id, @RequestBody AgentConfigDTO agent) {
+        agent.setId(id);
         return Response.<Boolean>builder()
                 .code("0000").info("成功")
                 .data(agentService.updateAgent(agent))
@@ -70,8 +71,9 @@ public class AgentController {
                 .build();
     }
 
-    @PostMapping("/chat")
-    public Response<AgentChatResponseDTO> chat(@RequestBody AgentChatRequestDTO request) {
+    @PostMapping("/{id}/chat")
+    public Response<AgentChatResponseDTO> chat(@PathVariable String id, @RequestBody AgentChatRequestDTO request) {
+        request.setAgentId(id);
         return Response.<AgentChatResponseDTO>builder()
                 .code("0000").info("成功")
                 .data(agentService.chat(request))

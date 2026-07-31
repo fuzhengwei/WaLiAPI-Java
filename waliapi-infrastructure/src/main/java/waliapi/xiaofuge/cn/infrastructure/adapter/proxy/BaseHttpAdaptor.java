@@ -90,13 +90,13 @@ public abstract class BaseHttpAdaptor implements IChannelAdaptor {
             client.newCall(httpRequest).enqueue(new Callback() {
                 @Override
                 public void onFailure(Call call, IOException e) {
-                    onError.accept(e);
+                    try { onError.accept(e); } catch (Exception ignored) {}
                 }
 
                 @Override
                 public void onResponse(Call call, Response response) throws IOException {
                     if (!response.isSuccessful()) {
-                        onError.accept(new RuntimeException("HTTP " + response.code()));
+                        try { onError.accept(new RuntimeException("HTTP " + response.code())); } catch (Exception ignored) {}
                         return;
                     }
                     try (BufferedReader reader = new BufferedReader(
@@ -106,11 +106,16 @@ public abstract class BaseHttpAdaptor implements IChannelAdaptor {
                             if (line.startsWith("data: ")) {
                                 String data = line.substring(6).trim();
                                 if ("[DONE]".equals(data)) break;
-                                onChunk.accept(data);
+                                try { onChunk.accept(data); } catch (Exception e) {
+                                    log.warn("Stream onChunk error (client likely disconnected): {}", e.getMessage());
+                                    return;
+                                }
                             }
                         }
                     }
-                    onComplete.run();
+                    try { onComplete.run(); } catch (Exception e) {
+                        log.warn("Stream onComplete error: {}", e.getMessage());
+                    }
                 }
             });
         } catch (Exception e) {

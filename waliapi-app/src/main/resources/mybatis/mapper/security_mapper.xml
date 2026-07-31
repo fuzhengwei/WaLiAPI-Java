@@ -129,4 +129,26 @@
         DELETE FROM security_custom_rules WHERE id = #{id}
     </delete>
 
+    <update id="updateBuiltinRule">
+        UPDATE security_builtin_rules
+        SET enabled = #{enabled},
+            <if test="severity != null and severity != ''">
+                severity = #{severity},
+            </if>
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <select id="getAllFindings" resultMap="SecurityFindingMap">
+        SELECT id, log_id, phase, category, rule_id, severity, title, description,
+               location, evidence_masked, evidence_hash, action, created_at
+        FROM security_findings
+        ORDER BY created_at DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countFindings" resultType="int">
+        SELECT COUNT(*) FROM security_findings
+    </select>
+
 </mapper>

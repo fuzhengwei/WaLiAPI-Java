@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="waliapi.xiaofuge.cn.infrastructure.dao.IKbTaskDao">
+
+    <resultMap id="KbTaskMap" type="waliapi.xiaofuge.cn.infrastructure.dao.po.KbTaskPO">
+        <id column="id" property="id"/>
+        <result column="kb_id" property="kbId"/>
+        <result column="doc_id" property="docId"/>
+        <result column="task_type" property="taskType"/>
+        <result column="status" property="status"/>
+        <result column="progress" property="progress"/>
+        <result column="total_items" property="totalItems"/>
+        <result column="done_items" property="doneItems"/>
+        <result column="error_message" property="errorMessage"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="completed_at" property="completedAt"/>
+    </resultMap>
+
+    <sql id="allColumns">
+        id, kb_id, doc_id, task_type, status, progress, total_items, done_items,
+        error_message, created_at, completed_at
+    </sql>
+
+    <insert id="insert" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.KbTaskPO">
+        INSERT INTO kb_tasks (id, kb_id, doc_id, task_type, status, progress, total_items, done_items,
+                              error_message, created_at, completed_at)
+        VALUES (#{id}, #{kbId}, #{docId}, #{taskType}, #{status}, #{progress}, #{totalItems}, #{doneItems},
+                #{errorMessage}, #{createdAt}, #{completedAt})
+    </insert>
+
+    <select id="findById" parameterType="java.lang.String" resultMap="KbTaskMap">
+        SELECT <include refid="allColumns"/>
+        FROM kb_tasks
+        WHERE id = #{id}
+    </select>
+
+    <select id="findByKbId" parameterType="java.lang.String" resultMap="KbTaskMap">
+        SELECT <include refid="allColumns"/>
+        FROM kb_tasks
+        WHERE kb_id = #{kbId}
+        ORDER BY created_at DESC
+    </select>
+
+    <update id="updateProgress">
+        UPDATE kb_tasks
+        SET done_items = #{doneItems},
+            progress   = #{progress}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE kb_tasks
+        SET status        = #{status},
+            error_message = #{errorMessage},
+            completed_at  = CASE WHEN #{status} IN ('completed', 'failed') THEN NOW() ELSE completed_at END
+        WHERE id = #{id}
+    </update>
+
+    <update id="update" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.KbTaskPO">
+        UPDATE kb_tasks
+        SET status        = #{status},
+            progress      = #{progress},
+            total_items   = #{totalItems},
+            done_items    = #{doneItems},
+            error_message = #{errorMessage},
+            completed_at  = #{completedAt}
+        WHERE id = #{id}
+    </update>
+
+</mapper>

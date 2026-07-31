@@ -32,4 +32,30 @@ public interface ILogDao {
     Map<String, Object> getLogStats();
 
     Map<String, Object> getDashboardStats();
+
+    /** 高级日志搜索 */
+    List<RequestLogPO> searchLogs(@Param("offset") int offset,
+                                  @Param("limit") int limit,
+                                  @Param("keyword") String keyword,
+                                  @Param("apiKeyName") String apiKeyName,
+                                  @Param("channelName") String channelName,
+                                  @Param("model") String model,
+                                  @Param("dateFrom") String dateFrom,
+                                  @Param("dateTo") String dateTo,
+                                  @Param("traceId") String traceId);
+
+    /** 高级日志搜索计数 */
+    int countSearchLogs(@Param("keyword") String keyword,
+                        @Param("apiKeyName") String apiKeyName,
+                        @Param("channelName") String channelName,
+                        @Param("model") String model,
+                        @Param("dateFrom") String dateFrom,
+                        @Param("dateTo") String dateTo,
+                        @Param("traceId") String traceId);
+
+    /** 删除单条日志 */
+    int deleteLog(@Param("id") String id);
+
+    /** 清空所有日志 */
+    int deleteAllLogs();
 }
