@@ -1,6 +1,5 @@
 package waliapi.xiaofuge.cn.domain.agent.service.armory;
 
-import org.springframework.stereotype.Component;
 
 import com.google.adk.agents.BaseAgent;
 import com.google.adk.runner.InMemoryRunner;
@@ -27,8 +26,11 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
-@Component
 public class AgentArmoryService implements IAgentArmoryService {
+
+    /** 默认 LLM agent 配置模板（agent 缺失 configJson 时兜底） */
+    private static final String DEFAULT_LLM_CONFIG_TEMPLATE =
+            "{\"type\":\"llm\",\"name\":\"%s\",\"model\":\"gemini-2.0-flash\",\"instruction\":\"You are a helpful assistant.\"}";
 
     private final IAgentRepository agentRepository;
     private final Map<String, IAgentBuilder> builderMap;

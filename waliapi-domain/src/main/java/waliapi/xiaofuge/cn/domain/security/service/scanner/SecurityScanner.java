@@ -1,6 +1,5 @@
 package waliapi.xiaofuge.cn.domain.security.service.scanner;
 
-import org.springframework.stereotype.Component;
 import waliapi.xiaofuge.cn.domain.security.service.ISecurityScanner;
 
 import com.alibaba.fastjson.JSON;
@@ -24,7 +23,6 @@ import java.util.Map;
 /**
  * @author xiaofuge bugstack.cn @小傅哥
  */
-@Component
 public class SecurityScanner implements ISecurityScanner {
 
     // ── severity → score 映射 ────────────────────────────────
@@ -37,13 +35,27 @@ public class SecurityScanner implements ISecurityScanner {
         SEVERITY_SCORES.put("critical", 100);
     }
 
-    // ── 子扫描器 ─────────────────────────────────────────────
-    private final CredentialScanner credentialScanner = new CredentialScanner();
-    private final PathScanner pathScanner = new PathScanner();
-    private final UnicodeScanner unicodeScanner = new UnicodeScanner();
-    private final NetworkScanner networkScanner = new NetworkScanner();
-    private final ToolRiskScanner toolRiskScanner = new ToolRiskScanner();
-    private final TrackingScanner trackingScanner = new TrackingScanner();
+    // ── 子扫描器（由构造器注入，消除 Spring 单例与手动 new 并存的矛盾）──
+    private final CredentialScanner credentialScanner;
+    private final PathScanner pathScanner;
+    private final UnicodeScanner unicodeScanner;
+    private final NetworkScanner networkScanner;
+    private final ToolRiskScanner toolRiskScanner;
+    private final TrackingScanner trackingScanner;
+
+    public SecurityScanner(CredentialScanner credentialScanner,
+                           PathScanner pathScanner,
+                           UnicodeScanner unicodeScanner,
+                           NetworkScanner networkScanner,
+                           ToolRiskScanner toolRiskScanner,
+                           TrackingScanner trackingScanner) {
+        this.credentialScanner = credentialScanner;
+        this.pathScanner = pathScanner;
+        this.unicodeScanner = unicodeScanner;
+        this.networkScanner = networkScanner;
+        this.toolRiskScanner = toolRiskScanner;
+        this.trackingScanner = trackingScanner;
+    }
 
     /**
      * 执行安全扫描。
@@ -56,7 +68,7 @@ public class SecurityScanner implements ISecurityScanner {
     public SecurityScanResultEntity scan(String body, String phase, SecuritySettings settings) {
         if (body == null || body.isEmpty()) {
             return SecurityScanResultEntity.builder()
-                    .riskLevel("Clean")
+                    .riskLevel(RiskLevelVO.CLEAN)
                     .riskScore(0)
                     .summary("Empty body — no findings.")
                     .findings(new ArrayList<>())
@@ -67,7 +79,7 @@ public class SecurityScanner implements ISecurityScanner {
 
         if (!settings.isEnabled()) {
             return SecurityScanResultEntity.builder()
-                    .riskLevel("Clean")
+                    .riskLevel(RiskLevelVO.CLEAN)
                     .riskScore(0)
                     .summary("Security scanner is disabled.")
                     .findings(new ArrayList<>())
@@ -153,7 +165,7 @@ public class SecurityScanner implements ISecurityScanner {
         String summary = summarize(deduped);
 
         return SecurityScanResultEntity.builder()
-                .riskLevel(riskLevel.getLabel())
+                .riskLevel(riskLevel)
                 .riskScore(riskScore)
                 .summary(summary)
                 .findings(deduped)

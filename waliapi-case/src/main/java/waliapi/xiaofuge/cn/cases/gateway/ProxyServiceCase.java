@@ -4,7 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import waliapi.xiaofuge.cn.api.IProxyService;
+import waliapi.xiaofuge.cn.cases.gateway.IProxyService;
 import waliapi.xiaofuge.cn.domain.channel.adapter.port.IChannelRepository;
 import waliapi.xiaofuge.cn.domain.gateway.model.entity.ProxyRequestEntity;
 import waliapi.xiaofuge.cn.domain.gateway.model.entity.ProxyResponseEntity;
@@ -14,6 +14,7 @@ import waliapi.xiaofuge.cn.domain.log.model.entity.RequestLogEntity;
 import waliapi.xiaofuge.cn.domain.protocol.model.valobj.ProtocolFormatVO;
 import waliapi.xiaofuge.cn.domain.protocol.service.protocol.ProtocolDetector;
 import waliapi.xiaofuge.cn.domain.security.model.entity.SecurityScanResultEntity;
+import waliapi.xiaofuge.cn.domain.security.model.valobj.RiskLevelVO;
 import waliapi.xiaofuge.cn.domain.security.model.valobj.SecuritySettings;
 import waliapi.xiaofuge.cn.domain.security.service.ISecurityScanner;
 
@@ -329,7 +330,7 @@ public class ProxyServiceCase implements IProxyService {
         boolean sanitized = false;
         String blockedReason = null;
         if (scanResult != null) {
-            riskLevel = scanResult.getRiskLevel() != null ? scanResult.getRiskLevel() : "Clean";
+            riskLevel = scanResult.getRiskLevel() != null ? scanResult.getRiskLevel().getLabel() : RiskLevelVO.CLEAN.getLabel();
             riskScore = scanResult.getRiskScore();
             riskSummary = scanResult.getSummary();
             if (scanResult.isBlocked()) {

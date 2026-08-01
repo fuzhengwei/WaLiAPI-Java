@@ -1,6 +1,5 @@
 package waliapi.xiaofuge.cn.domain.channel.service.dispatcher;
 
-import org.springframework.stereotype.Component;
 
 import waliapi.xiaofuge.cn.domain.channel.adapter.port.IChannelRepository;
 import waliapi.xiaofuge.cn.domain.channel.service.IDispatcher;
@@ -18,7 +17,6 @@ import java.util.stream.Collectors;
  */
 
 @Slf4j
-@Component
 public class Dispatcher implements IDispatcher {
 
     private final IChannelRepository channelRepository;

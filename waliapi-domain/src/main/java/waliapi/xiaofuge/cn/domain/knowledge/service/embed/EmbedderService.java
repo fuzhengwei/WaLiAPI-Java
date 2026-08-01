@@ -1,7 +1,6 @@
 package waliapi.xiaofuge.cn.domain.knowledge.service.embed;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
 import waliapi.xiaofuge.cn.domain.channel.adapter.port.IChannelRepository;
 import waliapi.xiaofuge.cn.domain.channel.model.entity.ChannelEntity;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IEmbedderService;
@@ -27,7 +26,6 @@ import java.util.List;
  * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
-@Component
 public class EmbedderService implements IEmbedderService, IEmbedder {
 
     private final IDispatcher dispatcher;

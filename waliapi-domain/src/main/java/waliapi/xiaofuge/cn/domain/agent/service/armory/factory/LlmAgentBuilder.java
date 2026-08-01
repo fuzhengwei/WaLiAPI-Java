@@ -4,7 +4,6 @@ import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.google.adk.agents.BaseAgent;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +12,6 @@ import java.util.List;
  * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
-@Component
 public class LlmAgentBuilder implements IAgentBuilder {
 
     @Override

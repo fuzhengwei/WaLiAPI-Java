@@ -1,7 +1,6 @@
 package waliapi.xiaofuge.cn.domain.knowledge.service.chunk;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.KbChunkEntity;
 import waliapi.xiaofuge.cn.domain.knowledge.model.valobj.ChunkConfigVO;
 import waliapi.xiaofuge.cn.domain.knowledge.model.valobj.ChunkMetadataVO;
@@ -15,7 +14,6 @@ import java.util.UUID;
  * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
-@Component
 public class TextSplitter implements ITextSplitter {
 
     /** ASCII 字符与 token 的近似比率（~4 字符/token） */

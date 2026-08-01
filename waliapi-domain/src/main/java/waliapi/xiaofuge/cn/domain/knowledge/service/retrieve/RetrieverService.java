@@ -2,7 +2,6 @@ package waliapi.xiaofuge.cn.domain.knowledge.service.retrieve;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IRetrieverService;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
 import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedder;
 import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IKbRepository;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.KbChunkEntity;
@@ -15,7 +14,6 @@ import java.util.stream.Collectors;
  * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
-@Component
 public class RetrieverService implements IRetrieverService {
 
     private final IKbRepository kbRepository;

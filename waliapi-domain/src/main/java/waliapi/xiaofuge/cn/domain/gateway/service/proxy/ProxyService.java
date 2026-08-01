@@ -1,6 +1,5 @@
 package waliapi.xiaofuge.cn.domain.gateway.service.proxy;
 
-import org.springframework.stereotype.Component;
 
 import waliapi.xiaofuge.cn.domain.channel.adapter.port.IChannelAdaptor;
 import waliapi.xiaofuge.cn.domain.channel.model.entity.ChannelEntity;
@@ -20,7 +19,6 @@ import java.util.function.Consumer;
  */
 
 @Slf4j
-@Component
 public class ProxyService implements IGatewayService {
 
     private final IDispatcher dispatcher;
@@ -41,11 +39,11 @@ public class ProxyService implements IGatewayService {
         // Rewrite model in request body if mapped
         request.setModel(dispatchResult.getUpstreamModel());
 
-        IChannelAdaptor adaptor = adaptorMap.get(channel.getType());
+        IChannelAdaptor adaptor = adaptorMap.get(channel.getType().getValue());
         if (adaptor == null) {
             return ProxyResponseEntity.builder()
                     .success(false)
-                    .errorMessage("No adaptor for channel type: " + channel.getType())
+                    .errorMessage("No adaptor for channel type: " + channel.getType().getValue())
                     .build();
         }
 
@@ -65,9 +63,9 @@ public class ProxyService implements IGatewayService {
         ChannelEntity channel = dispatchResult.getChannel();
         request.setModel(dispatchResult.getUpstreamModel());
 
-        IChannelAdaptor adaptor = adaptorMap.get(channel.getType());
+        IChannelAdaptor adaptor = adaptorMap.get(channel.getType().getValue());
         if (adaptor == null) {
-            onError.accept(new RuntimeException("No adaptor for channel type: " + channel.getType()));
+            onError.accept(new RuntimeException("No adaptor for channel type: " + channel.getType().getValue()));
             return;
         }
 

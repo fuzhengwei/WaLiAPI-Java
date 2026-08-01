@@ -1,6 +1,5 @@
 package waliapi.xiaofuge.cn.domain.security.service.scanner;
 
-import org.springframework.stereotype.Component;
 
 import waliapi.xiaofuge.cn.domain.security.model.entity.SecurityFindingEntity;
 
@@ -11,7 +10,6 @@ import java.util.UUID;
 /**
  * @author xiaofuge bugstack.cn @小傅哥
  */
-@Component
 public class UnicodeScanner implements ISubScanner {
 
     private static final String CATEGORY = "unicode";

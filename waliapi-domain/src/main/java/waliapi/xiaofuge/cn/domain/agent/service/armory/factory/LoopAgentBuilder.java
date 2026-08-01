@@ -4,13 +4,11 @@ import com.alibaba.fastjson.JSONObject;
 import com.google.adk.agents.BaseAgent;
 import com.google.adk.agents.LoopAgent;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
 
 /**
  * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
-@Component
 public class LoopAgentBuilder extends CompositeAgentBuilder {
 
     @Override

@@ -1,8 +1,8 @@
 package waliapi.xiaofuge.cn.domain.knowledge.service.retrieve.strategy;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.SearchResultEntity;
+import waliapi.xiaofuge.cn.domain.knowledge.model.valobj.SearchRequestVO;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IRetrieverService;
 
 import java.util.List;
@@ -11,7 +11,6 @@ import java.util.List;
  * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
-@Component
 public class HybridSearchStrategy implements SearchStrategy {
 
     private final IRetrieverService retrieverService;
@@ -26,8 +25,9 @@ public class HybridSearchStrategy implements SearchStrategy {
     }
 
     @Override
-    public List<SearchResultEntity> search(String kbId, String query, float[] queryEmbedding,
-                                            int topK, float vectorWeight, float keywordWeight) {
-        return retrieverService.hybridSearch(kbId, query, queryEmbedding, topK, vectorWeight, keywordWeight);
+    public List<SearchResultEntity> search(SearchRequestVO request) {
+        return retrieverService.hybridSearch(
+                request.getKbId(), request.getQuery(), request.getQueryEmbedding(),
+                request.getTopK(), request.getVectorWeight(), request.getKeywordWeight());
     }
 }

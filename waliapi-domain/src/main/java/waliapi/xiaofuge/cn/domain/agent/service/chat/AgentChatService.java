@@ -5,7 +5,6 @@ import waliapi.xiaofuge.cn.domain.agent.service.IAgentChatService;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
 import waliapi.xiaofuge.cn.domain.agent.adapter.port.IAgentRepository;
 import waliapi.xiaofuge.cn.domain.agent.model.entity.AgentConfigEntity;
 import waliapi.xiaofuge.cn.domain.channel.adapter.port.IChannelRepository;
@@ -15,9 +14,6 @@ import waliapi.xiaofuge.cn.domain.gateway.model.entity.ProxyResponseEntity;
 import waliapi.xiaofuge.cn.domain.gateway.service.IGatewayService;
 
 import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,14 +26,15 @@ import java.util.function.Consumer;
  * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
-@Component
 public class AgentChatService implements IAgentChatService {
+
+    /** 默认对话模型（agent 配置未指定 model 时兜底） */
+    private static final String DEFAULT_CHAT_MODEL = "gemini-2.0-flash";
 
     private final IAgentArmoryService armoryService;
     private final IAgentRepository agentRepository;
     private final IChannelRepository channelRepository;
     private final IGatewayService gatewayService;
-    private final HttpClient httpClient = HttpClient.newHttpClient();
     private final ConcurrentHashMap<String, List<JSONObject>> sessionMessages = new ConcurrentHashMap<>();
 
     public AgentChatService(IAgentArmoryService armoryService,
@@ -119,7 +116,7 @@ public class AgentChatService implements IAgentChatService {
 
         // 获取 agent 配置中的 model
         AgentConfigEntity config = agentRepository.getAgentByAgentId(agentId);
-        String model = "agnes-2.0-flash"; // 默认模型
+        String model = DEFAULT_CHAT_MODEL; // 默认模型
         if (config != null && config.getConfigJson() != null) {
             JSONObject cfg = JSON.parseObject(config.getConfigJson());
             String cfgModel = cfg.getString("model");
@@ -210,7 +207,7 @@ public class AgentChatService implements IAgentChatService {
 
             // 获取模型
             AgentConfigEntity config = agentRepository.getAgentByAgentId(agentId);
-            String model = "agnes-2.0-flash";
+            String model = DEFAULT_CHAT_MODEL;
             if (config != null && config.getConfigJson() != null) {
                 JSONObject cfg = JSON.parseObject(config.getConfigJson());
                 String cfgModel = cfg.getString("model");

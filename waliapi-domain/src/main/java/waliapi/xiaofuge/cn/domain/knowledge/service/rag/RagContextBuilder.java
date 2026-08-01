@@ -2,7 +2,6 @@ package waliapi.xiaofuge.cn.domain.knowledge.service.rag;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IRagContextBuilder;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.SearchResultEntity;
 import waliapi.xiaofuge.cn.domain.knowledge.service.rag.RagService.ConversationMessage;
 
@@ -13,7 +12,6 @@ import java.util.Map;
  * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
-@Component
 public class RagContextBuilder implements IRagContextBuilder {
 
     /**

@@ -7,6 +7,7 @@ import waliapi.xiaofuge.cn.domain.channel.adapter.port.IChannelRepository;
 import waliapi.xiaofuge.cn.domain.channel.model.entity.ApiKeyEntity;
 import waliapi.xiaofuge.cn.domain.channel.model.entity.ApiKeyStatsEntity;
 import waliapi.xiaofuge.cn.domain.channel.model.entity.ChannelEntity;
+import waliapi.xiaofuge.cn.domain.channel.model.valobj.ChannelTypeVO;
 import waliapi.xiaofuge.cn.domain.channel.model.entity.ChannelStatsEntity;
 import waliapi.xiaofuge.cn.infrastructure.dao.IApiKeyDao;
 import waliapi.xiaofuge.cn.infrastructure.dao.IChannelDao;
@@ -171,7 +172,7 @@ public class ChannelRepository implements IChannelRepository {
         return ChannelEntity.builder()
                 .id(po.getId())
                 .name(po.getName())
-                .type(po.getType())
+                .type(ChannelTypeVO.fromValue(po.getType()))
                 .baseUrl(po.getBaseUrl())
                 .apiKey(po.getApiKey())
                 .models(po.getModels() != null ? JSON.parseArray(po.getModels(), String.class) : null)
@@ -191,7 +192,7 @@ public class ChannelRepository implements IChannelRepository {
         ChannelPO po = new ChannelPO();
         po.setId(entity.getId() != null ? entity.getId() : UUID.randomUUID().toString());
         po.setName(entity.getName());
-        po.setType(entity.getType());
+        po.setType(entity.getType() != null ? entity.getType().getValue() : null);
         po.setBaseUrl(entity.getBaseUrl());
         po.setApiKey(entity.getApiKey());
         po.setModels(entity.getModels() != null ? JSON.toJSONString(entity.getModels()) : "[]");

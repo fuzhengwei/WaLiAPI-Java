@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import waliapi.xiaofuge.cn.domain.channel.model.valobj.ChannelTypeVO;
 import java.util.List;
 import java.util.Map;
 /**
@@ -17,7 +18,7 @@ import java.util.Map;
 public class ChannelEntity {
     private String id;
     private String name;
-    private String type;          // openai, deepseek, claude, gemini, qwen, zhipu, moonshot, doubao, ollama, custom
+    private ChannelTypeVO type;    // 渠道类型（值对象，消除裸 String）
     private String baseUrl;
     private String apiKey;
     private List<String> models;

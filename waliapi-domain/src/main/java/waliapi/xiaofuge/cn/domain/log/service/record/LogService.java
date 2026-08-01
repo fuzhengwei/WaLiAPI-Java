@@ -1,6 +1,5 @@
 package waliapi.xiaofuge.cn.domain.log.service.record;
 
-import org.springframework.stereotype.Component;
 
 import lombok.extern.slf4j.Slf4j;
 import waliapi.xiaofuge.cn.domain.log.service.ILogService;
@@ -15,7 +14,6 @@ import java.util.UUID;
  */
 
 @Slf4j
-@Component
 public class LogService implements ILogService {
 
     private final ILogRepository logRepository;

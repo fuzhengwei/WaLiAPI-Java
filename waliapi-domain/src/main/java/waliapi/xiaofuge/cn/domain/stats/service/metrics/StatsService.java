@@ -1,6 +1,5 @@
 package waliapi.xiaofuge.cn.domain.stats.service.metrics;
 
-import org.springframework.stereotype.Component;
 
 import lombok.extern.slf4j.Slf4j;
 import waliapi.xiaofuge.cn.domain.log.model.entity.LogStatsEntity;
@@ -12,7 +11,6 @@ import waliapi.xiaofuge.cn.domain.stats.model.valobj.DashboardStatsVO;
  */
 
 @Slf4j
-@Component
 public class StatsService implements IStatsService {
 
     private final IStatsRepository statsRepository;

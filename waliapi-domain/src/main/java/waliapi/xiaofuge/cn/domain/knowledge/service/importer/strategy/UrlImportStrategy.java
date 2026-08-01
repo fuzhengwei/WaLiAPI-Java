@@ -1,7 +1,6 @@
 package waliapi.xiaofuge.cn.domain.knowledge.service.importer.strategy;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -12,7 +11,6 @@ import java.net.http.HttpResponse;
  * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
-@Component
 public class UrlImportStrategy implements ImportStrategy {
 
     private final HttpClient httpClient;

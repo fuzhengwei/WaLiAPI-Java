@@ -1,7 +1,6 @@
 package waliapi.xiaofuge.cn.domain.knowledge.service.importer;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
 import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IKbRepository;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IEmbedderService;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IImporterService;
@@ -20,7 +19,6 @@ import java.util.Map;
  * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
-@Component
 public class ImporterService implements IImporterService {
 
     private final Map<String, ImportStrategy> strategyMap;

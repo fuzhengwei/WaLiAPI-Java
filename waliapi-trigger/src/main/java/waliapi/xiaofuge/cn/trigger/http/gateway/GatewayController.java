@@ -5,7 +5,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyEmitter;
-import waliapi.xiaofuge.cn.api.IProxyService;
+import waliapi.xiaofuge.cn.cases.gateway.IProxyService;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
