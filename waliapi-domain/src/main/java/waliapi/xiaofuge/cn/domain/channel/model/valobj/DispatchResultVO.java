@@ -5,6 +5,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import waliapi.xiaofuge.cn.domain.channel.model.entity.ChannelEntity;
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 
 @Data
 @Builder
