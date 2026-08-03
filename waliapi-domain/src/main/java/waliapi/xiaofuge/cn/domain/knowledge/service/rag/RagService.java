@@ -8,6 +8,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
 import waliapi.xiaofuge.cn.domain.gateway.model.entity.ProxyRequestEntity;
 import waliapi.xiaofuge.cn.domain.gateway.model.entity.ProxyResponseEntity;
 import waliapi.xiaofuge.cn.domain.gateway.service.IGatewayService;
@@ -15,7 +16,6 @@ import waliapi.xiaofuge.cn.domain.knowledge.model.entity.RagAnswerEntity;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.RetrievalDetailEntity;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.SearchResultEntity;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.SourceInfoEntity;
-import waliapi.xiaofuge.cn.domain.knowledge.model.valobj.SearchRequestVO;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.UsageInfoEntity;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IEmbedderService;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IRetrieverService;
@@ -26,6 +26,7 @@ import java.util.*;
  * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
+@Component
 public class RagService implements IRagService {
 
     private final IRetrieverService retrieverService;
@@ -84,15 +85,8 @@ public class RagService implements IRagService {
 
         // 委托策略工厂路由 + 回退
         List<SearchResultEntity> results = searchStrategyFactory.searchWithFallback(
-                SearchRequestVO.builder()
-                        .kbId(kbId)
-                        .query(query)
-                        .queryEmbedding(queryEmbedding)
-                        .topK(topK)
-                        .vectorWeight(vectorWeight)
-                        .keywordWeight(keywordWeight)
-                        .searchMode(searchMode)
-                        .build());
+                kbId, query, queryEmbedding, topK, searchMode, embeddingModel,
+                vectorWeight, keywordWeight);
 
         String context = contextBuilder.buildContext(results);
         String prompt = contextBuilder.buildRagPrompt(context, query, history);
@@ -190,15 +184,7 @@ public class RagService implements IRagService {
 
         // 委托策略工厂路由 + 回退
         return searchStrategyFactory.searchWithFallback(
-                SearchRequestVO.builder()
-                        .kbId(kbId)
-                        .query(query)
-                        .queryEmbedding(queryEmbedding)
-                        .topK(topK)
-                        .vectorWeight(0.7f)
-                        .keywordWeight(0.3f)
-                        .searchMode(mode)
-                        .build());
+                kbId, query, queryEmbedding, topK, mode, model, 0.7f, 0.3f);
     }
 
     /**
