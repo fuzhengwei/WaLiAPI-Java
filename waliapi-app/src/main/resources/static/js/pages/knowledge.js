@@ -11,22 +11,22 @@ function pgKb(){
           ${(state.data.kb||[]).map(kb=>{
             let tagsArr=[];
             if(kb.tags){try{tagsArr=JSON.parse(kb.tags)}catch(e){tagsArr=[]}}
-            return `<div class="kbItem${state.currentKbId===kb.id?' active':''}" onclick="selectKb('${kb.id}')">
+            return `<div class="kb-item${state.currentKbId===kb.id?' active':''}" onclick="selectKb('${kb.id}')">
               <div style="display:flex;justify-content:space-between;align-items:start">
                 <div style="flex:1;min-width:0">
-                  <div style="font-weight:600;font-size:13px">${esc(kb.name)}</div>
-                  <div style="font-size:11px;color:var(--muted-foreground);margin-top:3px;line-height:1.4">${esc(kb.description||'无描述')}</div>
+                  <div style="font-weight:500;font-size:13px">${esc(kb.name)}</div>
+                  <div style="font-size:11px;color:var(--muted-foreground);margin-top:2px">${esc(kb.description||'无描述')}</div>
                 </div>
-                <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();confirmDel('知识库','${esc(kb.name)}',()=>delKb('${kb.id}'))" style="flex-shrink:0;margin-left:4px;padding:4px 8px" title="删除">${I.trash}</button>
+                <button class="btn btn-danger btn-sm" onclick="event.stopPropagation();confirmDel('知识库','${esc(kb.name)}',()=>delKb('${kb.id}'))" style="flex-shrink:0;margin-left:4px">${I.trash}</button>
               </div>
               <div class="kb-item-info">
-                <span class="badge badge-slate" style="font-size:10px">${esc(kb.embeddingModel||'默认')}</span>
+                <span class="tag">${esc(kb.embeddingModel||'默认')}</span>
                 ${kb.indexStatus?`<span class="badge ${kb.indexStatus==='ready'?'badge-green':kb.indexStatus==='building'?'badge-amber':'badge-slate'}">${esc(kb.indexStatus)}</span>`:''}
-                ${kb.docCount!=null?`<span style="color:var(--border-strong)">${kb.docCount} 文档 · ${kb.chunkCount||0} 块</span>`:''}
+                ${kb.docCount!=null?`<span style="color:var(--border-strong)">${kb.docCount}文档 · ${kb.chunkCount||0}块</span>`:''}
               </div>
-              ${tagsArr.length?`<div class="kb-item-tags">${tagsArr.slice(0,4).map(t=>`<span class="tag-mini">${esc(t)}</span>`).join('')}${tagsArr.length>4?`<span class="tag-mini" style="background:var(--slate-l);color:var(--muted-foreground);border-color:var(--border)">+${tagsArr.length-4}</span>`:''}</div>`:''}
+              ${tagsArr.length?`<div class="kb-item-tags">${tagsArr.slice(0,5).map(t=>`<span class="tag-mini">${esc(t)}</span>`).join('')}${tagsArr.length>5?`<span class="tag-mini" style="color:var(--muted-foreground)">+${tagsArr.length-5}</span>`:''}</div>`:''}
             </div>`;
-          }).join('')||`<div class="kb-empty-mini"><div class="kb-empty-mini-title">暂无知识库</div><div class="kb-empty-mini-desc">点击右上角创建</div></div>`}
+          }).join('')||emptyState('暂无知识库','点击右上角创建')}
         </div>
       </div>
     </div>
@@ -89,30 +89,30 @@ function renderKbContent(){
       <div class="kb-doc-item-header">
         <div class="kb-doc-item-info">
           <div class="kb-doc-item-name">${esc(doc.name||doc.filename)}</div>
-          <div class="kb-doc-item-meta">${esc(doc.sourceType||'text')} · ${doc.chunkCount||0} 块 · ${(doc.totalTokens||0).toLocaleString()} tokens</div>
+          <div class="kb-doc-item-meta">${esc(doc.sourceType||'text')} · ${doc.chunkCount||0} 块 · ${doc.totalTokens||0} tokens</div>
         </div>
         <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;margin-left:8px">
           <span class="badge ${docStatusBadge(doc.status)}">${esc(doc.status||'pending')}</span>
-          <button class="btn btn-ghost btn-sm" onclick="reindexDoc('${doc.id||doc.docId}')" title="重新索引" style="padding:4px 8px">${I.refresh}</button>
-          <button class="btn btn-ghost btn-sm" onclick="confirmDel('文档','${esc(doc.name||doc.filename)}',()=>delDoc('${doc.id||doc.docId}'))" title="删除" style="padding:4px 8px">${I.trash}</button>
+          <button class="btn btn-secondary btn-sm" onclick="reindexDoc('${doc.id||doc.docId}')" title="重新索引">${I.refresh}</button>
+          <button class="btn btn-danger btn-sm" onclick="confirmDel('文档','${esc(doc.name||doc.filename)}',()=>delDoc('${doc.id||doc.docId}'))">${I.trash}</button>
         </div>
       </div>
-      ${doc.errorMessage?`<div style="font-size:11px;color:var(--destructive);margin-top:6px;padding:4px 8px;background:var(--destructive-l);border-radius:var(--rs-xs)">${esc(doc.errorMessage)}</div>`:''}
+      ${doc.errorMessage?`<div style="font-size:11px;color:var(--red);margin-top:4px">${esc(doc.errorMessage)}</div>`:''}
     </div>`).join('');
   }
   if(state.currentKbTab==='chat'){
     const convs=state.data.kbConv||[];
-    if(!convs.length)return `<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:24px"><div style="text-align:center;color:var(--muted-foreground);max-width:320px">
-      <div style="font-size:36px;margin-bottom:12px;opacity:.25">💬</div>
-      <div style="font-size:15px;font-weight:600;margin-bottom:6px;color:var(--foreground)">开始知识库问答</div>
-      <div style="font-size:13px;line-height:1.6">在下方输入问题，AI 将从知识库检索相关内容并生成回答</div>
+    if(!convs.length)return `<div style="display:flex;align-items:center;justify-content:center;height:100%"><div style="text-align:center;color:var(--muted-foreground)">
+      <div style="font-size:32px;margin-bottom:8px;opacity:.3">💬</div>
+      <div style="font-size:14px;font-weight:500;margin-bottom:4px">开始知识库问答</div>
+      <div style="font-size:13px">在下方输入问题，AI 将从知识库检索相关内容并回答</div>
     </div></div>`;
     return`<div class="kb-chat-messages">${convs.map(c=>{
       if(c.role==='user')return`<div class="chat-msg user"><div class="chat-avatar">U</div><div class="chat-bubble">${esc(c.content||c.question||'')}</div></div>`;
       if(c.content==='__typing__')return`<div class="chat-msg asst"><div class="chat-avatar">AI</div><div class="chat-bubble"><div class="typing-indicator"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div></div></div>`;
       if(c.content==='__error__'){
         return`<div class="chat-msg asst"><div class="chat-avatar">AI</div><div class="chat-bubble error" style="max-width:520px">
-          <div style="font-weight:600;margin-bottom:6px">⚠ 回答生成失败</div>
+          <div style="font-weight:600;margin-bottom:6px">${I.test} 回答生成失败</div>
           <div style="font-size:13px;line-height:1.6">${esc(c.error||'未知错误')}</div>
           <div style="font-size:12px;color:var(--muted-foreground);margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">可能是上游模型服务暂时不可用，可重试或更换模型</div>
           <button class="btn btn-primary btn-sm" style="margin-top:12px" onclick="retryKbAsk(${JSON.stringify(c.retryQ||'').replace(/"/g,'&quot;')},'${esc(c.retryModel||'')}')">${I.refresh} 重试</button>
@@ -120,11 +120,11 @@ function renderKbContent(){
       }
       let html=`<div class="chat-msg asst"><div class="chat-avatar">AI</div><div class="chat-bubble">${esc(c.content||c.answer||'')}</div></div>`;
       if(c.sources&&c.sources.length){
-        html+=`<div class="chat-sources">
+        html+=`<div class="chat-msg asst"><div class="chat-avatar"></div><div class="chat-sources">
           <div class="chat-sources-title">📚 引用来源 (${c.sources.length})</div>
-          ${c.sources.slice(0,5).map(s=>`<div class="chat-source-item"><span class="chat-source-name">${esc(s.filename||s.source||'')} ${s.content?'· '+esc(s.content.substring(0,80))+(s.content.length>80?'...':''):''}</span><span class="chat-source-score">${(s.score||0).toFixed(3)}</span></div>`).join('')}
-          ${c.sources.length>5?`<div style="color:var(--muted-foreground);font-size:11px;margin-top:4px;text-align:center">还有 ${c.sources.length-5} 个来源未展示</div>`:''}
-        </div>`;
+          ${c.sources.slice(0,5).map(s=>`<div class="chat-source-item"><span class="chat-source-name">${esc(s.filename||s.source||'')} ${s.content?'· '+esc(s.content.substring(0,60))+(s.content.length>60?'...':''):''}</span><span class="chat-source-score">${(s.score||0).toFixed(3)}</span></div>`).join('')}
+          ${c.sources.length>5?`<div style="color:var(--border-strong);font-size:11px;margin-top:4px">还有 ${c.sources.length-5} 个来源</div>`:''}
+        </div></div>`;
       }
       return html;
     }).join('')}</div>`;
@@ -137,20 +137,20 @@ function renderKbContent(){
       <div class="kb-search-result-header">
         <div style="display:flex;gap:6px;align-items:center">
           <span class="badge badge-blue">#${i+1}</span>
-          <span style="font-weight:600;font-size:13px">${esc(r.filename||r.source||'未知来源')}</span>
+          <span style="font-weight:500;font-size:13px">${esc(r.filename||r.source||'未知来源')}</span>
         </div>
-        <span class="badge badge-slate">相似度 ${(r.score||0).toFixed(2)}</span>
+        <span class="badge badge-slate">score: ${(r.score||0).toFixed(4)}</span>
       </div>
-      <div class="kb-search-result-content">${esc((r.content||r.snippet||'').substring(0,300))}${(r.content||'').length>300?'...':''}</div>
+      <div class="kb-search-result-content">${esc((r.content||r.snippet||'').substring(0,400))}${(r.content||'').length>400?'...':''}</div>
     </div>`).join('');
   }
   if(state.currentKbTab==='index'){
     const idx=state.data.kbIndexStatus;
     if(!idx||!idx.status)return`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:24px">
-      <div style="font-size:36px;margin-bottom:12px;opacity:.25">📊</div>
-      <div style="font-size:15px;font-weight:600;margin-bottom:6px;color:var(--foreground)">HNSW 向量索引未构建</div>
-      <div style="font-size:13px;color:var(--muted-foreground);margin-bottom:16px;text-align:center;max-width:280px;line-height:1.5">构建索引后可进行向量检索和 RAG 问答</div>
-      <button class="btn btn-primary" onclick="buildIndex()">${I.database} 构建索引</button>
+      <div style="font-size:32px;margin-bottom:8px;opacity:.3">📊</div>
+      <div style="font-size:14px;font-weight:500;margin-bottom:4px;color:var(--muted-foreground)">HNSW 向量索引未构建</div>
+      <div style="font-size:13px;color:var(--muted-foreground);margin-bottom:16px">构建索引后可进行向量检索和 RAG 问答</div>
+      <button class="btn btn-primary" onclick="buildIndex()">${I.database}构建索引</button>
     </div>`;
     return`<div style="padding:24px;max-width:500px;margin:0 auto">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
@@ -158,32 +158,27 @@ function renderKbContent(){
         <span class="badge ${idx.status==='ready'?'badge-green':idx.status==='building'?'badge-amber':'badge-slate'}" style="font-size:12px;padding:4px 10px">${esc(idx.status||'unknown')}</span>
       </div>
       <div class="kb-index-grid">
-        <div class="kb-index-stat"><div class="kb-index-stat-value">${(idx.vectorCount||idx.chunkCount||0).toLocaleString()}</div><div class="kb-index-stat-label">向量数量</div></div>
+        <div class="kb-index-stat"><div class="kb-index-stat-value">${idx.vectorCount||idx.chunkCount||0}</div><div class="kb-index-stat-label">向量数量</div></div>
         <div class="kb-index-stat"><div class="kb-index-stat-value">${idx.dimension||idx.embeddingDim||0}</div><div class="kb-index-stat-label">向量维度</div></div>
       </div>
-      <div class="kb-index-info">
-        <div class="kb-index-info-row"><span class="kb-index-info-label">索引算法</span><span class="kb-index-info-value">HNSW</span></div>
-        <div class="kb-index-info-row"><span class="kb-index-info-label">距离度量</span><span class="kb-index-info-value">Cosine (1-cos)</span></div>
-        <div class="kb-index-info-row"><span class="kb-index-info-label">maxM / efSearch</span><span class="kb-index-info-value">16 / 50</span></div>
-      </div>
-      <div style="display:flex;gap:8px;justify-content:center;margin-top:16px">
-        <button class="btn btn-primary" onclick="buildIndex()">${I.refresh} 重建索引</button>
-        <button class="btn btn-danger" onclick="confirmDel('索引','当前索引',()=>dropIndex())">${I.trash} 删除索引</button>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:8px">
+        <button class="btn btn-primary" onclick="buildIndex()">${I.refresh}重建索引</button>
+        <button class="btn btn-danger" onclick="confirmDel('索引','当前索引',()=>dropIndex())">${I.trash}删除索引</button>
       </div>
     </div>`;
   }
   if(state.currentKbTab==='sources'){
     const sources=state.data.kbSources||[];
     if(!sources.length)return emptyState('暂无导入来源','点击右上角"导入来源"添加');
-    return sources.map(s=>`<div class="kb-source-item">
+    return sources.map(s=>`<div style="padding:14px 16px;border-bottom:1px solid var(--border)">
       <div style="display:flex;justify-content:space-between;align-items:start">
         <div style="flex:1;min-width:0">
-          <div style="font-weight:600;font-size:13px">${esc(s.name||s.sourceType||'source')}</div>
-          <div style="font-size:11px;color:var(--muted-foreground);margin-top:4px;font-family:'SF Mono',Monaco,monospace;word-break:break-all">${esc(s.sourceType||'')} · ${esc(s.url||s.repoUrl||s.dirPath||'')}</div>
+          <div style="font-weight:500;font-size:13px">${esc(s.name||s.sourceType||'source')}</div>
+          <div style="font-size:11px;color:var(--muted-foreground);margin-top:2px">${esc(s.sourceType||'')} · ${esc(s.url||s.repoUrl||s.dirPath||'')}</div>
         </div>
         <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;margin-left:8px">
           <span class="badge ${s.status==='completed'?'badge-green':s.status==='processing'?'badge-amber':'badge-slate'}">${esc(s.status||'pending')}</span>
-          <button class="btn btn-ghost btn-sm" onclick="confirmDel('来源','${esc(s.name||s.sourceType)}',()=>delSource('${s.id||s.sourceId}'))" title="删除" style="padding:4px 8px">${I.trash}</button>
+          <button class="btn btn-danger btn-sm" onclick="confirmDel('来源','${esc(s.name||s.sourceType)}',()=>delSource('${s.id||s.sourceId}'))">${I.trash}</button>
         </div>
       </div>
     </div>`).join('');
@@ -198,9 +193,10 @@ function renderKbContent(){
         ${tags.map(t=>{
           const ratio=t.count/maxCount;
           const size=ratio>0.6?'lg':ratio>0.3?'md':'sm';
-          const bg=ratio>0.6?'var(--primary)':ratio>0.3?'var(--primary-l)':'var(--slate-l)';
-          const color=ratio>0.3?'#fff':'var(--muted-foreground)';
-          return `<span class="tag-cloud-item ${size}" style="background:${bg};color:${color};border-color:rgba(47,111,237,.12)">${esc(t.word)}<span class="tag-cloud-count">${t.count}</span></span>`;
+          const opacity=0.5+ratio*0.5;
+          const bg=ratio>0.6?'var(--primary-l)':ratio>0.3?'var(--primary-ll)':'var(--slate-l)';
+          const color=ratio>0.3?'var(--primary)':'var(--muted-foreground)';
+          return `<span class="tag-cloud-item ${size}" style="background:${bg};color:${color};opacity:${opacity}">${esc(t.word)}<span class="tag-cloud-count">${t.count}</span></span>`;
         }).join('')}
       </div>
     </div>`;
@@ -418,18 +414,10 @@ async function kbAsk(){
 }
 
 function scrollChatToBottom(){
-  requestAnimationFrame(()=>{
-    requestAnimationFrame(()=>{
-      const panel=document.querySelector('.kb-panel-body');
-      const msgs=document.querySelector('.kb-chat-messages');
-      if(panel)panel.scrollTop=panel.scrollHeight;
-      if(msgs)msgs.scrollTop=msgs.scrollHeight;
-      // 兜底：再延迟一次确保图片/内容渲染完成
-      setTimeout(()=>{
-        if(panel)panel.scrollTop=panel.scrollHeight;
-      },100);
-    });
-  });
+  setTimeout(()=>{
+    const el=document.querySelector('.kb-panel-body');
+    if(el)el.scrollTop=el.scrollHeight;
+  },50);
 }
 
 async function kbSearch(){
