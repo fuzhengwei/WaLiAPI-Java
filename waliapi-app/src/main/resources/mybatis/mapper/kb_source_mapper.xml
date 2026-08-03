@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="waliapi.xiaofuge.cn.infrastructure.dao.IKbSourceDao">
+
+    <resultMap id="KbSourceMap" type="waliapi.xiaofuge.cn.infrastructure.dao.po.KbSourcePO">
+        <id column="id" property="id"/>
+        <result column="kb_id" property="kbId"/>
+        <result column="source_type" property="sourceType"/>
+        <result column="source_url" property="sourceUrl"/>
+        <result column="source_path" property="sourcePath"/>
+        <result column="branch" property="branch"/>
+        <result column="status" property="status"/>
+        <result column="file_count" property="fileCount"/>
+        <result column="error" property="error"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="allColumns">
+        id, kb_id, source_type, source_url, source_path, branch, status, file_count,
+        error, created_at, updated_at
+    </sql>
+
+    <insert id="insert" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.KbSourcePO">
+        INSERT INTO kb_sources (id, kb_id, source_type, source_url, source_path, branch, status,
+                                file_count, error, created_at, updated_at)
+        VALUES (#{id}, #{kbId}, #{sourceType}, #{sourceUrl}, #{sourcePath}, #{branch}, #{status},
+                #{fileCount}, #{error}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <select id="findByKbId" parameterType="java.lang.String" resultMap="KbSourceMap">
+        SELECT <include refid="allColumns"/>
+        FROM kb_sources
+        WHERE kb_id = #{kbId}
+        ORDER BY created_at DESC
+    </select>
+
+</mapper>

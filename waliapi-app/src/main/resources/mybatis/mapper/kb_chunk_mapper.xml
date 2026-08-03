@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="waliapi.xiaofuge.cn.infrastructure.dao.IKbChunkDao">
+
+    <resultMap id="KbChunkMap" type="waliapi.xiaofuge.cn.infrastructure.dao.po.KbChunkPO">
+        <id column="id" property="id"/>
+        <result column="doc_id" property="docId"/>
+        <result column="kb_id" property="kbId"/>
+        <result column="content" property="content"/>
+        <result column="chunk_index" property="chunkIndex"/>
+        <result column="token_count" property="tokenCount"/>
+        <result column="embedding" property="embedding"/>
+        <result column="chunk_type" property="chunkType"/>
+        <result column="language" property="language"/>
+        <result column="metadata" property="metadata"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <sql id="allColumns">
+        id, doc_id, kb_id, content, chunk_index, token_count, embedding,
+        chunk_type, language, metadata, created_at
+    </sql>
+
+    <insert id="insert" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.KbChunkPO">
+        INSERT INTO kb_chunks (id, doc_id, kb_id, content, chunk_index, token_count, embedding,
+                               chunk_type, language, metadata, created_at)
+        VALUES (#{id}, #{docId}, #{kbId}, #{content}, #{chunkIndex}, #{tokenCount}, #{embedding},
+                #{chunkType}, #{language}, #{metadata}, #{createdAt})
+    </insert>
+
+    <insert id="insertBatch" parameterType="java.util.List">
+        INSERT INTO kb_chunks (id, doc_id, kb_id, content, chunk_index, token_count, embedding,
+                               chunk_type, language, metadata, created_at)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.id}, #{item.docId}, #{item.kbId}, #{item.content}, #{item.chunkIndex},
+             #{item.tokenCount}, #{item.embedding}, #{item.chunkType}, #{item.language},
+             #{item.metadata}, #{item.createdAt})
+        </foreach>
+    </insert>
+
+    <select id="findByKbId" parameterType="java.lang.String" resultMap="KbChunkMap">
+        SELECT <include refid="allColumns"/>
+        FROM kb_chunks
+        WHERE kb_id = #{kbId}
+        ORDER BY chunk_index ASC
+    </select>
+
+    <select id="findByDocId" parameterType="java.lang.String" resultMap="KbChunkMap">
+        SELECT <include refid="allColumns"/>
+        FROM kb_chunks
+        WHERE doc_id = #{docId}
+        ORDER BY chunk_index ASC
+    </select>
+
+    <delete id="deleteByDocId" parameterType="java.lang.String">
+        DELETE FROM kb_chunks WHERE doc_id = #{docId}
+    </delete>
+
+    <delete id="deleteByKbId" parameterType="java.lang.String">
+        DELETE FROM kb_chunks WHERE kb_id = #{kbId}
+    </delete>
+
+    <!-- FULLTEXT 关键词搜索，使用 ngram 解析器，BOOLEAN MODE -->
+    <!-- 注意：BOOLEAN MODE 要求通配符 +* 不被引号包裹，因此用 ${} 而非 #{}
+         Java 侧 buildFtsQuery 已做严格白名单过滤（仅允许字母数字/CJK/+*空格）
+         此处 <bind> 做二次防御：移除 SQL 元字符 -->
+    <select id="fulltextSearch" resultMap="KbChunkMap">
+        <bind name="safeQuery" value="query.replaceAll('[^a-zA-Z0-9\\u4e00-\\u9fff\\s+*]', '').trim()" />
+        SELECT <include refid="allColumns"/>
+        FROM kb_chunks
+        WHERE kb_id = #{kbId}
+          AND MATCH(content) AGAINST('${safeQuery}' IN BOOLEAN MODE)
+        LIMIT #{limit}
+    </select>
+
+    <!-- 随机采样分块内容，用于标签词频分析 -->
+    <select id="sampleContents" resultType="java.lang.String">
+        SELECT content FROM kb_chunks
+        WHERE kb_id = #{kbId}
+        ORDER BY RAND()
+        LIMIT #{limit}
+    </select>
+
+    <!-- 更新分块 embedding -->
+    <update id="updateEmbedding">
+        UPDATE kb_chunks SET embedding = #{embedding} WHERE id = #{chunkId}
+    </update>
+
+</mapper>

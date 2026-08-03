@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="waliapi.xiaofuge.cn.infrastructure.dao.IKbKnowledgeBaseDao">
+
+    <resultMap id="KbKnowledgeBaseMap" type="waliapi.xiaofuge.cn.infrastructure.dao.po.KbKnowledgeBasePO">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="description" property="description"/>
+        <result column="tags" property="tags"/>
+        <result column="chunk_size" property="chunkSize"/>
+        <result column="chunk_overlap" property="chunkOverlap"/>
+        <result column="status" property="status"/>
+        <result column="embedding_model" property="embeddingModel"/>
+        <result column="embedding_channel_id" property="embeddingChannelId"/>
+        <result column="embedding_dim" property="embeddingDim"/>
+        <result column="doc_count" property="docCount"/>
+        <result column="chunk_count" property="chunkCount"/>
+        <result column="total_tokens" property="totalTokens"/>
+        <result column="index_status" property="indexStatus"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="allColumns">
+        id, name, description, tags, chunk_size, chunk_overlap, status,
+        embedding_model, embedding_channel_id, embedding_dim,
+        doc_count, chunk_count, total_tokens, index_status,
+        created_at, updated_at
+    </sql>
+
+    <insert id="insert" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.KbKnowledgeBasePO">
+        INSERT INTO kb_knowledge_bases (id, name, description, tags, chunk_size, chunk_overlap, status,
+                                        embedding_model, embedding_channel_id, embedding_dim,
+                                        doc_count, chunk_count, total_tokens, index_status,
+                                        created_at, updated_at)
+        VALUES (#{id}, #{name}, #{description}, #{tags}, #{chunkSize}, #{chunkOverlap}, #{status},
+                #{embeddingModel}, #{embeddingChannelId}, #{embeddingDim},
+                #{docCount}, #{chunkCount}, #{totalTokens}, #{indexStatus},
+                #{createdAt}, #{updatedAt})
+    </insert>
+
+    <select id="findById" parameterType="java.lang.String" resultMap="KbKnowledgeBaseMap">
+        SELECT <include refid="allColumns"/>
+        FROM kb_knowledge_bases
+        WHERE id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="KbKnowledgeBaseMap">
+        SELECT <include refid="allColumns"/>
+        FROM kb_knowledge_bases
+        ORDER BY created_at DESC
+    </select>
+
+    <update id="update" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.KbKnowledgeBasePO">
+        UPDATE kb_knowledge_bases
+        SET name                 = #{name},
+            description          = #{description},
+            tags                 = #{tags},
+            chunk_size           = #{chunkSize},
+            chunk_overlap        = #{chunkOverlap},
+            status               = #{status},
+            embedding_model      = #{embeddingModel},
+            embedding_channel_id = #{embeddingChannelId},
+            embedding_dim        = #{embeddingDim},
+            doc_count            = #{docCount},
+            chunk_count          = #{chunkCount},
+            total_tokens         = #{totalTokens},
+            index_status         = #{indexStatus},
+            updated_at           = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.String">
+        DELETE FROM kb_knowledge_bases WHERE id = #{id}
+    </delete>
+
+    <select id="countConversations" parameterType="java.lang.String" resultType="int">
+        SELECT COUNT(*) FROM kb_conversations WHERE kb_id = #{kbId}
+    </select>
+
+</mapper>
