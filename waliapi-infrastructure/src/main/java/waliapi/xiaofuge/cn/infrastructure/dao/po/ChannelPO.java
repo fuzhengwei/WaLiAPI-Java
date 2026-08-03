@@ -1,6 +1,9 @@
 package waliapi.xiaofuge.cn.infrastructure.dao.po;
 
 import lombok.Data;
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 
 @Data
 public class ChannelPO {

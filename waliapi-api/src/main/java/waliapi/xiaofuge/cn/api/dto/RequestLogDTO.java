@@ -7,6 +7,9 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 import java.util.Map;
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 
 @Data
 @Builder
@@ -37,5 +40,7 @@ public class RequestLogDTO {
     private Boolean sanitized;
     private String blockedReason;
     private String traceId;
+    private String requestBody;
+    private String responseChoices;
     private String createdAt;
 }

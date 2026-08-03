@@ -79,4 +79,41 @@
         WHERE id = #{id}
     </update>
 
+    <update id="toggleStatus">
+        UPDATE channels
+        SET status     = #{status},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <select id="getChannelStats" resultType="java.util.Map">
+        SELECT
+            c.id           AS channelId,
+            c.name         AS channelName,
+            COUNT(rl.id)  AS totalCalls,
+            SUM(CASE WHEN rl.status_code &lt; 400 THEN 1 ELSE 0 END) AS successCalls,
+            SUM(CASE WHEN rl.status_code &gt;= 400 THEN 1 ELSE 0 END) AS failedCalls,
+            COALESCE(SUM(rl.total_tokens), 0) AS totalTokens,
+            COALESCE(AVG(rl.duration_ms), 0) AS avgDurationMs
+        FROM channels c
+        LEFT JOIN request_logs rl ON rl.channel_id = c.id
+        GROUP BY c.id, c.name
+        ORDER BY totalCalls DESC
+    </select>
+
+    <select id="getApiKeyStats" resultType="java.util.Map">
+        SELECT
+            ak.id          AS apiKeyId,
+            ak.name        AS apiKeyName,
+            COUNT(rl.id)  AS totalCalls,
+            SUM(CASE WHEN rl.status_code &lt; 400 THEN 1 ELSE 0 END) AS successCalls,
+            SUM(CASE WHEN rl.status_code &gt;= 400 THEN 1 ELSE 0 END) AS failedCalls,
+            COALESCE(SUM(rl.total_tokens), 0) AS totalTokens,
+            COALESCE(AVG(rl.duration_ms), 0) AS avgDurationMs
+        FROM api_keys ak
+        LEFT JOIN request_logs rl ON rl.api_key_id = ak.id
+        GROUP BY ak.id, ak.name
+        ORDER BY totalCalls DESC
+    </select>
+
 </mapper>

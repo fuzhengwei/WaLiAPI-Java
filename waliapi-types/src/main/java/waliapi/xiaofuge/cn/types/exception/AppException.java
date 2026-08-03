@@ -2,6 +2,9 @@ package waliapi.xiaofuge.cn.types.exception;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+/**
+ * @author xiaofuge bugstack.cn @小傅哥
+ */
 
 @EqualsAndHashCode(callSuper = true)
 @Data

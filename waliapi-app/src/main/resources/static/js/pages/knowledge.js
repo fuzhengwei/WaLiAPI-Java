@@ -418,10 +418,18 @@ async function kbAsk(){
 }
 
 function scrollChatToBottom(){
-  setTimeout(()=>{
-    const el=document.querySelector('.kb-panel-body');
-    if(el)el.scrollTop=el.scrollHeight;
-  },50);
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      const panel=document.querySelector('.kb-panel-body');
+      const msgs=document.querySelector('.kb-chat-messages');
+      if(panel)panel.scrollTop=panel.scrollHeight;
+      if(msgs)msgs.scrollTop=msgs.scrollHeight;
+      // 兜底：再延迟一次确保图片/内容渲染完成
+      setTimeout(()=>{
+        if(panel)panel.scrollTop=panel.scrollHeight;
+      },100);
+    });
+  });
 }
 
 async function kbSearch(){

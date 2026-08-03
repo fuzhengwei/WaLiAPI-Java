@@ -4,40 +4,54 @@
 
     <resultMap id="RequestLogMap" type="waliapi.xiaofuge.cn.infrastructure.dao.po.RequestLogPO">
         <id column="id" property="id"/>
+        <result column="seq" property="seq"/>
         <result column="api_key_id" property="apiKeyId"/>
         <result column="api_key_name" property="apiKeyName"/>
         <result column="channel_id" property="channelId"/>
         <result column="channel_name" property="channelName"/>
         <result column="model" property="model"/>
         <result column="upstream_model" property="upstreamModel"/>
+        <result column="mode" property="mode"/>
         <result column="protocol_type" property="protocolType"/>
         <result column="stream" property="stream"/>
+        <result column="is_retry" property="retry"/>
         <result column="status_code" property="statusCode"/>
         <result column="prompt_tokens" property="promptTokens"/>
         <result column="completion_tokens" property="completionTokens"/>
         <result column="total_tokens" property="totalTokens"/>
         <result column="duration_ms" property="durationMs"/>
         <result column="risk_level" property="riskLevel"/>
+        <result column="risk_score" property="riskScore"/>
+        <result column="risk_summary" property="riskSummary"/>
+        <result column="security_action" property="securityAction"/>
+        <result column="sanitized" property="sanitized"/>
+        <result column="blocked_reason" property="blockedReason"/>
         <result column="client_ip" property="clientIp"/>
         <result column="error_message" property="errorMessage"/>
+        <result column="request_body" property="requestBody"/>
+        <result column="response_choices" property="responseChoices"/>
+        <result column="trace_id" property="traceId"/>
         <result column="created_at" property="createdAt"/>
     </resultMap>
 
     <sql id="allColumns">
-        id, api_key_id, api_key_name, channel_id, channel_name, model, upstream_model,
-        protocol_type, stream, status_code, prompt_tokens, completion_tokens, total_tokens,
-        duration_ms, risk_level, client_ip, error_message, created_at
+        id, seq, api_key_id, api_key_name, channel_id, channel_name, model, upstream_model,
+        mode, protocol_type, stream, is_retry, status_code, prompt_tokens, completion_tokens, total_tokens,
+        duration_ms, risk_level, risk_score, risk_summary, security_action, sanitized, blocked_reason,
+        client_ip, error_message, request_body, response_choices, trace_id, created_at
     </sql>
 
     <insert id="insertLog" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.RequestLogPO">
         INSERT INTO request_logs (id, api_key_id, api_key_name, channel_id, channel_name,
-                                  model, upstream_model, protocol_type, stream, status_code,
-                                  prompt_tokens, completion_tokens, total_tokens, duration_ms,
-                                  risk_level, client_ip, error_message, created_at)
+                                  model, upstream_model, mode, protocol_type, stream, is_retry,
+                                  status_code, prompt_tokens, completion_tokens, total_tokens, duration_ms,
+                                  risk_level, risk_score, risk_summary, security_action, sanitized, blocked_reason,
+                                  client_ip, error_message, request_body, response_choices, trace_id, created_at)
         VALUES (#{id}, #{apiKeyId}, #{apiKeyName}, #{channelId}, #{channelName},
-                #{model}, #{upstreamModel}, #{protocolType}, #{stream}, #{statusCode},
-                #{promptTokens}, #{completionTokens}, #{totalTokens}, #{durationMs},
-                #{riskLevel}, #{clientIp}, #{errorMessage}, #{createdAt})
+                #{model}, #{upstreamModel}, #{mode}, #{protocolType}, #{stream}, #{retry},
+                #{statusCode}, #{promptTokens}, #{completionTokens}, #{totalTokens}, #{durationMs},
+                #{riskLevel}, #{riskScore}, #{riskSummary}, #{securityAction}, #{sanitized}, #{blockedReason},
+                #{clientIp}, #{errorMessage}, #{requestBody}, #{responseChoices}, #{traceId}, #{createdAt})
     </insert>
 
     <select id="getLogById" parameterType="java.lang.String" resultMap="RequestLogMap">
@@ -116,5 +130,73 @@
             (SELECT COUNT(*) FROM channels WHERE status = 1) AS activeChannels,
             (SELECT COUNT(*) FROM api_keys WHERE status = 1) AS activeApiKeys
     </select>
+
+    <select id="searchLogs" resultMap="RequestLogMap">
+        SELECT <include refid="allColumns"/>
+        FROM request_logs
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (error_message LIKE CONCAT('%', #{keyword}, '%')
+                     OR model LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="apiKeyName != null and apiKeyName != ''">
+                AND api_key_name LIKE CONCAT('%', #{apiKeyName}, '%')
+            </if>
+            <if test="channelName != null and channelName != ''">
+                AND channel_name LIKE CONCAT('%', #{channelName}, '%')
+            </if>
+            <if test="model != null and model != ''">
+                AND model = #{model}
+            </if>
+            <if test="dateFrom != null and dateFrom != ''">
+                AND created_at &gt;= #{dateFrom}
+            </if>
+            <if test="dateTo != null and dateTo != ''">
+                AND created_at &lt;= #{dateTo}
+            </if>
+            <if test="traceId != null and traceId != ''">
+                AND id = #{traceId}
+            </if>
+        </where>
+        ORDER BY created_at DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countSearchLogs" resultType="int">
+        SELECT COUNT(*)
+        FROM request_logs
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (error_message LIKE CONCAT('%', #{keyword}, '%')
+                     OR model LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="apiKeyName != null and apiKeyName != ''">
+                AND api_key_name LIKE CONCAT('%', #{apiKeyName}, '%')
+            </if>
+            <if test="channelName != null and channelName != ''">
+                AND channel_name LIKE CONCAT('%', #{channelName}, '%')
+            </if>
+            <if test="model != null and model != ''">
+                AND model = #{model}
+            </if>
+            <if test="dateFrom != null and dateFrom != ''">
+                AND created_at &gt;= #{dateFrom}
+            </if>
+            <if test="dateTo != null and dateTo != ''">
+                AND created_at &lt;= #{dateTo}
+            </if>
+            <if test="traceId != null and traceId != ''">
+                AND id = #{traceId}
+            </if>
+        </where>
+    </select>
+
+    <delete id="deleteLog" parameterType="java.lang.String">
+        DELETE FROM request_logs WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteAllLogs">
+        DELETE FROM request_logs
+    </delete>
 
 </mapper>
