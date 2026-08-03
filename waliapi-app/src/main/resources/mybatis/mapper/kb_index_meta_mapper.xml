@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="waliapi.xiaofuge.cn.infrastructure.dao.IKbIndexMetaDao">
+
+    <resultMap id="KbIndexMetaMap" type="waliapi.xiaofuge.cn.infrastructure.dao.po.KbIndexMetaPO">
+        <id column="kb_id" property="kbId"/>
+        <result column="index_type" property="indexType"/>
+        <result column="embedding_dim" property="embeddingDim"/>
+        <result column="chunk_count" property="chunkCount"/>
+        <result column="index_path" property="indexPath"/>
+        <result column="built_at" property="builtAt"/>
+        <result column="status" property="status"/>
+    </resultMap>
+
+    <sql id="allColumns">
+        kb_id, index_type, embedding_dim, chunk_count, index_path, built_at, status
+    </sql>
+
+    <insert id="upsert" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.KbIndexMetaPO">
+        INSERT INTO kb_index_meta (kb_id, index_type, embedding_dim, chunk_count, index_path, built_at, status)
+        VALUES (#{kbId}, #{indexType}, #{embeddingDim}, #{chunkCount}, #{indexPath}, #{builtAt}, #{status})
+        ON DUPLICATE KEY UPDATE
+            index_type   = VALUES(index_type),
+            embedding_dim = VALUES(embedding_dim),
+            chunk_count  = VALUES(chunk_count),
+            index_path   = VALUES(index_path),
+            built_at     = VALUES(built_at),
+            status       = VALUES(status)
+    </insert>
+
+    <select id="findByKbId" parameterType="java.lang.String" resultMap="KbIndexMetaMap">
+        SELECT <include refid="allColumns"/>
+        FROM kb_index_meta
+        WHERE kb_id = #{kbId}
+    </select>
+
+</mapper>

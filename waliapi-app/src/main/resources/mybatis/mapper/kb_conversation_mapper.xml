@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="waliapi.xiaofuge.cn.infrastructure.dao.IKbConversationDao">
+
+    <resultMap id="KbConversationMap" type="waliapi.xiaofuge.cn.infrastructure.dao.po.KbConversationPO">
+        <id column="id" property="id"/>
+        <result column="kb_id" property="kbId"/>
+        <result column="role" property="role"/>
+        <result column="content" property="content"/>
+        <result column="sources" property="sources"/>
+        <result column="model" property="model"/>
+        <result column="tokens_used" property="tokensUsed"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <sql id="allColumns">
+        id, kb_id, role, content, sources, model, tokens_used, created_at
+    </sql>
+
+    <insert id="insert" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.KbConversationPO">
+        INSERT INTO kb_conversations (id, kb_id, role, content, sources, model, tokens_used, created_at)
+        VALUES (#{id}, #{kbId}, #{role}, #{content}, #{sources}, #{model}, #{tokensUsed}, #{createdAt})
+    </insert>
+
+    <select id="findByKbId" parameterType="java.lang.String" resultMap="KbConversationMap">
+        SELECT <include refid="allColumns"/>
+        FROM kb_conversations
+        WHERE kb_id = #{kbId}
+        ORDER BY created_at ASC
+    </select>
+
+    <delete id="deleteByKbId" parameterType="java.lang.String">
+        DELETE FROM kb_conversations WHERE kb_id = #{kbId}
+    </delete>
+
+    <select id="countByKbId" parameterType="java.lang.String" resultType="int">
+        SELECT COUNT(*) FROM kb_conversations WHERE kb_id = #{kbId}
+    </select>
+
+</mapper>
