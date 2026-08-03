@@ -13,7 +13,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
- * 渠道管理用例服务
+ * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
 @Service
@@ -103,12 +103,49 @@ public class ChannelServiceCase implements IChannelServiceCase {
         return channelRepository.deleteApiKey(id);
     }
 
+    // ==================== Stats ====================
+
+    @Override
+    public boolean toggleChannelStatus(String id, Integer status) {
+        return channelRepository.toggleChannelStatus(id, status);
+    }
+
+    @Override
+    public List<ChannelStatsDTO> getChannelStats() {
+        return channelRepository.getChannelStats().stream()
+                .map(e -> ChannelStatsDTO.builder()
+                        .channelId(e.getChannelId())
+                        .channelName(e.getChannelName())
+                        .totalCalls(e.getTotalCalls())
+                        .successCalls(e.getSuccessCalls())
+                        .failedCalls(e.getFailedCalls())
+                        .totalTokens(e.getTotalTokens())
+                        .avgDurationMs(e.getAvgDurationMs())
+                        .build())
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<ApiKeyStatsDTO> getApiKeyStats() {
+        return channelRepository.getApiKeyStats().stream()
+                .map(e -> ApiKeyStatsDTO.builder()
+                        .apiKeyId(e.getApiKeyId())
+                        .apiKeyName(e.getApiKeyName())
+                        .totalCalls(e.getTotalCalls())
+                        .successCalls(e.getSuccessCalls())
+                        .failedCalls(e.getFailedCalls())
+                        .totalTokens(e.getTotalTokens())
+                        .avgDurationMs(e.getAvgDurationMs())
+                        .build())
+                .collect(Collectors.toList());
+    }
+
     private ChannelDTO toDTO(ChannelEntity entity) {
         if (entity == null) return null;
         return ChannelDTO.builder()
                 .id(entity.getId())
                 .name(entity.getName())
-                .type(entity.getType())
+                .type(entity.getType() != null ? entity.getType().getValue() : null)
                 .baseUrl(entity.getBaseUrl())
                 .apiKey(entity.getApiKey())
                 .models(entity.getModels())
@@ -129,7 +166,7 @@ public class ChannelServiceCase implements IChannelServiceCase {
         return ChannelEntity.builder()
                 .id(dto.getId())
                 .name(dto.getName())
-                .type(dto.getType())
+                .type(ChannelTypeVO.fromValue(dto.getType()))
                 .baseUrl(dto.getBaseUrl())
                 .apiKey(dto.getApiKey())
                 .models(dto.getModels())
