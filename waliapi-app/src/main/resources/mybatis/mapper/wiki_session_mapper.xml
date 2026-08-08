@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="waliapi.xiaofuge.cn.infrastructure.dao.IWikiSessionDao">
+
+    <resultMap id="WikiSessionMap" type="waliapi.xiaofuge.cn.infrastructure.dao.po.WikiSessionPO">
+        <id column="id" property="id"/>
+        <result column="project_id" property="projectId"/>
+        <result column="role" property="role"/>
+        <result column="content" property="content"/>
+        <result column="sources_json" property="sourcesJson"/>
+        <result column="model" property="model"/>
+        <result column="tokens_used" property="tokensUsed"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <sql id="allColumns">
+        id, project_id, role, content, sources_json, model, tokens_used, created_at
+    </sql>
+
+    <insert id="insert" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.WikiSessionPO">
+        INSERT INTO wiki_sessions (id, project_id, role, content, sources_json, model, tokens_used, created_at)
+        VALUES (#{id}, #{projectId}, #{role}, #{content}, #{sourcesJson}, #{model}, #{tokensUsed}, #{createdAt})
+    </insert>
+
+    <select id="selectByProjectId" parameterType="java.lang.String" resultMap="WikiSessionMap">
+        SELECT <include refid="allColumns"/>
+        FROM wiki_sessions
+        WHERE project_id = #{projectId}
+        ORDER BY created_at ASC
+    </select>
+
+    <delete id="deleteByProjectId" parameterType="java.lang.String">
+        DELETE FROM wiki_sessions WHERE project_id = #{projectId}
+    </delete>
+
+</mapper>

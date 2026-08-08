@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="waliapi.xiaofuge.cn.infrastructure.dao.IWikiProjectDao">
+
+    <resultMap id="WikiProjectMap" type="waliapi.xiaofuge.cn.infrastructure.dao.po.WikiProjectPO">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="description" property="description"/>
+        <result column="status" property="status"/>
+        <result column="schema_text" property="schemaText"/>
+        <result column="wiki_dir" property="wikiDir"/>
+        <result column="ingest_model" property="ingestModel"/>
+        <result column="chat_model" property="chatModel"/>
+        <result column="ingest_channel_id" property="ingestChannelId"/>
+        <result column="chat_channel_id" property="chatChannelId"/>
+        <result column="mcp_enabled" property="mcpEnabled"/>
+        <result column="source_count" property="sourceCount"/>
+        <result column="page_count" property="pageCount"/>
+        <result column="last_ingest_at" property="lastIngestAt"/>
+        <result column="last_lint_at" property="lastLintAt"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="allColumns">
+        id, name, description, status, schema_text, wiki_dir, ingest_model, chat_model,
+        ingest_channel_id, chat_channel_id, mcp_enabled, source_count, page_count,
+        last_ingest_at, last_lint_at, created_at, updated_at
+    </sql>
+
+    <insert id="insert" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.WikiProjectPO">
+        INSERT INTO wiki_projects (id, name, description, status, schema_text, wiki_dir, ingest_model, chat_model,
+                                   ingest_channel_id, chat_channel_id, mcp_enabled, source_count, page_count,
+                                   last_ingest_at, last_lint_at, created_at, updated_at)
+        VALUES (#{id}, #{name}, #{description}, #{status}, #{schemaText}, #{wikiDir}, #{ingestModel}, #{chatModel},
+                #{ingestChannelId}, #{chatChannelId}, #{mcpEnabled}, #{sourceCount}, #{pageCount},
+                #{lastIngestAt}, #{lastLintAt}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <select id="selectById" parameterType="java.lang.String" resultMap="WikiProjectMap">
+        SELECT <include refid="allColumns"/>
+        FROM wiki_projects
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="WikiProjectMap">
+        SELECT <include refid="allColumns"/>
+        FROM wiki_projects
+        ORDER BY created_at DESC
+    </select>
+
+    <update id="updateById" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.WikiProjectPO">
+        UPDATE wiki_projects
+        SET name               = #{name},
+            description        = #{description},
+            status             = #{status},
+            schema_text        = #{schemaText},
+            wiki_dir           = #{wikiDir},
+            ingest_model       = #{ingestModel},
+            chat_model         = #{chatModel},
+            ingest_channel_id  = #{ingestChannelId},
+            chat_channel_id    = #{chatChannelId},
+            mcp_enabled        = #{mcpEnabled},
+            source_count       = #{sourceCount},
+            page_count         = #{pageCount},
+            last_ingest_at     = #{lastIngestAt},
+            last_lint_at       = #{lastLintAt},
+            updated_at         = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.String">
+        DELETE FROM wiki_projects WHERE id = #{id}
+    </delete>
+
+    <update id="updateCounts">
+        UPDATE wiki_projects
+        SET page_count     = #{pageCount},
+            source_count   = #{sourceCount},
+            last_ingest_at = #{lastIngestAt},
+            updated_at     = NOW()
+        WHERE id = #{id}
+    </update>
+
+</mapper>

@@ -2,4 +2,4 @@ spring:
   config:
     name: waliapi-app
   profiles:
-    active: dev
+    active: test

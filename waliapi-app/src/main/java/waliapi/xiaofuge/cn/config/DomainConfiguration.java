@@ -56,6 +56,16 @@ import waliapi.xiaofuge.cn.domain.security.service.scanner.TrackingScanner;
 import waliapi.xiaofuge.cn.domain.security.service.scanner.UnicodeScanner;
 import waliapi.xiaofuge.cn.domain.stats.adapter.port.IStatsRepository;
 import waliapi.xiaofuge.cn.domain.stats.service.metrics.StatsService;
+import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiLlmService;
+import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiRepository;
+import waliapi.xiaofuge.cn.domain.wiki.service.IWikiGraphService;
+import waliapi.xiaofuge.cn.domain.wiki.service.IWikiIngestService;
+import waliapi.xiaofuge.cn.domain.wiki.service.IWikiRagService;
+import waliapi.xiaofuge.cn.domain.wiki.service.IWikiSearchService;
+import waliapi.xiaofuge.cn.domain.wiki.service.graph.WikiGraphService;
+import waliapi.xiaofuge.cn.domain.wiki.service.ingest.WikiIngestService;
+import waliapi.xiaofuge.cn.domain.wiki.service.rag.WikiRagService;
+import waliapi.xiaofuge.cn.domain.wiki.service.search.WikiSearchService;
 
 /**
  * 领域层 Bean 装配。
@@ -246,6 +256,28 @@ public class DomainConfiguration {
     @Bean
     public VectorSearchStrategy vectorSearchStrategy(IRetrieverService retrieverService) {
         return new VectorSearchStrategy(retrieverService);
+    }
+
+    // ==================== Wiki ====================
+
+    @Bean
+    public IWikiIngestService wikiIngestService(IWikiRepository wikiRepository, IWikiLlmService wikiLlmService) {
+        return new WikiIngestService(wikiRepository, wikiLlmService);
+    }
+
+    @Bean
+    public IWikiSearchService wikiSearchService(IWikiRepository wikiRepository) {
+        return new WikiSearchService(wikiRepository);
+    }
+
+    @Bean
+    public IWikiGraphService wikiGraphService(IWikiRepository wikiRepository) {
+        return new WikiGraphService(wikiRepository);
+    }
+
+    @Bean
+    public IWikiRagService wikiRagService(IWikiRepository wikiRepository, IWikiSearchService wikiSearchService, IWikiLlmService wikiLlmService) {
+        return new WikiRagService(wikiRepository, wikiSearchService, wikiLlmService);
     }
 
 }
