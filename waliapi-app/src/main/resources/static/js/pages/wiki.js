@@ -139,29 +139,10 @@ function renderWikiContent(){
       <div style="font-size:15px;font-weight:600;margin-bottom:6px;color:var(--foreground)">开始 Wiki 问答</div>
       <div style="font-size:13px;line-height:1.6">在下方输入问题，AI 将从 Wiki 检索相关内容并生成回答</div>
     </div></div>`;
-    return`<div class="kb-chat-messages">${convs.map(c=>{
-      if(c.role==='user')return`<div class="chat-msg user"><div class="chat-avatar">U</div><div class="chat-bubble">${esc(c.content||c.question||'')}</div></div>`;
-      if(c.content==='__typing__')return`<div class="chat-msg asst"><div class="chat-avatar">AI</div><div class="chat-bubble"><div class="typing-indicator"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div></div></div>`;
-      if(c.content==='__error__'){
-        return`<div class="chat-msg asst"><div class="chat-avatar">AI</div><div class="chat-bubble error" style="max-width:520px">
-          <div style="font-weight:600;margin-bottom:6px">⚠ 回答生成失败</div>
-          <div style="font-size:13px;line-height:1.6">${esc(c.error||'未知错误')}</div>
-          <button class="btn btn-primary btn-sm" style="margin-top:12px" onclick="retryWikiAsk(${JSON.stringify(c.retryQ||'').replace(/"/g,'&quot;')})">${I.refresh} 重试</button>
-        </div></div>`;
-      }
-      let wikiMsgText=c.content||c.answer||'';
-      let html=`<div class="chat-msg asst"><div class="chat-avatar">AI</div><div class="chat-bubble md-content">${renderMd(wikiMsgText)}<div class="chat-msg-actions"><button class="btn btn-ghost btn-sm" onclick="copyText(${JSON.stringify(wikiMsgText).replace(/</g,'\u003c').replace(/>/g,'\u003e')})" title="复制回答">📋 复制</button></div></div></div>`;
-      if(c.sources&&c.sources.length){
-        html+=`<div class="chat-sources">
-          <div class="chat-sources-title">📚 引用来源 (${c.sources.length})</div>
-          ${c.sources.slice(0,5).map(s=>`<div class="chat-source-item"><span class="chat-source-name">${esc(s.title||s.filename||s.source||'')} ${s.content?'· '+esc(s.content.substring(0,80))+(s.content.length>80?'...':''):''}</span><span class="chat-source-score">${(s.score||0).toFixed(3)}</span></div>`).join('')}
-          ${c.sources.length>5?`<div style="color:var(--muted-foreground);font-size:11px;margin-top:4px;text-align:center">还有 ${c.sources.length-5} 个来源未展示</div>`:''}
-        </div>`;
-      }
-      return html;
-    }).join('')}</div>`;
+    return`<div class="kb-chat-messages">${renderWikiChatMessages(convs)}</div>`;
   }
   if(w.currentTab==='search'){
+    if(w._searching)return `<div style="display:flex;align-items:center;justify-content:center;height:100%"><div style="text-align:center;color:var(--muted-foreground)"><div class="typing-indicator" style="margin-bottom:12px"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div><div style="font-size:13px">正在搜索 "${esc(w._lastSearchQuery||'')}"...</div></div></div>`;
     if(!w.searchResults)return emptyState('搜索 Wiki','输入关键词搜索 Wiki 页面内容');
     const results=w.searchResults||[];
     if(!results.length)return emptyState('无搜索结果','尝试更换关键词');
@@ -455,7 +436,12 @@ function updateWikiChatMessages(){
     </div></div>`;
     return;
   }
-  el.innerHTML=convs.map(c=>{
+  el.innerHTML=renderWikiChatMessages(convs);
+  scrollWikiChatToBottom();
+}
+
+function renderWikiChatMessages(convs){
+  return convs.map(c=>{
     if(c.role==='user')return`<div class="chat-msg user"><div class="chat-avatar">U</div><div class="chat-bubble">${esc(c.content||c.question||'')}</div></div>`;
     if(c.content==='__typing__')return`<div class="chat-msg asst"><div class="chat-avatar">AI</div><div class="chat-bubble"><div class="typing-indicator"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div></div></div>`;
     if(c.content==='__error__'){
@@ -465,17 +451,17 @@ function updateWikiChatMessages(){
         <button class="btn btn-primary btn-sm" style="margin-top:12px" onclick="retryWikiAsk(${JSON.stringify(c.retryQ||'').replace(/"/g,'&quot;')})">${I.refresh} 重试</button>
       </div></div>`;
     }
-    let html=`<div class="chat-msg asst"><div class="chat-avatar">AI</div><div class="chat-bubble">${renderMd(c.content||c.answer||'')}</div></div>`;
+    let wikiMsgText=c.content||c.answer||'';
+    let html=`<div class="chat-msg asst"><div class="chat-avatar">AI</div><div class="chat-bubble md-content">${renderMd(wikiMsgText)}<div class="chat-msg-actions"><button class="btn btn-ghost btn-sm" onclick="copyText(${JSON.stringify(wikiMsgText).replace(/</g,'\u003c').replace(/>/g,'\u003e')})" title="复制回答">📋 复制</button></div></div></div>`;
     if(c.sources&&c.sources.length){
       html+=`<div class="chat-sources">
         <div class="chat-sources-title">📚 引用来源 (${c.sources.length})</div>
-        ${c.sources.slice(0,5).map(s=>`<div class="chat-source-item"><span class="chat-source-name">${esc(s.title||s.filename||s.source||'')} ${s.content?'· '+esc(s.content.substring(0,60))+(s.content.length>60?'...':''):''}</span><span class="chat-source-score">${(s.score||0).toFixed(3)}</span></div>`).join('')}
-        ${c.sources.length>5?`<div style="color:var(--border-strong);font-size:11px;margin-top:4px">还有 ${c.sources.length-5} 个来源</div>`:''}
+        ${c.sources.slice(0,5).map(s=>`<div class="chat-source-item"><span class="chat-source-name">${esc(s.title||s.filename||s.source||'')} ${s.content?'· '+esc(s.content.substring(0,80))+(s.content.length>80?'...':''):''}</span><span class="chat-source-score">${(s.score||0).toFixed(3)}</span></div>`).join('')}
+        ${c.sources.length>5?`<div style="color:var(--muted-foreground);font-size:11px;margin-top:4px;text-align:center">还有 ${c.sources.length-5} 个来源未展示</div>`:''}
       </div>`;
     }
     return html;
   }).join('');
-  scrollWikiChatToBottom();
 }
 
 function scrollWikiChatToBottom(){
@@ -499,6 +485,7 @@ async function wikiAsk(){
   const w=state.data.wikiData;
   w.conv=[...w.conv,{role:'user',content:q},{role:'assistant',content:'__typing__'}];
   updateWikiChatMessages();
+  scrollWikiChatToBottom();
   if(inputEl)inputEl.focus();
   const r=await wikiFetch('/projects/'+w.currentProjectId+'/ask',{method:'POST',body:JSON.stringify({question:q})});
   w.conv=w.conv.filter(c=>c.content!=='__typing__');
@@ -508,6 +495,7 @@ async function wikiAsk(){
     w.conv=[...w.conv,{role:'assistant',content:r.answer||r.content||'无回答',sources:r.sources||[]}];
   }
   updateWikiChatMessages();
+  scrollWikiChatToBottom();
 }
 
 async function retryWikiAsk(q){
@@ -536,9 +524,12 @@ async function wikiSearch(){
   inputEl.value='';
   const w=state.data.wikiData;
   w._lastSearchQuery=q;
-  w.searchResults=null;updateWikiContent();
+  w._searching=true;
+  w.searchResults=null;
+  updateWikiContent();
   const r=await wikiFetch('/projects/'+w.currentProjectId+'/search?q='+encodeURIComponent(q)+'&limit=10');
-  if(r.__error){toast(r.msg||'搜索失败','error');return}
+  w._searching=false;
+  if(r.__error){toast(r.msg||'搜索失败','error');updateWikiContent();return}
   w.searchResults=Array.isArray(r)?r:[];
   if(!w.searchResults.length)toast('无搜索结果','info');
   updateWikiContent();
