@@ -746,14 +746,16 @@ function initWikiGraphCanvas(gData){
     else n.color=nodeTypeColors[n.type]||nodeTypeColors['default'];
   });
 
-  // 初始圆形布局
+  // 初始圆形布局 — 加大初始半径，让节点初始就更分散
   const cx=canvas.width/(2*dpr),cy=canvas.height/(2*dpr);
-  const R=Math.min(cx,cy)*0.7;
+  const R=Math.max(Math.min(cx,cy)*0.85,200);
   nodes.forEach((n,i)=>{
     const a=(i/nodes.length)*Math.PI*2;
-    n.x=cx+Math.cos(a)*R+(Math.random()-0.5)*20;
-    n.y=cy+Math.sin(a)*R+(Math.random()-0.5)*20;
-    n.vx=0;n.vy=0;
+    n.x=cx+Math.cos(a)*R+(Math.random()-0.5)*40;
+    n.y=cy+Math.sin(a)*R+(Math.random()-0.5)*40;
+    // 给初始速度，帮助展开
+    n.vx=(Math.random()-0.5)*3;
+    n.vy=(Math.random()-0.5)*3;
   });
 
   // 节点半径：基于连接数
@@ -833,12 +835,12 @@ function initWikiGraphCanvas(gData){
     }
   };
 
-  // 力导向模拟参数
-  const REPULSION=800;
-  const ATTRACTION=0.04;
-  const CENTER_FORCE=0.003;
-  const DAMPING=0.85;
-  const MAX_SPEED=8;
+  // 力导向模拟参数 — 增大排斥力、减小吸引力、加长弹簧理想距离，让节点充分展开
+  const REPULSION=3000;
+  const ATTRACTION=0.015;
+  const CENTER_FORCE=0.0015;
+  const DAMPING=0.88;
+  const MAX_SPEED=15;
   const edgeColorMap={'wikilink':'rgba(59,130,246,0.35)','tag_share':'rgba(16,185,129,0.3)','same_type':'rgba(245,158,11,0.25)','reference':'rgba(139,92,246,0.3)','unknown':'rgba(107,114,128,0.2)'};
 
   let frame=0;
@@ -861,7 +863,7 @@ function initWikiGraphCanvas(gData){
     edges.forEach(e=>{
       const dx=e.target.x-e.source.x,dy=e.target.y-e.source.y;
       const dist=Math.sqrt(dx*dx+dy*dy)||1;
-      const force=ATTRACTION*(dist-80)*e.weight;
+      const force=ATTRACTION*(dist-160)*e.weight;
       const fx=(dx/dist)*force,fy=(dy/dist)*force;
       e.source.vx+=fx;e.source.vy+=fy;
       e.target.vx-=fx;e.target.vy-=fy;
