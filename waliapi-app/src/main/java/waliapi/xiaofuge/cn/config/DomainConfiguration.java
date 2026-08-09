@@ -57,6 +57,16 @@ import waliapi.xiaofuge.cn.domain.security.service.scanner.TrackingScanner;
 import waliapi.xiaofuge.cn.domain.security.service.scanner.UnicodeScanner;
 import waliapi.xiaofuge.cn.domain.stats.adapter.repository.IStatsRepository;
 import waliapi.xiaofuge.cn.domain.stats.service.metrics.StatsService;
+import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiLlmPort;
+import waliapi.xiaofuge.cn.domain.wiki.adapter.repository.IWikiRepository;
+import waliapi.xiaofuge.cn.domain.wiki.service.IWikiGraphService;
+import waliapi.xiaofuge.cn.domain.wiki.service.IWikiIngestService;
+import waliapi.xiaofuge.cn.domain.wiki.service.IWikiRagService;
+import waliapi.xiaofuge.cn.domain.wiki.service.IWikiSearchService;
+import waliapi.xiaofuge.cn.domain.wiki.service.graph.WikiGraphService;
+import waliapi.xiaofuge.cn.domain.wiki.service.ingest.WikiIngestService;
+import waliapi.xiaofuge.cn.domain.wiki.service.rag.WikiRagService;
+import waliapi.xiaofuge.cn.domain.wiki.service.search.WikiSearchService;
 
 /**
  * 领域层 Bean 装配。
@@ -248,5 +258,28 @@ public class DomainConfiguration {
     public VectorSearchStrategy vectorSearchStrategy(IRetrieverService retrieverService) {
         return new VectorSearchStrategy(retrieverService);
     }
-}
+
+    // ==================== Wiki ====================
+
+    @Bean
+    public IWikiIngestService wikiIngestService(IWikiRepository wikiRepository, IWikiLlmPort wikiLlmService, IWikiGraphService wikiGraphService,
+                                                IEmbedderPort embedder) {
+        return new WikiIngestService(wikiRepository, wikiLlmService, wikiGraphService, embedder, "text-embedding-3-small");
+    }
+
+    @Bean
+    public IWikiSearchService wikiSearchService(IWikiRepository wikiRepository, IEmbedderPort embedder) {
+        return new WikiSearchService(wikiRepository, embedder);
+    }
+
+    @Bean
+    public IWikiGraphService wikiGraphService(IWikiRepository wikiRepository) {
+        return new WikiGraphService(wikiRepository);
+    }
+
+    @Bean
+    public IWikiRagService wikiRagService(IWikiRepository wikiRepository, IWikiSearchService wikiSearchService, IWikiLlmPort wikiLlmService) {
+        return new WikiRagService(wikiRepository, wikiSearchService, wikiLlmService);
+    }
+
 }
