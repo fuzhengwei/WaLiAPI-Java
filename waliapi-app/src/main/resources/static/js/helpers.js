@@ -151,6 +151,14 @@ function copyText(text){
   navigator.clipboard.writeText(text).then(()=>toast("已复制","success")).catch(()=>{const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);toast("已复制","success")});
 }
 
+// 退出登录
+async function doLogout(){
+  try{
+    await fetch('/api/v1/logout',{method:'POST',headers:{'Content-Type':'application/json'}});
+  }catch(e){}
+  window.location.href='/login.html';
+}
+
 // 搜索结果关键词高亮
 function highlightText(escapedHtml,query){
   if(!query||!query.trim())return escapedHtml;

@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 import waliapi.xiaofuge.cn.domain.gateway.model.entity.ProxyRequestEntity;
 import waliapi.xiaofuge.cn.domain.gateway.model.entity.ProxyResponseEntity;
 import waliapi.xiaofuge.cn.domain.gateway.service.IGatewayService;
-import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiLlmService;
+import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiLlmPort;
 
 import java.util.*;
 
@@ -20,12 +20,12 @@ import java.util.*;
  */
 @Slf4j
 @Component
-public class WikiLlmService implements IWikiLlmService {
+public class WikiLlmPort implements IWikiLlmPort {
 
     private final IGatewayService gatewayService;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    public WikiLlmService(IGatewayService gatewayService) {
+    public WikiLlmPort(IGatewayService gatewayService) {
         this.gatewayService = gatewayService;
     }
 

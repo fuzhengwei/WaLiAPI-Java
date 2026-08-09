@@ -147,7 +147,8 @@ function renderWikiContent(){
     const results=w.searchResults||[];
     if(!results.length)return emptyState('无搜索结果','尝试更换关键词');
     const wikiHlQuery=(w._lastSearchQuery||'').trim();
-    return results.map((r,i)=>{const snippet=(r.snippet||r.content||'').substring(0,300);const fullLen=(r.snippet||r.content||'').length;
+    return results.map((r,i)=>{const rawSnippet=r.snippet||r.content||'';const snippet=rawSnippet.substring(0,300);const fullLen=rawSnippet.length;
+      const displaySnippet=snippet?highlightText(esc(snippet),wikiHlQuery):'<span style="color:var(--muted-foreground);font-size:12px">'+esc(r.path||'')+'</span>';
       return`<div class="kb-search-result">
       <div class="kb-search-result-header">
         <div style="display:flex;gap:6px;align-items:center">
@@ -156,7 +157,7 @@ function renderWikiContent(){
         </div>
         <span class="badge badge-slate">相似度 ${(r.score||0).toFixed(2)}</span>
       </div>
-      <div class="kb-search-result-content">${highlightText(esc(snippet),wikiHlQuery)}${fullLen>300?'...':''}</div>
+      <div class="kb-search-result-content">${displaySnippet}${fullLen>300?'...':''}</div>
     </div>`}).join('');
   }
   if(w.currentTab==='sources'){
@@ -234,8 +235,8 @@ function switchWikiTab(tab){
   // 停止上一个 tab 的动画
   if(w._graphAnim){cancelAnimationFrame(w._graphAnim);w._graphAnim=null;}
   if(w.currentProjectId){
-    if(tab==='sources'&&!w.sources)loadWikiSources(w.currentProjectId);
-    if(tab==='tags'&&!w.tags)loadWikiTags(w.currentProjectId);
+    if(tab==='sources')loadWikiSources(w.currentProjectId);
+    if(tab==='tags')loadWikiTags(w.currentProjectId);
     if(tab==='graph')loadWikiGraph(w.currentProjectId);
   }
   updatePage('wiki');
@@ -667,7 +668,12 @@ function startWikiSourcePolling(){
     if(!w.currentProjectId){clearInterval(wikiSourcePollTimer);wikiSourcePollTimer=null;return}
     await loadWikiSources(w.currentProjectId);
     const hasProcessing=(w.sources||[]).some(s=>s.status==='processing'||s.status==='ingesting'||s.status==='pending');
-    if(!hasProcessing){clearInterval(wikiSourcePollTimer);wikiSourcePollTimer=null}
+    if(!hasProcessing){
+      clearInterval(wikiSourcePollTimer);wikiSourcePollTimer=null;
+      // 摄入完成后重新加载页面和标签
+      loadWikiPages(w.currentProjectId);
+      loadWikiTags(w.currentProjectId);
+    }
     if(state.activeTab==='wiki'&&w.currentTab==='sources')updateWikiContent();
   },3000);
 }

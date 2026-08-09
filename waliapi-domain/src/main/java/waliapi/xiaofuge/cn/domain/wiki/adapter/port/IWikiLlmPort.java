@@ -6,7 +6,7 @@ import java.util.Map;
  * Wiki LLM 调用接口，用于 ingest 生成页面和 Q&A 问答
  * @author xiaofuge bugstack.cn @小傅哥
  */
-public interface IWikiLlmService {
+public interface IWikiLlmPort {
 
     /**
      * 调用 LLM 生成 wiki 页面

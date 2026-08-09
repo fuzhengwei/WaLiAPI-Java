@@ -4,7 +4,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import java.util.List;
 
-import waliapi.xiaofuge.cn.domain.agent.adapter.port.IAgentRepository;
+import waliapi.xiaofuge.cn.domain.agent.adapter.repository.IAgentRepository;
 import waliapi.xiaofuge.cn.domain.agent.service.IAgentArmoryService;
 import waliapi.xiaofuge.cn.domain.agent.service.armory.AgentArmoryService;
 import waliapi.xiaofuge.cn.domain.agent.service.armory.factory.IAgentBuilder;
@@ -14,19 +14,19 @@ import waliapi.xiaofuge.cn.domain.agent.service.armory.factory.ParallelAgentBuil
 import waliapi.xiaofuge.cn.domain.agent.service.armory.factory.SequentialAgentBuilder;
 import waliapi.xiaofuge.cn.domain.agent.service.chat.AgentChatService;
 import waliapi.xiaofuge.cn.domain.channel.adapter.port.IChannelAdaptor;
-import waliapi.xiaofuge.cn.domain.channel.adapter.port.IChannelRepository;
+import waliapi.xiaofuge.cn.domain.channel.adapter.repository.IChannelRepository;
 import waliapi.xiaofuge.cn.domain.channel.service.IDispatcher;
 import waliapi.xiaofuge.cn.domain.channel.service.dispatcher.Dispatcher;
 import waliapi.xiaofuge.cn.domain.gateway.service.IGatewayService;
 import waliapi.xiaofuge.cn.domain.gateway.service.proxy.ProxyService;
-import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedder;
-import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IKbRepository;
+import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedderPort;
+import waliapi.xiaofuge.cn.domain.knowledge.adapter.repository.IKbRepository;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IEmbedderService;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IRetrieverService;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IIndexService;
 import waliapi.xiaofuge.cn.domain.knowledge.service.ITextSplitter;
 import waliapi.xiaofuge.cn.domain.knowledge.service.chunk.TextSplitter;
-import waliapi.xiaofuge.cn.domain.knowledge.service.embed.EmbedderService;
+import waliapi.xiaofuge.cn.domain.knowledge.service.embed.EmbedderPortService;
 import waliapi.xiaofuge.cn.domain.knowledge.service.importer.ImporterService;
 import waliapi.xiaofuge.cn.domain.knowledge.service.importer.strategy.GitImportStrategy;
 import waliapi.xiaofuge.cn.domain.knowledge.service.importer.strategy.ImportStrategy;
@@ -43,7 +43,7 @@ import waliapi.xiaofuge.cn.domain.knowledge.service.retrieve.strategy.KeywordSea
 import waliapi.xiaofuge.cn.domain.knowledge.service.retrieve.strategy.SearchStrategy;
 import waliapi.xiaofuge.cn.domain.knowledge.service.retrieve.strategy.SearchStrategyFactory;
 import waliapi.xiaofuge.cn.domain.knowledge.service.retrieve.strategy.VectorSearchStrategy;
-import waliapi.xiaofuge.cn.domain.log.adapter.port.ILogRepository;
+import waliapi.xiaofuge.cn.domain.log.adapter.repository.ILogRepository;
 import waliapi.xiaofuge.cn.domain.log.service.record.LogService;
 import waliapi.xiaofuge.cn.domain.protocol.service.protocol.AnthropicConverter;
 import waliapi.xiaofuge.cn.domain.protocol.service.protocol.ProtocolDetector;
@@ -55,10 +55,10 @@ import waliapi.xiaofuge.cn.domain.security.service.scanner.SecurityScanner;
 import waliapi.xiaofuge.cn.domain.security.service.scanner.ToolRiskScanner;
 import waliapi.xiaofuge.cn.domain.security.service.scanner.TrackingScanner;
 import waliapi.xiaofuge.cn.domain.security.service.scanner.UnicodeScanner;
-import waliapi.xiaofuge.cn.domain.stats.adapter.port.IStatsRepository;
+import waliapi.xiaofuge.cn.domain.stats.adapter.repository.IStatsRepository;
 import waliapi.xiaofuge.cn.domain.stats.service.metrics.StatsService;
-import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiLlmService;
-import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiRepository;
+import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiLlmPort;
+import waliapi.xiaofuge.cn.domain.wiki.adapter.repository.IWikiRepository;
 import waliapi.xiaofuge.cn.domain.wiki.service.IWikiGraphService;
 import waliapi.xiaofuge.cn.domain.wiki.service.IWikiIngestService;
 import waliapi.xiaofuge.cn.domain.wiki.service.IWikiRagService;
@@ -115,8 +115,8 @@ public class DomainConfiguration {
     }
 
     @Bean
-    public EmbedderService embedderService(IDispatcher dispatcher, IChannelRepository channelRepository) {
-        return new EmbedderService(dispatcher, channelRepository);
+    public EmbedderPortService embedderService(IDispatcher dispatcher, IChannelRepository channelRepository) {
+        return new EmbedderPortService(dispatcher, channelRepository);
     }
 
     @Bean
@@ -205,7 +205,7 @@ public class DomainConfiguration {
     }
 
     @Bean
-    public RetrieverService retrieverService(IKbRepository kbRepository, IEmbedder embedder, IIndexService indexService) {
+    public RetrieverService retrieverService(IKbRepository kbRepository, IEmbedderPort embedder, IIndexService indexService) {
         return new RetrieverService(kbRepository, embedder, indexService);
     }
 
@@ -262,13 +262,13 @@ public class DomainConfiguration {
     // ==================== Wiki ====================
 
     @Bean
-    public IWikiIngestService wikiIngestService(IWikiRepository wikiRepository, IWikiLlmService wikiLlmService, IWikiGraphService wikiGraphService,
-                                                 waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedder embedder) {
+    public IWikiIngestService wikiIngestService(IWikiRepository wikiRepository, IWikiLlmPort wikiLlmService, IWikiGraphService wikiGraphService,
+                                                IEmbedderPort embedder) {
         return new WikiIngestService(wikiRepository, wikiLlmService, wikiGraphService, embedder, "text-embedding-3-small");
     }
 
     @Bean
-    public IWikiSearchService wikiSearchService(IWikiRepository wikiRepository, waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedder embedder) {
+    public IWikiSearchService wikiSearchService(IWikiRepository wikiRepository, IEmbedderPort embedder) {
         return new WikiSearchService(wikiRepository, embedder);
     }
 
@@ -278,7 +278,7 @@ public class DomainConfiguration {
     }
 
     @Bean
-    public IWikiRagService wikiRagService(IWikiRepository wikiRepository, IWikiSearchService wikiSearchService, IWikiLlmService wikiLlmService) {
+    public IWikiRagService wikiRagService(IWikiRepository wikiRepository, IWikiSearchService wikiSearchService, IWikiLlmPort wikiLlmService) {
         return new WikiRagService(wikiRepository, wikiSearchService, wikiLlmService);
     }
 

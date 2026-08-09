@@ -3,7 +3,7 @@ package waliapi.xiaofuge.cn.infrastructure.adapter.repository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 import waliapi.xiaofuge.cn.domain.log.model.entity.LogStatsEntity;
-import waliapi.xiaofuge.cn.domain.stats.adapter.port.IStatsRepository;
+import waliapi.xiaofuge.cn.domain.stats.adapter.repository.IStatsRepository;
 import waliapi.xiaofuge.cn.infrastructure.dao.ILogDao;
 
 import java.util.Map;

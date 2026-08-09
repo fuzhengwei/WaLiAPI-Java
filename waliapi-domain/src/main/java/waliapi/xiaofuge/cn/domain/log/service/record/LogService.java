@@ -3,7 +3,7 @@ package waliapi.xiaofuge.cn.domain.log.service.record;
 
 import lombok.extern.slf4j.Slf4j;
 import waliapi.xiaofuge.cn.domain.log.service.ILogService;
-import waliapi.xiaofuge.cn.domain.log.adapter.port.ILogRepository;
+import waliapi.xiaofuge.cn.domain.log.adapter.repository.ILogRepository;
 import waliapi.xiaofuge.cn.domain.log.model.entity.LogStatsEntity;
 import waliapi.xiaofuge.cn.domain.log.model.entity.RequestLogEntity;
 

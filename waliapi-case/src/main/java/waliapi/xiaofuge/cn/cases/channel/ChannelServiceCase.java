@@ -3,7 +3,7 @@ package waliapi.xiaofuge.cn.cases.channel;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import waliapi.xiaofuge.cn.api.dto.*;
-import waliapi.xiaofuge.cn.domain.channel.adapter.port.IChannelRepository;
+import waliapi.xiaofuge.cn.domain.channel.adapter.repository.IChannelRepository;
 import waliapi.xiaofuge.cn.domain.channel.model.entity.ApiKeyEntity;
 import waliapi.xiaofuge.cn.domain.channel.model.entity.ChannelEntity;
 import waliapi.xiaofuge.cn.domain.channel.model.valobj.ChannelTypeVO;

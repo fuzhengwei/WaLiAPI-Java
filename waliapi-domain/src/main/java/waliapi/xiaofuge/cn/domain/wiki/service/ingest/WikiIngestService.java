@@ -1,9 +1,9 @@
 package waliapi.xiaofuge.cn.domain.wiki.service.ingest;
 
 import lombok.extern.slf4j.Slf4j;
-import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedder;
-import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiLlmService;
-import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiRepository;
+import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedderPort;
+import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiLlmPort;
+import waliapi.xiaofuge.cn.domain.wiki.adapter.repository.IWikiRepository;
 import waliapi.xiaofuge.cn.domain.wiki.model.entity.*;
 import waliapi.xiaofuge.cn.domain.wiki.service.IWikiGraphService;
 import waliapi.xiaofuge.cn.domain.wiki.service.IWikiIngestService;
@@ -24,9 +24,9 @@ import java.util.regex.Pattern;
 public class WikiIngestService implements IWikiIngestService {
 
     private final IWikiRepository wikiRepository;
-    private final IWikiLlmService llmService;
+    private final IWikiLlmPort llmService;
     private final IWikiGraphService graphService;
-    private final IEmbedder embedder;
+    private final IEmbedderPort embedder;
     private final String embeddingModelName;
 
     private static final Pattern FRONTMATTER_PATTERN = Pattern.compile(
@@ -40,12 +40,12 @@ public class WikiIngestService implements IWikiIngestService {
     /** Rust 端使用 ---PAGE--- 作为页面分隔符 */
     private static final String PAGE_SEPARATOR = "---PAGE---";
 
-    public WikiIngestService(IWikiRepository wikiRepository, IWikiLlmService llmService, IWikiGraphService graphService) {
+    public WikiIngestService(IWikiRepository wikiRepository, IWikiLlmPort llmService, IWikiGraphService graphService) {
         this(wikiRepository, llmService, graphService, null, "text-embedding-3-small");
     }
 
-    public WikiIngestService(IWikiRepository wikiRepository, IWikiLlmService llmService, IWikiGraphService graphService,
-                             IEmbedder embedder, String embeddingModelName) {
+    public WikiIngestService(IWikiRepository wikiRepository, IWikiLlmPort llmService, IWikiGraphService graphService,
+                             IEmbedderPort embedder, String embeddingModelName) {
         this.wikiRepository = wikiRepository;
         this.llmService = llmService;
         this.graphService = graphService;
@@ -94,7 +94,7 @@ public class WikiIngestService implements IWikiIngestService {
                 String contentHash = Integer.toHexString(page.content.hashCode());
                 wikiRepository.upsertPage(
                         projectId, page.path, page.title, page.pageType,
-                        contentHash, (long) estimateTokens(page.content),
+                        page.content, contentHash, (long) estimateTokens(page.content),
                         page.wikilinks, page.frontmatter, page.tags);
             }
 

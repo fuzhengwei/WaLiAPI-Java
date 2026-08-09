@@ -1,4 +1,4 @@
-package waliapi.xiaofuge.cn.domain.agent.adapter.port;
+package waliapi.xiaofuge.cn.domain.agent.adapter.repository;
 
 import waliapi.xiaofuge.cn.domain.agent.model.entity.AgentConfigEntity;
 

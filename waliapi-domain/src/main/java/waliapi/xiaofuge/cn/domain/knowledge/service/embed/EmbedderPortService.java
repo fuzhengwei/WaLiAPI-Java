@@ -1,12 +1,12 @@
 package waliapi.xiaofuge.cn.domain.knowledge.service.embed;
 
 import lombok.extern.slf4j.Slf4j;
-import waliapi.xiaofuge.cn.domain.channel.adapter.port.IChannelRepository;
+import waliapi.xiaofuge.cn.domain.channel.adapter.repository.IChannelRepository;
 import waliapi.xiaofuge.cn.domain.channel.model.entity.ChannelEntity;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IEmbedderService;
 import waliapi.xiaofuge.cn.domain.channel.model.valobj.DispatchResultVO;
 import waliapi.xiaofuge.cn.domain.channel.service.IDispatcher;
-import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedder;
+import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedderPort;
 import waliapi.xiaofuge.cn.types.exception.AppException;
 import waliapi.xiaofuge.cn.types.enums.ResponseCode;
 
@@ -26,12 +26,12 @@ import java.util.List;
  * @author xiaofuge bugstack.cn @小傅哥
  */
 @Slf4j
-public class EmbedderService implements IEmbedderService, IEmbedder {
+public class EmbedderPortService implements IEmbedderService, IEmbedderPort {
 
     private final IDispatcher dispatcher;
     private final IChannelRepository channelRepository;
 
-    public EmbedderService(IDispatcher dispatcher, IChannelRepository channelRepository) {
+    public EmbedderPortService(IDispatcher dispatcher, IChannelRepository channelRepository) {
         this.dispatcher = dispatcher;
         this.channelRepository = channelRepository;
     }

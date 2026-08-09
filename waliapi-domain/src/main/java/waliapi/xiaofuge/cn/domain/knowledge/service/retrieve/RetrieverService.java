@@ -2,8 +2,8 @@ package waliapi.xiaofuge.cn.domain.knowledge.service.retrieve;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IRetrieverService;
 
 import lombok.extern.slf4j.Slf4j;
-import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedder;
-import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IKbRepository;
+import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedderPort;
+import waliapi.xiaofuge.cn.domain.knowledge.adapter.repository.IKbRepository;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.KbChunkEntity;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.SearchResultEntity;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IIndexService;
@@ -20,10 +20,10 @@ import java.util.stream.Collectors;
 public class RetrieverService implements IRetrieverService {
 
     private final IKbRepository kbRepository;
-    private final IEmbedder embedder;
+    private final IEmbedderPort embedder;
     private final IIndexService indexService;
 
-    public RetrieverService(IKbRepository kbRepository, IEmbedder embedder, IIndexService indexService) {
+    public RetrieverService(IKbRepository kbRepository, IEmbedderPort embedder, IIndexService indexService) {
         this.kbRepository = kbRepository;
         this.embedder = embedder;
         this.indexService = indexService;

@@ -1,4 +1,4 @@
-package waliapi.xiaofuge.cn.domain.wiki.adapter.port;
+package waliapi.xiaofuge.cn.domain.wiki.adapter.repository;
 
 import waliapi.xiaofuge.cn.domain.wiki.model.entity.*;
 
@@ -32,7 +32,7 @@ public interface IWikiRepository {
     List<WikiPageEntity> findPagesByProjectId(String projectId);
 
     void upsertPage(String projectId, String path, String title, String pageType,
-                    String contentHash, Long tokenCount, String wikilinks,
+                    String content, String contentHash, Long tokenCount, String wikilinks,
                     String frontmatter, String tags);
 
     /**

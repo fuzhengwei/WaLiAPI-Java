@@ -3,7 +3,7 @@ package waliapi.xiaofuge.cn.infrastructure.adapter.repository;
 import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
-import waliapi.xiaofuge.cn.domain.agent.adapter.port.IAgentRepository;
+import waliapi.xiaofuge.cn.domain.agent.adapter.repository.IAgentRepository;
 import waliapi.xiaofuge.cn.domain.agent.model.entity.AgentConfigEntity;
 import waliapi.xiaofuge.cn.infrastructure.dao.IAgentDao;
 import waliapi.xiaofuge.cn.infrastructure.dao.po.AgentConfigPO;

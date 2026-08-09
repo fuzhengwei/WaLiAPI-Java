@@ -1,7 +1,7 @@
 package waliapi.xiaofuge.cn.domain.channel.service.dispatcher;
 
 
-import waliapi.xiaofuge.cn.domain.channel.adapter.port.IChannelRepository;
+import waliapi.xiaofuge.cn.domain.channel.adapter.repository.IChannelRepository;
 import waliapi.xiaofuge.cn.domain.channel.service.IDispatcher;
 import waliapi.xiaofuge.cn.domain.channel.model.entity.ChannelEntity;
 import waliapi.xiaofuge.cn.domain.channel.model.valobj.DispatchResultVO;

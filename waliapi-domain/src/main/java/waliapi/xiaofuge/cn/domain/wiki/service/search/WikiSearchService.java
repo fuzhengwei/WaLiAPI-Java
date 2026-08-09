@@ -1,8 +1,8 @@
 package waliapi.xiaofuge.cn.domain.wiki.service.search;
 
 import lombok.extern.slf4j.Slf4j;
-import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedder;
-import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiRepository;
+import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedderPort;
+import waliapi.xiaofuge.cn.domain.wiki.adapter.repository.IWikiRepository;
 import waliapi.xiaofuge.cn.domain.wiki.model.entity.WikiPageEntity;
 import waliapi.xiaofuge.cn.domain.wiki.model.entity.WikiSearchResultEntity;
 import waliapi.xiaofuge.cn.domain.wiki.service.IWikiSearchService;
@@ -26,14 +26,14 @@ import java.util.stream.Collectors;
 public class WikiSearchService implements IWikiSearchService {
 
     private final IWikiRepository wikiRepository;
-    private final IEmbedder embedder;
+    private final IEmbedderPort embedder;
     private final String embeddingModel;
 
-    public WikiSearchService(IWikiRepository wikiRepository, IEmbedder embedder) {
+    public WikiSearchService(IWikiRepository wikiRepository, IEmbedderPort embedder) {
         this(wikiRepository, embedder, "text-embedding-3-small");
     }
 
-    public WikiSearchService(IWikiRepository wikiRepository, IEmbedder embedder, String embeddingModel) {
+    public WikiSearchService(IWikiRepository wikiRepository, IEmbedderPort embedder, String embeddingModel) {
         this.wikiRepository = wikiRepository;
         this.embedder = embedder;
         this.embeddingModel = embeddingModel;

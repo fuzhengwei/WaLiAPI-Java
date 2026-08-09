@@ -1,4 +1,4 @@
-package waliapi.xiaofuge.cn.domain.log.adapter.port;
+package waliapi.xiaofuge.cn.domain.log.adapter.repository;
 
 import waliapi.xiaofuge.cn.domain.log.model.entity.LogStatsEntity;
 import waliapi.xiaofuge.cn.domain.log.model.entity.RequestLogEntity;

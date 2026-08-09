@@ -5,7 +5,7 @@ import java.util.List;
 /**
  * @author xiaofuge bugstack.cn @小傅哥
  */
-public interface IEmbedder {
+public interface IEmbedderPort {
 
     /**
      * 批量嵌入

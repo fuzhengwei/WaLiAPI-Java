@@ -1,8 +1,8 @@
 package waliapi.xiaofuge.cn.domain.wiki.service.rag;
 
 import lombok.extern.slf4j.Slf4j;
-import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiLlmService;
-import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiRepository;
+import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiLlmPort;
+import waliapi.xiaofuge.cn.domain.wiki.adapter.repository.IWikiRepository;
 import waliapi.xiaofuge.cn.domain.wiki.model.entity.*;
 import waliapi.xiaofuge.cn.domain.wiki.service.IWikiRagService;
 import waliapi.xiaofuge.cn.domain.wiki.service.IWikiSearchService;
@@ -28,7 +28,7 @@ public class WikiRagService implements IWikiRagService {
 
     private final IWikiRepository wikiRepository;
     private final IWikiSearchService searchService;
-    private final IWikiLlmService llmService;
+    private final IWikiLlmPort llmService;
 
     /** chunk 大小（字符数） */
     private static final int CHUNK_SIZE = 1200;
@@ -46,7 +46,7 @@ public class WikiRagService implements IWikiRagService {
 
     public WikiRagService(IWikiRepository wikiRepository,
                           IWikiSearchService searchService,
-                          IWikiLlmService llmService) {
+                          IWikiLlmPort llmService) {
         this.wikiRepository = wikiRepository;
         this.searchService = searchService;
         this.llmService = llmService;

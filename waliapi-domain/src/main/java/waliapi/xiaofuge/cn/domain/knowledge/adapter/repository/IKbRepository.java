@@ -1,4 +1,4 @@
-package waliapi.xiaofuge.cn.domain.knowledge.adapter.port;
+package waliapi.xiaofuge.cn.domain.knowledge.adapter.repository;
 
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.KbChunkEntity;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.KbDocumentEntity;

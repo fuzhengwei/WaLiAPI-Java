@@ -1,7 +1,7 @@
 package waliapi.xiaofuge.cn.domain.knowledge.service.importer.strategy;
 
 import lombok.extern.slf4j.Slf4j;
-import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IKbRepository;
+import waliapi.xiaofuge.cn.domain.knowledge.adapter.repository.IKbRepository;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.KbChunkEntity;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.KbDocumentEntity;
 import waliapi.xiaofuge.cn.domain.knowledge.model.valobj.ChunkConfigVO;

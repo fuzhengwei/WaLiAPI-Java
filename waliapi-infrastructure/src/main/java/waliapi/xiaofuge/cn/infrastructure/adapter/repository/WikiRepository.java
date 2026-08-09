@@ -2,7 +2,7 @@ package waliapi.xiaofuge.cn.infrastructure.adapter.repository;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
-import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiRepository;
+import waliapi.xiaofuge.cn.domain.wiki.adapter.repository.IWikiRepository;
 import waliapi.xiaofuge.cn.domain.wiki.model.entity.*;
 import waliapi.xiaofuge.cn.infrastructure.dao.*;
 import waliapi.xiaofuge.cn.infrastructure.dao.po.*;
@@ -94,7 +94,7 @@ public class WikiRepository implements IWikiRepository {
 
     @Override
     public void upsertPage(String projectId, String path, String title, String pageType,
-                           String contentHash, Long tokenCount, String wikilinks,
+                           String content, String contentHash, Long tokenCount, String wikilinks,
                            String frontmatter, String tags) {
         WikiPagePO existing = pageDao.selectByProjectIdAndPath(projectId, path);
         String now = OffsetDateTime.now().toString();
@@ -104,6 +104,7 @@ public class WikiRepository implements IWikiRepository {
         po.setPath(path);
         po.setTitle(title);
         po.setPageType(pageType);
+        po.setContent(content);
         po.setContentHash(contentHash);
         po.setTokenCount(tokenCount);
         po.setWikilinks(wikilinks);

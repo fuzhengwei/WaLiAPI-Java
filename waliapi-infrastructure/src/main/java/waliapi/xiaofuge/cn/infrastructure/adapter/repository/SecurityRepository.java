@@ -2,7 +2,7 @@ package waliapi.xiaofuge.cn.infrastructure.adapter.repository;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
-import waliapi.xiaofuge.cn.domain.security.adapter.port.ISecurityRepository;
+import waliapi.xiaofuge.cn.domain.security.adapter.repository.ISecurityRepository;
 import waliapi.xiaofuge.cn.domain.security.model.entity.SecurityBuiltinRuleEntity;
 import waliapi.xiaofuge.cn.domain.security.model.entity.SecurityCustomRuleEntity;
 import waliapi.xiaofuge.cn.domain.security.model.entity.SecurityFindingEntity;

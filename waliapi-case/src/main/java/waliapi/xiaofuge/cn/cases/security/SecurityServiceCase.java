@@ -6,7 +6,7 @@ import waliapi.xiaofuge.cn.api.ISecurityService;
 import waliapi.xiaofuge.cn.api.dto.SecurityBuiltinRuleDTO;
 import waliapi.xiaofuge.cn.api.dto.SecurityCustomRuleDTO;
 import waliapi.xiaofuge.cn.api.dto.SecurityFindingDTO;
-import waliapi.xiaofuge.cn.domain.security.adapter.port.ISecurityRepository;
+import waliapi.xiaofuge.cn.domain.security.adapter.repository.ISecurityRepository;
 import waliapi.xiaofuge.cn.domain.security.model.entity.SecurityBuiltinRuleEntity;
 import waliapi.xiaofuge.cn.domain.security.model.entity.SecurityCustomRuleEntity;
 import waliapi.xiaofuge.cn.domain.security.model.entity.SecurityFindingEntity;

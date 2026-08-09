@@ -3,7 +3,7 @@ package waliapi.xiaofuge.cn.cases.wiki;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import waliapi.xiaofuge.cn.api.dto.*;
-import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiRepository;
+import waliapi.xiaofuge.cn.domain.wiki.adapter.repository.IWikiRepository;
 import waliapi.xiaofuge.cn.domain.wiki.model.entity.*;
 import waliapi.xiaofuge.cn.domain.wiki.service.IWikiGraphService;
 import waliapi.xiaofuge.cn.domain.wiki.service.IWikiIngestService;

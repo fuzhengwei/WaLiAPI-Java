@@ -1,7 +1,7 @@
 package waliapi.xiaofuge.cn.domain.wiki.service.graph;
 
 import lombok.extern.slf4j.Slf4j;
-import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiRepository;
+import waliapi.xiaofuge.cn.domain.wiki.adapter.repository.IWikiRepository;
 import waliapi.xiaofuge.cn.domain.wiki.model.entity.WikiGraphDataEntity;
 import waliapi.xiaofuge.cn.domain.wiki.model.entity.WikiGraphEdgeEntity;
 import waliapi.xiaofuge.cn.domain.wiki.model.entity.WikiPageEntity;
