@@ -46,11 +46,20 @@ public class ChannelController {
                 .build();
     }
 
-    @PutMapping
-    public Response<Boolean> update(@RequestBody ChannelDTO channel) {
+    @PutMapping("/{id}")
+    public Response<Boolean> update(@PathVariable String id, @RequestBody ChannelDTO channel) {
+        channel.setId(id);
         return Response.<Boolean>builder()
                 .code("0000").info("成功")
                 .data(channelService.updateChannel(channel))
+                .build();
+    }
+
+    @PatchMapping("/{id}/status")
+    public Response<Boolean> toggleStatus(@PathVariable String id, @RequestParam Integer status) {
+        return Response.<Boolean>builder()
+                .code("0000").info("成功")
+                .data(channelService.toggleChannelStatus(id, status))
                 .build();
     }
 

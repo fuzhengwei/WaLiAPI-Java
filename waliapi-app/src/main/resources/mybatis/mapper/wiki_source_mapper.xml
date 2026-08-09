@@ -16,18 +16,19 @@
         <result column="error_message" property="errorMessage"/>
         <result column="created_at" property="createdAt"/>
         <result column="ingested_at" property="ingestedAt"/>
+        <result column="content" property="content"/>
     </resultMap>
 
     <sql id="allColumns">
         id, project_id, source_type, filename, file_path, source_url, content_hash, file_size,
-        status, page_count, error_message, created_at, ingested_at
+        status, page_count, error_message, created_at, ingested_at, content
     </sql>
 
     <insert id="insert" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.WikiSourcePO">
         INSERT INTO wiki_sources (id, project_id, source_type, filename, file_path, source_url, content_hash, file_size,
-                                 status, page_count, error_message, created_at, ingested_at)
+                                 status, page_count, error_message, created_at, ingested_at, content)
         VALUES (#{id}, #{projectId}, #{sourceType}, #{filename}, #{filePath}, #{sourceUrl}, #{contentHash}, #{fileSize},
-                #{status}, #{pageCount}, #{errorMessage}, #{createdAt}, #{ingestedAt})
+                #{status}, #{pageCount}, #{errorMessage}, #{createdAt}, #{ingestedAt}, #{content})
     </insert>
 
     <select id="selectByProjectId" parameterType="java.lang.String" resultMap="WikiSourceMap">

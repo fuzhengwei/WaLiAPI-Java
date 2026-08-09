@@ -18,6 +18,8 @@ public class WikiGraphDataEntity {
         private String path;
         private String nodeType;
         private Integer linkCount;
+        /** 社区ID */
+        private Integer community;
     }
 
     @Data

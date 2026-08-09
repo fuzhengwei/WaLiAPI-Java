@@ -4,6 +4,7 @@
   --primary:#2f6fed;
   --primary-d:#285fd0;
   --primary-l:#3478f6;
+  --primary-ll:rgba(47,111,237,.1);
   --primary-foreground:#ffffff;
   --accent:#dbe7ff;
   --accent-fg:#1b2a41;
@@ -80,6 +81,7 @@
   --primary:#3b82f6;
   --primary-d:#2563eb;
   --primary-l:#60a5fa;
+  --primary-ll:rgba(59,130,246,.12);
   --accent:rgba(59,130,246,.15);
   --accent-fg:#bfdbfe;
 

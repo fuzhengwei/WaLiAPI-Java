@@ -66,6 +66,9 @@ public interface IWikiService {
 
     List<WikiSearchResultDTO> search(String projectId, String query, Integer limit);
 
+    /** 搜索（支持指定搜索模式） */
+    List<WikiSearchResultDTO> search(String projectId, String query, Integer limit, String mode);
+
     // ==================== 问答 ====================
 
     WikiAskResponseDTO ask(String projectId, WikiAskRequestDTO request);
@@ -73,6 +76,21 @@ public interface IWikiService {
     // ==================== 图谱 ====================
 
     WikiGraphDataDTO getGraph(String projectId);
+
+    /** 获取图谱（可按边类型筛选） */
+    WikiGraphDataDTO getGraph(String projectId, String edgeType);
+
+    /** 获取子图（以指定页面为中心，N-hop 邻居） */
+    WikiGraphDataDTO getSubGraph(String projectId, String centerPath, int depth);
+
+    /** 图谱统计信息 */
+    Map<String, Object> getGraphStats(String projectId);
+
+    /** 图谱重建 */
+    Map<String, Object> rebuildGraph(String projectId);
+
+    /** 图谱洞察（惊喜连接、知识空白、社区、Hub页面） */
+    Map<String, Object> getGraphInsights(String projectId);
 
     // ==================== 标签 ====================
 

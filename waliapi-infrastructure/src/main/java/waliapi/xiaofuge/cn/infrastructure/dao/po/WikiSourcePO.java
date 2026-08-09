@@ -17,4 +17,5 @@ public class WikiSourcePO {
     private String errorMessage;
     private String createdAt;
     private String ingestedAt;
+    private String content;
 }

@@ -3,7 +3,7 @@
 -- 数据库: waliapi
 -- 字符集: utf8mb4
 -- 创建日期: 2026-07-28
--- 更新日期: 2026-08-08
+-- 更新日期: 2026-08-08 (security_rules 字段补齐)
 -- ============================================================
 
 SET NAMES utf8mb4;
@@ -127,12 +127,16 @@ CREATE TABLE IF NOT EXISTS `security_builtin_rules` (
   `id` VARCHAR(64) NOT NULL COMMENT '规则ID',
   `rule_id` VARCHAR(128) NOT NULL COMMENT '规则唯一标识',
   `category` VARCHAR(64) DEFAULT NULL COMMENT '安全分类',
+  `name` VARCHAR(256) DEFAULT NULL COMMENT '规则名称',
   `severity` VARCHAR(16) DEFAULT NULL COMMENT '严重级别',
-  `title` VARCHAR(256) DEFAULT NULL COMMENT '规则标题',
+  `pattern` TEXT COMMENT '匹配模式/正则表达式',
+  `action` VARCHAR(32) DEFAULT NULL COMMENT '处置动作(Allow/Sanitize/Block)',
+  `title` VARCHAR(256) DEFAULT NULL COMMENT '规则标题(兼容字段)',
   `description` TEXT COMMENT '规则描述',
   `toggle_key` VARCHAR(128) DEFAULT NULL COMMENT '开关配置键',
   `enabled` TINYINT DEFAULT 1 COMMENT '是否启用: 0=否 1=是',
   `created_at` VARCHAR(32) NOT NULL COMMENT '创建时间',
+  `updated_at` VARCHAR(32) NOT NULL COMMENT '更新时间',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_rule_id` (`rule_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='内置安全规则';
@@ -144,12 +148,14 @@ CREATE TABLE IF NOT EXISTS `security_custom_rules` (
   `id` VARCHAR(64) NOT NULL COMMENT '规则ID',
   `rule_type` VARCHAR(32) DEFAULT NULL COMMENT '规则类型(regex/keyword/semantic)',
   `category` VARCHAR(64) DEFAULT NULL COMMENT '安全分类',
+  `name` VARCHAR(256) DEFAULT NULL COMMENT '规则名称',
   `pattern` TEXT COMMENT '匹配模式/正则表达式',
   `severity` VARCHAR(16) DEFAULT NULL COMMENT '严重级别',
   `action` VARCHAR(32) DEFAULT NULL COMMENT '处置动作(Allow/Sanitize/Block)',
   `enabled` TINYINT DEFAULT 1 COMMENT '是否启用: 0=否 1=是',
   `description` TEXT COMMENT '规则描述',
   `created_at` VARCHAR(32) NOT NULL COMMENT '创建时间',
+  `updated_at` VARCHAR(32) NOT NULL COMMENT '更新时间',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='自定义安全规则';
 
@@ -384,6 +390,7 @@ CREATE TABLE IF NOT EXISTS `wiki_sources` (
   `error_message` TEXT DEFAULT NULL COMMENT '错误信息',
   `created_at` VARCHAR(32) NOT NULL COMMENT '创建时间',
   `ingested_at` VARCHAR(32) DEFAULT NULL COMMENT '摄入时间',
+  `content` MEDIUMTEXT DEFAULT NULL COMMENT '来源原始内容',
   PRIMARY KEY (`id`),
   KEY `idx_project_id` (`project_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Wiki来源表';
@@ -537,3 +544,58 @@ END$$
 DELIMITER ;
 CALL `upgrade_request_logs`();
 DROP PROCEDURE IF EXISTS `upgrade_request_logs`;
+
+-- ============================================================
+-- security_builtin_rules: 旧表升级（补齐 name, pattern, action, updated_at）
+-- ============================================================
+DROP PROCEDURE IF EXISTS `upgrade_security_builtin_rules`;
+DELIMITER $$
+CREATE PROCEDURE `upgrade_security_builtin_rules`()
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'waliapi' AND TABLE_NAME = 'security_builtin_rules' AND COLUMN_NAME = 'name') THEN
+    ALTER TABLE `security_builtin_rules` ADD COLUMN `name` VARCHAR(256) DEFAULT NULL COMMENT '规则名称' AFTER `category`;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'waliapi' AND TABLE_NAME = 'security_builtin_rules' AND COLUMN_NAME = 'pattern') THEN
+    ALTER TABLE `security_builtin_rules` ADD COLUMN `pattern` TEXT COMMENT '匹配模式/正则表达式' AFTER `severity`;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'waliapi' AND TABLE_NAME = 'security_builtin_rules' AND COLUMN_NAME = 'action') THEN
+    ALTER TABLE `security_builtin_rules` ADD COLUMN `action` VARCHAR(32) DEFAULT NULL COMMENT '处置动作(Allow/Sanitize/Block)' AFTER `pattern`;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'waliapi' AND TABLE_NAME = 'security_builtin_rules' AND COLUMN_NAME = 'updated_at') THEN
+    ALTER TABLE `security_builtin_rules` ADD COLUMN `updated_at` VARCHAR(32) NOT NULL DEFAULT '' COMMENT '更新时间' AFTER `created_at`;
+  END IF;
+END$$
+DELIMITER ;
+CALL `upgrade_security_builtin_rules`();
+DROP PROCEDURE IF EXISTS `upgrade_security_builtin_rules`;
+
+-- ============================================================
+-- security_custom_rules: 旧表升级（补齐 name, updated_at）
+-- ============================================================
+DROP PROCEDURE IF EXISTS `upgrade_security_custom_rules`;
+DELIMITER $$
+CREATE PROCEDURE `upgrade_security_custom_rules`()
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'waliapi' AND TABLE_NAME = 'security_custom_rules' AND COLUMN_NAME = 'name') THEN
+    ALTER TABLE `security_custom_rules` ADD COLUMN `name` VARCHAR(256) DEFAULT NULL COMMENT '规则名称' AFTER `category`;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'waliapi' AND TABLE_NAME = 'security_custom_rules' AND COLUMN_NAME = 'updated_at') THEN
+    ALTER TABLE `security_custom_rules` ADD COLUMN `updated_at` VARCHAR(32) NOT NULL DEFAULT '' COMMENT '更新时间' AFTER `created_at`;
+  END IF;
+END$$
+DELIMITER ;
+CALL `upgrade_security_custom_rules`();
+DROP PROCEDURE IF EXISTS `upgrade_security_custom_rules`;
+
+-- ==================== wiki_sources 增量升级 ====================
+DROP PROCEDURE IF EXISTS `upgrade_wiki_sources`;
+DELIMITER $$
+CREATE PROCEDURE `upgrade_wiki_sources`()
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'wiki_sources' AND COLUMN_NAME = 'content') THEN
+        ALTER TABLE `wiki_sources` ADD COLUMN `content` MEDIUMTEXT DEFAULT NULL COMMENT '来源原始内容' AFTER `ingested_at`;
+    END IF;
+END$$
+DELIMITER ;
+CALL `upgrade_wiki_sources`();
+DROP PROCEDURE IF EXISTS `upgrade_wiki_sources`;

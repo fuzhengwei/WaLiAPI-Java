@@ -16,6 +16,7 @@ const state={
     dashboard:{},channels:[],apiKeys:[],agents:[],logs:[],
     kb:[],kbDocs:[],kbConv:[],kbSources:[],kbIndexStatus:null,
     kbSearchResults:null,kbTags:[],
+    wikiData:{projects:[],pages:[],sources:[],tags:[],conv:[],searchResults:null,currentProjectId:null,currentTab:'pages',graphData:null,viewPagePath:null},
     security:{builtin:[],custom:[],findings:[]},
     secPolicy:{}
   }
@@ -37,8 +38,8 @@ function switchTab(id){
   }
   const loaders={
     dashboard:loadDashboard,channels:loadChannels,apikeys:loadApiKeys,
-    agents:loadAgents,logs:loadLogs,knowledge:loadKb,
-    security:loadSecurity,usage:fillUsageModels
+    agents:loadAgents,logs:loadLogs,knowledge:loadKb,wiki:loadWikiProjects,
+    security:loadSecurity,usage:loadUsageData
   };
   if(loaders[id])loaders[id]();
 }
@@ -49,7 +50,7 @@ function updatePage(id){
   if(!container)return;
   const renderers={
     dashboard:pgDashboard,channels:pgChannels,apikeys:pgApiKeys,
-    agents:pgAgents,logs:pgLogs,knowledge:pgKb,
+    agents:pgAgents,logs:pgLogs,knowledge:pgKb,wiki:pgWiki,
     security:pgSecurity,usage:pgUsage
   };
   const r=renderers[id];
@@ -64,7 +65,7 @@ function updatePartial(selector,html){
 
 // 更新知识库内容区域（不触发输入框区域重渲染）
 function updateKbContent(){
-  const el=document.querySelector('.kb-panel-body');
+  const el=document.getElementById('kb-main-content');
   if(el)el.innerHTML=renderKbContent();
 }
 
@@ -110,7 +111,7 @@ function updateKbChatMessages(){
         <button class="btn btn-primary btn-sm" style="margin-top:12px" onclick="retryKbAsk(${JSON.stringify(c.retryQ||'').replace(/"/g,'&quot;')},'${esc(c.retryModel||'')}')">${I.refresh} 重试</button>
       </div></div>`;
     }
-    let html=`<div class="chat-msg asst"><div class="chat-avatar">AI</div><div class="chat-bubble">${esc(c.content||c.answer||'')}</div></div>`;
+    let html=`<div class="chat-msg asst"><div class="chat-avatar">AI</div><div class="chat-bubble md-content">${renderMd(c.content||c.answer||'')}</div></div>`;
     if(c.sources&&c.sources.length){
       html+=`<div class="chat-msg asst"><div class="chat-avatar"></div><div class="chat-sources">
         <div class="chat-sources-title">📚 引用来源 (${c.sources.length})</div>

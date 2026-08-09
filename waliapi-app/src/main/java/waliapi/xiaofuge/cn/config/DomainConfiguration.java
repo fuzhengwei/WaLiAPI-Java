@@ -23,6 +23,7 @@ import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedder;
 import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IKbRepository;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IEmbedderService;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IRetrieverService;
+import waliapi.xiaofuge.cn.domain.knowledge.service.IIndexService;
 import waliapi.xiaofuge.cn.domain.knowledge.service.ITextSplitter;
 import waliapi.xiaofuge.cn.domain.knowledge.service.chunk.TextSplitter;
 import waliapi.xiaofuge.cn.domain.knowledge.service.embed.EmbedderService;
@@ -204,8 +205,8 @@ public class DomainConfiguration {
     }
 
     @Bean
-    public RetrieverService retrieverService(IKbRepository kbRepository, IEmbedder embedder) {
-        return new RetrieverService(kbRepository, embedder);
+    public RetrieverService retrieverService(IKbRepository kbRepository, IEmbedder embedder, IIndexService indexService) {
+        return new RetrieverService(kbRepository, embedder, indexService);
     }
 
     @Bean
@@ -261,13 +262,14 @@ public class DomainConfiguration {
     // ==================== Wiki ====================
 
     @Bean
-    public IWikiIngestService wikiIngestService(IWikiRepository wikiRepository, IWikiLlmService wikiLlmService) {
-        return new WikiIngestService(wikiRepository, wikiLlmService);
+    public IWikiIngestService wikiIngestService(IWikiRepository wikiRepository, IWikiLlmService wikiLlmService, IWikiGraphService wikiGraphService,
+                                                 waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedder embedder) {
+        return new WikiIngestService(wikiRepository, wikiLlmService, wikiGraphService, embedder, "text-embedding-3-small");
     }
 
     @Bean
-    public IWikiSearchService wikiSearchService(IWikiRepository wikiRepository) {
-        return new WikiSearchService(wikiRepository);
+    public IWikiSearchService wikiSearchService(IWikiRepository wikiRepository, waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedder embedder) {
+        return new WikiSearchService(wikiRepository, embedder);
     }
 
     @Bean

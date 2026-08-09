@@ -10,4 +10,6 @@ public class WikiAskRequestDTO {
     private Integer topK;
     private String model;
     private List<Map<String, String>> history;
+    /** 搜索模式: keyword | vector | hybrid */
+    private String searchMode;
 }

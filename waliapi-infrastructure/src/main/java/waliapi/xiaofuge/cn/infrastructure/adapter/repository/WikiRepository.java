@@ -359,6 +359,25 @@ public class WikiRepository implements IWikiRepository {
                 .collect(Collectors.toList());
     }
 
+    // ==================== FTS Search ====================
+
+    @Override
+    public List<WikiPageEntity> ftsSearchPages(String projectId, String query, int limit) {
+        return pageDao.ftsSearch(projectId, query, limit).stream()
+                .map(this::toPageEntity)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public void syncFtsPage(String pageId, String projectId, String title, String path, String content, String tags) {
+        pageDao.upsertFts(pageId, projectId, title, path, content, tags);
+    }
+
+    @Override
+    public void deleteFtsByProjectId(String projectId) {
+        pageDao.deleteFtsByProjectId(projectId);
+    }
+
     // ==================== Project Counts Update ====================
 
     @Override
@@ -371,6 +390,79 @@ public class WikiRepository implements IWikiRepository {
     @Override
     public String findPagePathByTitle(String projectId, String title) {
         return pageDao.selectPathByTitle(projectId, title);
+    }
+
+    // ==================== Embedding ====================
+
+    @Override
+    public void updateEmbeddingStatus(String pageId, String status, String model) {
+        pageDao.updateEmbeddingStatus(pageId, status, model);
+    }
+
+    @Override
+    public void updateEmbedding(String pageId, byte[] embedding, String status, String model) {
+        pageDao.updateEmbedding(pageId, embedding, status, model);
+    }
+
+    @Override
+    public List<WikiPageEntity> findPendingEmbeddingPages(String projectId, int limit) {
+        return pageDao.selectPendingEmbeddingPages(projectId, limit).stream()
+                .map(this::toPageEntity)
+                .collect(Collectors.toList());
+    }
+
+    // ==================== Graph Edges (extended) ====================
+
+    @Override
+    public List<WikiGraphEdgeEntity> findGraphEdgesByProjectIdAndEdgeType(String projectId, String edgeType) {
+        return graphEdgeDao.selectByProjectIdAndEdgeType(projectId, edgeType).stream()
+                .map(po -> WikiGraphEdgeEntity.builder()
+                        .id(po.getId())
+                        .projectId(po.getProjectId())
+                        .sourcePage(po.getSourcePage())
+                        .targetPage(po.getTargetPage())
+                        .edgeType(po.getEdgeType())
+                        .weight(po.getWeight())
+                        .createdAt(po.getCreatedAt())
+                        .build())
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<WikiGraphEdgeEntity> findNeighborEdges(String projectId, String pagePath) {
+        return graphEdgeDao.selectNeighbors(projectId, pagePath).stream()
+                .map(po -> WikiGraphEdgeEntity.builder()
+                        .id(po.getId())
+                        .projectId(po.getProjectId())
+                        .sourcePage(po.getSourcePage())
+                        .targetPage(po.getTargetPage())
+                        .edgeType(po.getEdgeType())
+                        .weight(po.getWeight())
+                        .createdAt(po.getCreatedAt())
+                        .build())
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public void deleteGraphEdgesByProjectIdAndEdgeType(String projectId, String edgeType) {
+        graphEdgeDao.deleteByProjectIdAndEdgeType(projectId, edgeType);
+    }
+
+    @Override
+    public void saveGraphEdgeBatch(List<WikiGraphEdgeEntity> edges) {
+        if (edges == null || edges.isEmpty()) return;
+        List<WikiGraphEdgePO> pos = edges.stream().map(edge -> {
+            WikiGraphEdgePO po = new WikiGraphEdgePO();
+            po.setId(edge.getId());
+            po.setProjectId(edge.getProjectId());
+            po.setSourcePage(edge.getSourcePage());
+            po.setTargetPage(edge.getTargetPage());
+            po.setEdgeType(edge.getEdgeType());
+            po.setWeight(edge.getWeight());
+            po.setCreatedAt(edge.getCreatedAt());
+            return po;
+        }).collect(Collectors.toList());
+        graphEdgeDao.insertBatch(pos);
     }
 
     // ==================== 转换方法 ====================
@@ -435,6 +527,8 @@ public class WikiRepository implements IWikiRepository {
         po.setContent(entity.getContent());
         po.setCreatedAt(entity.getCreatedAt());
         po.setUpdatedAt(entity.getUpdatedAt());
+        po.setEmbeddingStatus(entity.getEmbeddingStatus());
+        po.setEmbeddingModel(entity.getEmbeddingModel());
         return po;
     }
 
@@ -454,6 +548,9 @@ public class WikiRepository implements IWikiRepository {
                 .content(po.getContent())
                 .createdAt(po.getCreatedAt())
                 .updatedAt(po.getUpdatedAt())
+                .embeddingStatus(po.getEmbeddingStatus())
+                .embeddingModel(po.getEmbeddingModel())
+                .embedding(po.getEmbedding())
                 .build();
     }
 
@@ -472,6 +569,7 @@ public class WikiRepository implements IWikiRepository {
         po.setErrorMessage(entity.getErrorMessage());
         po.setCreatedAt(entity.getCreatedAt());
         po.setIngestedAt(entity.getIngestedAt());
+        po.setContent(entity.getContent());
         return po;
     }
 
@@ -490,6 +588,7 @@ public class WikiRepository implements IWikiRepository {
                 .errorMessage(po.getErrorMessage())
                 .createdAt(po.getCreatedAt())
                 .ingestedAt(po.getIngestedAt())
+                .content(po.getContent())
                 .build();
     }
 }

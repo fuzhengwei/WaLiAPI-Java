@@ -21,6 +21,14 @@
         VALUES (#{id}, #{projectId}, #{sourcePage}, #{targetPage}, #{edgeType}, #{weight}, #{createdAt})
     </insert>
 
+    <insert id="insertBatch" parameterType="java.util.List">
+        INSERT INTO wiki_graph_edges (id, project_id, source_page, target_page, edge_type, weight, created_at)
+        VALUES
+        <foreach collection="edges" item="e" separator=",">
+            (#{e.id}, #{e.projectId}, #{e.sourcePage}, #{e.targetPage}, #{e.edgeType}, #{e.weight}, #{e.createdAt})
+        </foreach>
+    </insert>
+
     <delete id="deleteByProjectId" parameterType="java.lang.String">
         DELETE FROM wiki_graph_edges WHERE project_id = #{projectId}
     </delete>
@@ -29,10 +37,27 @@
         DELETE FROM wiki_graph_edges WHERE project_id = #{projectId} AND source_page = #{sourcePage}
     </delete>
 
+    <delete id="deleteByProjectIdAndEdgeType">
+        DELETE FROM wiki_graph_edges WHERE project_id = #{projectId} AND edge_type = #{edgeType}
+    </delete>
+
     <select id="selectByProjectId" parameterType="java.lang.String" resultMap="WikiGraphEdgeMap">
         SELECT <include refid="allColumns"/>
         FROM wiki_graph_edges
         WHERE project_id = #{projectId}
+    </select>
+
+    <select id="selectByProjectIdAndEdgeType" resultMap="WikiGraphEdgeMap">
+        SELECT <include refid="allColumns"/>
+        FROM wiki_graph_edges
+        WHERE project_id = #{projectId} AND edge_type = #{edgeType}
+    </select>
+
+    <select id="selectNeighbors" resultMap="WikiGraphEdgeMap">
+        SELECT <include refid="allColumns"/>
+        FROM wiki_graph_edges
+        WHERE project_id = #{projectId}
+          AND (source_page = #{pagePath} OR target_page = #{pagePath})
     </select>
 
 </mapper>

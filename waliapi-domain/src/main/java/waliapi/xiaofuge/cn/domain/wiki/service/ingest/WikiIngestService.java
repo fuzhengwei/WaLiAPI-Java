@@ -1,9 +1,11 @@
 package waliapi.xiaofuge.cn.domain.wiki.service.ingest;
 
 import lombok.extern.slf4j.Slf4j;
+import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedder;
 import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiLlmService;
 import waliapi.xiaofuge.cn.domain.wiki.adapter.port.IWikiRepository;
 import waliapi.xiaofuge.cn.domain.wiki.model.entity.*;
+import waliapi.xiaofuge.cn.domain.wiki.service.IWikiGraphService;
 import waliapi.xiaofuge.cn.domain.wiki.service.IWikiIngestService;
 
 import java.time.OffsetDateTime;
@@ -23,6 +25,9 @@ public class WikiIngestService implements IWikiIngestService {
 
     private final IWikiRepository wikiRepository;
     private final IWikiLlmService llmService;
+    private final IWikiGraphService graphService;
+    private final IEmbedder embedder;
+    private final String embeddingModelName;
 
     private static final Pattern FRONTMATTER_PATTERN = Pattern.compile(
             "^---\\s*\\n(.*?)\\n---\\s*\\n", Pattern.DOTALL);
@@ -35,9 +40,17 @@ public class WikiIngestService implements IWikiIngestService {
     /** Rust 端使用 ---PAGE--- 作为页面分隔符 */
     private static final String PAGE_SEPARATOR = "---PAGE---";
 
-    public WikiIngestService(IWikiRepository wikiRepository, IWikiLlmService llmService) {
+    public WikiIngestService(IWikiRepository wikiRepository, IWikiLlmService llmService, IWikiGraphService graphService) {
+        this(wikiRepository, llmService, graphService, null, "text-embedding-3-small");
+    }
+
+    public WikiIngestService(IWikiRepository wikiRepository, IWikiLlmService llmService, IWikiGraphService graphService,
+                             IEmbedder embedder, String embeddingModelName) {
         this.wikiRepository = wikiRepository;
         this.llmService = llmService;
+        this.graphService = graphService;
+        this.embedder = embedder;
+        this.embeddingModelName = embeddingModelName;
     }
 
     @Override
@@ -94,8 +107,15 @@ public class WikiIngestService implements IWikiIngestService {
             wikiRepository.updateProjectCounts(projectId, totalPages, readySources, now);
 
             // Step 7: 重建图谱
-            wikiRepository.deleteGraphEdgesByProjectId(projectId);
-            rebuildGraphEdges(projectId);
+            // 使用图谱服务完整重建所有边类型（wikilink + tag_share + same_type + reference）
+            graphService.rebuildGraph(projectId);
+
+            // Step 8: 预计算页面 embedding（异步，不阻塞摄入流程）
+            try {
+                precomputeEmbeddings(projectId, pages);
+            } catch (Exception e) {
+                log.warn("Wiki 页面 embedding 预计算失败（不影响摄入结果）: projectId={}, error={}", projectId, e.getMessage());
+            }
 
             String resultJson = String.format("{\"pages\":%d}", pages.size());
             wikiRepository.updateTaskStatus(taskId, "completed", 100, 3, 3, resultJson, null);
@@ -165,25 +185,34 @@ public class WikiIngestService implements IWikiIngestService {
 
     private String buildSystemPrompt(WikiProjectEntity project) {
         StringBuilder sb = new StringBuilder();
-        sb.append("You are a wiki generator. Given source content, produce well-structured wiki pages in Markdown.\n");
-        sb.append("Each page MUST start with a YAML frontmatter block:\n");
-        sb.append("```\n---\ntitle: Page Title\npath: folder/page-name\ntags: [tag1, tag2]\n---\n```\n");
-        sb.append("Use [[Page Name]] syntax for internal links.\n");
-        sb.append("Split content into multiple pages if the source covers different topics.\n");
-        sb.append("Separate pages with a line containing only: === PAGE BREAK ===\n");
+        sb.append("你是一个 Wiki 知识库内容生成器。请将给定的源内容转换为结构清晰的 Markdown Wiki 页面。\n\n");
+        sb.append("## 页面格式要求\n");
+        sb.append("每个页面必须以 YAML frontmatter 开头：\n");
+        sb.append("```\n---\ntitle: 页面标题\npath: folder/page-name\ntags: [标签1, 标签2]\n---\n```\n\n");
+        sb.append("## 内容要求\n");
+        sb.append("- 使用 [[页面名称]] 语法创建内部链接\n");
+        sb.append("- 如果源内容涵盖不同主题，请拆分为多个页面\n");
+        sb.append("- 页面标题和路径使用英文或拼音，路径小写，单词用连字符连接\n");
+        sb.append("- 内容使用中文撰写，保持专业性和可读性\n");
+        sb.append("- 代码块使用正确的语言标注\n\n");
+        sb.append("## 页面分隔符\n");
+        sb.append("多个页面之间用独占一行的分隔符分隔：---PAGE---\n");
         if (project.getSchemaText() != null && !project.getSchemaText().isBlank()) {
-            sb.append("\nProject schema:\n").append(project.getSchemaText()).append("\n");
+            sb.append("\n## 项目 Schema\n").append(project.getSchemaText()).append("\n");
         }
         return sb.toString();
     }
 
     private String buildUserPrompt(WikiSourceEntity source, WikiProjectEntity project) {
         StringBuilder sb = new StringBuilder();
-        sb.append("Source filename: ").append(source.getFilename()).append("\n");
-        sb.append("Source type: ").append(source.getSourceType()).append("\n\n");
-        sb.append("Generate wiki pages from this source content.\n\n");
-        // Note: actual source content will be fetched by the caller
-        // Here we just provide the instruction template
+        sb.append("源文件名：").append(source.getFilename()).append("\n");
+        sb.append("来源类型：").append(source.getSourceType()).append("\n\n");
+        sb.append("请根据以下源内容生成 Wiki 页面：\n\n");
+        if (source.getContent() != null && !source.getContent().isBlank()) {
+            sb.append("=== 源内容开始 ===\n");
+            sb.append(source.getContent());
+            sb.append("\n=== 源内容结束 ===\n");
+        }
         return sb.toString();
     }
 
@@ -271,43 +300,8 @@ public class WikiIngestService implements IWikiIngestService {
         return pages;
     }
 
-    /**
-     * 从页面 wikilinks 重建图谱边
-     */
-    private void rebuildGraphEdges(String projectId) {
-        List<WikiPageEntity> pages = wikiRepository.findPagesByProjectId(projectId);
-        Map<String, String> titleToPath = new HashMap<>();
+    // rebuildGraphEdges 已移除，改用 graphService.rebuildGraph 完整重建所有边类型
 
-        // 建立 title → path 映射
-        for (WikiPageEntity page : pages) {
-            if (page.getTitle() != null && page.getPath() != null) {
-                titleToPath.put(page.getTitle().toLowerCase(), page.getPath());
-            }
-        }
-
-        String now = OffsetDateTime.now().toString();
-
-        for (WikiPageEntity page : pages) {
-            if (page.getWikilinks() == null || page.getWikilinks().isEmpty()) continue;
-
-            String[] links = page.getWikilinks().split(",");
-            for (String link : links) {
-                String targetTitle = link.trim().toLowerCase();
-                String targetPath = titleToPath.get(targetTitle);
-
-                WikiGraphEdgeEntity edge = WikiGraphEdgeEntity.builder()
-                        .id(UUID.randomUUID().toString())
-                        .projectId(projectId)
-                        .sourcePage(page.getPath())
-                        .targetPage(targetPath != null ? targetPath : link.trim())
-                        .edgeType("wikilink")
-                        .weight(1.0)
-                        .createdAt(now)
-                        .build();
-                wikiRepository.saveGraphEdge(edge);
-            }
-        }
-    }
 
     private String sanitizePath(String title) {
         if (title == null) return "untitled";
@@ -330,6 +324,75 @@ public class WikiIngestService implements IWikiIngestService {
     private int estimateTokens(String text) {
         if (text == null || text.isEmpty()) return 0;
         return (int) (text.length() / 4.0);
+    }
+
+    /**
+     * 预计算页面 embedding 并持久化到数据库
+     * 这样后续向量搜索无需每次实时调用 embedding API
+     */
+    private void precomputeEmbeddings(String projectId, List<ParsedPage> pages) {
+        if (embedder == null) {
+            log.debug("Embedder 未配置，跳过 embedding 预计算");
+            return;
+        }
+
+        int success = 0, failed = 0;
+        for (ParsedPage page : pages) {
+            try {
+                // 查找数据库中的页面记录（获取 id）
+                WikiPageEntity pageEntity = wikiRepository.findPageByProjectIdAndPath(projectId, page.path);
+                if (pageEntity == null) {
+                    log.warn("预计算 embedding 时未找到页面: path={}", page.path);
+                    continue;
+                }
+
+                // 跳过已计算且未变更的页面
+                if ("done".equals(pageEntity.getEmbeddingStatus())
+                        && pageEntity.getEmbeddingModel() != null
+                        && pageEntity.getEmbeddingModel().equals(embeddingModelName)) {
+                    continue;
+                }
+
+                // 标记为 pending
+                wikiRepository.updateEmbeddingStatus(pageEntity.getId(), "pending", embeddingModelName);
+
+                // 截断内容用于 embedding
+                String contentForEmbedding = page.content;
+                if (contentForEmbedding != null && contentForEmbedding.length() > 2000) {
+                    contentForEmbedding = contentForEmbedding.substring(0, 2000);
+                }
+
+                // 生成 embedding
+                float[] vec = embedder.embed(contentForEmbedding, embeddingModelName);
+
+                // 序列化为 byte[]（小端序，与 IndexService 一致）
+                byte[] embeddingBytes = serializeVector(vec);
+
+                // 持久化
+                wikiRepository.updateEmbedding(pageEntity.getId(), embeddingBytes, "done", embeddingModelName);
+                success++;
+            } catch (Exception e) {
+                log.warn("页面 embedding 预计算失败: path={}, error={}", page.path, e.getMessage());
+                failed++;
+            }
+        }
+
+        if (success + failed > 0) {
+            log.info("Wiki embedding 预计算完成: projectId={}, success={}, failed={}", projectId, success, failed);
+        }
+    }
+
+    /**
+     * 将 float[] 序列化为 byte[]（小端序）
+     * 与 IndexService.serializeVector 保持一致
+     */
+    private byte[] serializeVector(float[] vec) {
+        if (vec == null || vec.length == 0) return new byte[0];
+        java.nio.ByteBuffer bb = java.nio.ByteBuffer.allocate(vec.length * 4).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+        for (float v : vec) {
+            bb.putFloat(v);
+        }
+        return bb.array();
     }
 
     /**

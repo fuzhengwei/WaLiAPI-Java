@@ -44,7 +44,7 @@ function pgKb(){
           ${state.currentKbId&&state.currentKbTab==='docs'?`<button class="btn btn-primary btn-sm" onclick="showDocModal()">${I.upload}上传文档</button>`:''}
           ${state.currentKbId&&state.currentKbTab==='tags'?`<button class="btn btn-secondary btn-sm" onclick="refreshKbTags()">${I.refresh}刷新</button>`:''}
         </div>
-        <div class="kb-panel-body">
+        <div class="kb-panel-body" id="kb-main-content">
           ${state.currentKbId?renderKbContent():emptyState('选择知识库','从左侧选择或创建新知识库')}
         </div>
         ${state.currentKbId&&state.currentKbTab==='chat'?`<div class="kb-chat-footer">
@@ -55,14 +55,16 @@ function pgKb(){
                 ${kbModelOptions()}
               </select>
             </div>
-            <span class="chat-toolbar-hint">RAG 检索后用此模型生成回答</span>
+            <div class="chat-toolbar-right">
+              <button class="btn btn-secondary btn-sm" id="kbDeepResearchBtn" onclick="kbDeepResearch()" title="多轮深度检索研究">🔬 深度研究</button>
+            </div>
           </div>
           <div class="chat-input-wrap">
             <textarea class="kb-chat-input" id="kbAskInput" placeholder="输入问题，RAG 检索回答..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();kbAsk()}" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'"></textarea>
             <button class="chat-send-btn" onclick="kbAsk()">${I.send}</button>
           </div>
           <div class="chat-input-meta">
-            <span class="chat-input-hint"><kbd>Enter</kbd> 发送 · <kbd>Shift+Enter</kbd> 换行</span>
+            <span class="chat-input-hint"><kbd>Enter</kbd> 发送 · <kbd>Shift+Enter</kbd> 换行 · 点击「深度研究」进行多轮检索</span>
           </div>
         </div>`:''}
         ${state.currentKbId&&state.currentKbTab==='search'?`<div class="kb-panel-footer">
@@ -118,7 +120,8 @@ function renderKbContent(){
           <button class="btn btn-primary btn-sm" style="margin-top:12px" onclick="retryKbAsk(${JSON.stringify(c.retryQ||'').replace(/"/g,'&quot;')},'${esc(c.retryModel||'')}')">${I.refresh} 重试</button>
         </div></div>`;
       }
-      let html=`<div class="chat-msg asst"><div class="chat-avatar">AI</div><div class="chat-bubble">${esc(c.content||c.answer||'')}</div></div>`;
+      let msgText=c.content||c.answer||'';
+      let html=`<div class="chat-msg asst"><div class="chat-avatar">AI</div><div class="chat-bubble md-content">${c.isDeepResearch?'<span class="badge badge-blue" style="margin-bottom:6px;display:inline-block">🔬 深度研究</span><br>':''}${renderMd(msgText)}<div class="chat-msg-actions"><button class="btn btn-ghost btn-sm" onclick="copyText(${JSON.stringify(msgText).replace(/</g,'\u003c').replace(/>/g,'\u003e')})" title="复制回答">📋 复制</button></div></div></div>`;
       if(c.sources&&c.sources.length){
         html+=`<div class="chat-sources">
           <div class="chat-sources-title">📚 引用来源 (${c.sources.length})</div>
@@ -133,7 +136,9 @@ function renderKbContent(){
     if(!state.data.kbSearchResults)return emptyState('搜索知识库','支持向量检索、关键词检索、混合检索三种模式');
     const results=state.data.kbSearchResults||[];
     if(!results.length)return emptyState('无搜索结果','尝试更换关键词或调整搜索模式');
-    return results.map((r,i)=>`<div class="kb-search-result">
+    const hlQuery=(state.data._lastKbSearchQuery||'').trim();
+    return results.map((r,i)=>{const snippet=(r.content||r.snippet||'').substring(0,300);const fullLen=(r.content||'').length;
+      return`<div class="kb-search-result">
       <div class="kb-search-result-header">
         <div style="display:flex;gap:6px;align-items:center">
           <span class="badge badge-blue">#${i+1}</span>
@@ -141,8 +146,8 @@ function renderKbContent(){
         </div>
         <span class="badge badge-slate">相似度 ${(r.score||0).toFixed(2)}</span>
       </div>
-      <div class="kb-search-result-content">${esc((r.content||r.snippet||'').substring(0,300))}${(r.content||'').length>300?'...':''}</div>
-    </div>`).join('');
+      <div class="kb-search-result-content">${highlightText(esc(snippet),hlQuery)}${fullLen>300?'...':''}</div>
+    </div>`}).join('');
   }
   if(state.currentKbTab==='index'){
     const idx=state.data.kbIndexStatus;
@@ -189,7 +194,8 @@ function renderKbContent(){
     </div>`).join('');
   }
   if(state.currentKbTab==='tags'){
-    const tags=state.data.kbTags||[];
+    const tags=state.data.kbTags;
+    if(tags===null)return '<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:24px"><span class="loading"></span> 加载标签中...</div>';
     if(!tags.length)return emptyState('暂无标签','上传文档后自动提取关键词标签');
     const maxCount=Math.max(...tags.map(t=>t.count),1);
     return`<div style="padding:24px">
@@ -211,9 +217,9 @@ function renderKbContent(){
 function switchKbTab(tab){
   state.currentKbTab=tab;
   if(state.currentKbId){
-    if(tab==='index')loadKbIndex(state.currentKbId);
-    if(tab==='sources')loadKbSources(state.currentKbId);
-    if(tab==='tags')loadKbTags(state.currentKbId);
+    if(tab==='index'&&!state.data.kbIndexStatus)loadKbIndex(state.currentKbId);
+    if(tab==='sources'&&!state.data.kbSources)loadKbSources(state.currentKbId);
+    if(tab==='tags'&&!state.data.kbTags)loadKbTags(state.currentKbId);
   }
   updatePage('knowledge');
 }
@@ -371,13 +377,12 @@ function parseKbError(r){
 }
 async function retryKbAsk(q,model){
   if(!q)return;
-  // 找到最后一条错误消息并替换为 typing
   const convs=state.data.kbConv||[];
   for(let i=convs.length-1;i>=0;i--){
     if(convs[i].content==='__error__'){convs[i].content='__typing__';break}
   }
   state.data.kbConv=[...convs];
-  updateKbChatMessages();scrollChatToBottom();
+  updateKbContent();scrollChatToBottom();
   const reqBody={question:q,topK:3};
   if(model)reqBody.model=model;
   const r=await api('/kb/'+state.currentKbId+'/ask',{method:'POST',body:JSON.stringify(reqBody)});
@@ -387,7 +392,7 @@ async function retryKbAsk(q,model){
   } else {
     state.data.kbConv=[...arr,{role:'assistant',content:'__error__',error:parseKbError(r),retryQ:q,retryModel:model}];
   }
-  updateKbChatMessages();scrollChatToBottom();
+  updateKbContent();scrollChatToBottom();
 }
 
 async function kbAsk(){
@@ -396,9 +401,9 @@ async function kbAsk(){
   inputEl.value='';
   inputEl.style.height='auto';
   state.data.kbConv=[...state.data.kbConv,{role:'user',content:q}];
-  // 显示打字指示器
   state.data.kbConv=[...state.data.kbConv,{role:'assistant',content:'__typing__'}];
-  updateKbChatMessages();
+  // 先全量渲染 panel-body 以创建 .kb-chat-messages 容器（首次对话时需要）
+  updateKbContent();
   scrollChatToBottom();
   inputEl.focus();
   
@@ -406,14 +411,13 @@ async function kbAsk(){
   const reqBody={question:q,topK:3};
   if(askModel)reqBody.model=askModel;
   const r=await api('/kb/'+state.currentKbId+'/ask',{method:'POST',body:JSON.stringify(reqBody)});
-  // 移除打字指示器
   state.data.kbConv=state.data.kbConv.filter(c=>c.content!=='__typing__');
   if(r.code==='0000'){
     state.data.kbConv=[...state.data.kbConv,{role:'assistant',content:r.data?.answer||'无回答',sources:r.data?.sources||[],tokensUsed:r.data?.tokensUsed||0}];
   } else {
     state.data.kbConv=[...state.data.kbConv,{role:'assistant',content:'__error__',error:parseKbError(r),retryQ:q,retryModel:askModel}];
   }
-  updateKbChatMessages();
+  updateKbContent();
   scrollChatToBottom();
 }
 
@@ -437,7 +441,13 @@ async function kbSearch(){
   const modeEl=document.getElementById('kbSearchMode');
   const mode=modeEl?modeEl.value:'hybrid';
   document.getElementById('kbSearchInput').value='';
-  state.data.kbSearchResults=null;updateKbContent();
+  // 记录查询词用于高亮
+  state.data._lastKbSearchQuery=q;
+  // 显示搜索中状态
+  state.data.kbSearchResults=null;
+  updateKbContent();
+  const el=document.querySelector('.kb-panel-body');
+  if(el)el.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:24px"><span class="loading"></span> 搜索中...</div>';
   const r=await api('/kb/'+state.currentKbId+'/search',{method:'POST',body:JSON.stringify({query:q,searchMode:mode,topK:5})});
   if(r.code==='0000'){state.data.kbSearchResults=r.data||[];if(!state.data.kbSearchResults.length)toast('无搜索结果','info')}
   else{toast(r.info||'搜索失败','error')}
@@ -549,4 +559,55 @@ async function delSource(sourceId){
   const r=await api('/kb/'+state.currentKbId+'/sources/'+sourceId,{method:'DELETE'});
   if(r.code==='0000'){toast('来源已删除');await loadKbSources(state.currentKbId)}
   else toast(r.info||'删除失败','error');
+}
+
+// 深度研究：多轮迭代检索
+async function kbDeepResearch(){
+  const inputEl=document.getElementById('kbAskInput');
+  const q=inputEl?inputEl.value.trim():'';
+  if(!q){toast('请先输入问题再点击深度研究','error');return}
+  if(!state.currentKbId)return;
+  inputEl.value='';
+  inputEl.style.height='auto';
+
+  const askModel=state.kbAskModel||'';
+  const reqBody={question:q,topK:5};
+  if(askModel)reqBody.model=askModel;
+
+  // 添加用户消息 + 研究中指示
+  state.data.kbConv=[...state.data.kbConv,
+    {role:'user',content:q},
+    {role:'assistant',content:'__typing__',researchMode:true}
+  ];
+  updateKbContent();scrollChatToBottom();
+  inputEl.focus();
+
+  const btn=document.getElementById('kbDeepResearchBtn');
+  if(btn){btn.disabled=true;btn.innerHTML='<span class="loading"></span> 研究中...';}
+
+  try{
+    const r=await api('/kb/'+state.currentKbId+'/deep-research',{method:'POST',body:JSON.stringify(reqBody)});
+    state.data.kbConv=state.data.kbConv.filter(c=>!(c.content==='__typing__'&&c.researchMode));
+    if(r.code==='0000'){
+      const d=r.data||{};
+      state.data.kbConv=[...state.data.kbConv,{
+        role:'assistant',
+        content:d.answer||'深度研究未返回结果',
+        sources:d.sources||[],
+        tokensUsed:d.tokensUsed||0,
+        isDeepResearch:true
+      }];
+      toast('深度研究完成','success');
+    } else {
+      state.data.kbConv=[...state.data.kbConv,{role:'assistant',content:'__error__',error:parseKbError(r),retryQ:q,retryModel:askModel}];
+      toast('深度研究失败','error');
+    }
+  }catch(e){
+    state.data.kbConv=state.data.kbConv.filter(c=>!(c.content==='__typing__'&&c.researchMode));
+    state.data.kbConv=[...state.data.kbConv,{role:'assistant',content:'__error__',error:'网络错误：'+e.message,retryQ:q,retryModel:askModel}];
+    toast('深度研究失败','error');
+  }finally{
+    if(btn){btn.disabled=false;btn.innerHTML='🔬 深度研究';}
+    updateKbContent();scrollChatToBottom();
+  }
 }

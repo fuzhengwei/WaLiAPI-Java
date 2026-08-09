@@ -19,4 +19,5 @@ public class WikiSourceEntity {
     private String errorMessage;
     private String createdAt;
     private String ingestedAt;
+    private String content;
 }

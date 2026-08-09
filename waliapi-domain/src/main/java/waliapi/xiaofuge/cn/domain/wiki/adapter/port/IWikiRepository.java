@@ -111,6 +111,15 @@ public interface IWikiRepository {
 
     List<WikiPageEntity> findActivePagesByProjectId(String projectId);
 
+    /** FULLTEXT 搜索（BM25 排序） */
+    List<WikiPageEntity> ftsSearchPages(String projectId, String query, int limit);
+
+    /** 同步页面到 FTS 表 */
+    void syncFtsPage(String pageId, String projectId, String title, String path, String content, String tags);
+
+    /** 删除项目的 FTS 记录 */
+    void deleteFtsByProjectId(String projectId);
+
     // ==================== Project Counts Update ====================
 
     void updateProjectCounts(String projectId, int pageCount, int sourceCount, String lastIngestAt);
@@ -118,4 +127,29 @@ public interface IWikiRepository {
     // ==================== Find page path by title ====================
 
     String findPagePathByTitle(String projectId, String title);
+
+    // ==================== Embedding ====================
+
+    /** 更新页面 embedding 状态 */
+    void updateEmbeddingStatus(String pageId, String status, String model);
+
+    /** 更新页面 embedding 向量 */
+    void updateEmbedding(String pageId, byte[] embedding, String status, String model);
+
+    /** 查询待 embedding 的页面 */
+    List<WikiPageEntity> findPendingEmbeddingPages(String projectId, int limit);
+
+    // ==================== Graph Edges (extended) ====================
+
+    /** 按边类型查询边 */
+    List<WikiGraphEdgeEntity> findGraphEdgesByProjectIdAndEdgeType(String projectId, String edgeType);
+
+    /** 查询页面的 1-hop 邻居边 */
+    List<WikiGraphEdgeEntity> findNeighborEdges(String projectId, String pagePath);
+
+    /** 删除指定项目指定边类型的所有边 */
+    void deleteGraphEdgesByProjectIdAndEdgeType(String projectId, String edgeType);
+
+    /** 批量保存图谱边 */
+    void saveGraphEdgeBatch(List<WikiGraphEdgeEntity> edges);
 }

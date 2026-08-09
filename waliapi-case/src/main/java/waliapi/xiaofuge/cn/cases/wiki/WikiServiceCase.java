@@ -167,6 +167,7 @@ public class WikiServiceCase implements IWikiServiceCase {
                 .filename(dto.getFilename())
                 .filePath(dto.getFilePath())
                 .sourceUrl(dto.getSourceUrl())
+                .content(dto.getContent())
                 .status("pending")
                 .pageCount(0)
                 .createdAt(now)
@@ -239,8 +240,21 @@ public class WikiServiceCase implements IWikiServiceCase {
 
     @Override
     public List<WikiSearchResultDTO> search(String projectId, String query, Integer limit) {
+        return search(projectId, query, limit, "keyword");
+    }
+
+    @Override
+    public List<WikiSearchResultDTO> search(String projectId, String query, Integer limit, String mode) {
         int actualLimit = limit != null ? limit : 10;
-        return searchService.search(projectId, query, actualLimit).stream()
+        List<WikiSearchResultEntity> results;
+
+        if (searchService instanceof waliapi.xiaofuge.cn.domain.wiki.service.search.WikiSearchService wss) {
+            results = wss.search(projectId, query, actualLimit, mode);
+        } else {
+            results = searchService.search(projectId, query, actualLimit);
+        }
+
+        return results.stream()
                 .map(r -> WikiSearchResultDTO.builder()
                         .pageId(r.getPageId())
                         .path(r.getPath())
@@ -248,6 +262,7 @@ public class WikiServiceCase implements IWikiServiceCase {
                         .score(r.getScore())
                         .snippet(r.getSnippet())
                         .pageType(r.getPageType())
+                        .searchMode(r.getSearchMode())
                         .build())
                 .collect(Collectors.toList());
     }
@@ -257,8 +272,16 @@ public class WikiServiceCase implements IWikiServiceCase {
     @Override
     public WikiAskResponseDTO ask(String projectId, WikiAskRequestDTO request) {
         int topK = request.getTopK() != null ? request.getTopK() : 5;
-        WikiRagAnswerEntity answer = ragService.ask(
-                projectId, request.getQuestion(), topK, request.getModel(), request.getHistory());
+        String searchMode = request.getSearchMode() != null ? request.getSearchMode() : "hybrid";
+
+        WikiRagAnswerEntity answer;
+        if (ragService instanceof waliapi.xiaofuge.cn.domain.wiki.service.rag.WikiRagService wrs) {
+            answer = wrs.ask(projectId, request.getQuestion(), topK, request.getModel(),
+                    request.getHistory(), searchMode);
+        } else {
+            answer = ragService.ask(projectId, request.getQuestion(), topK, request.getModel(),
+                    request.getHistory());
+        }
 
         List<Map<String, Object>> sources = answer.getSources() != null
                 ? answer.getSources().stream()
@@ -285,6 +308,54 @@ public class WikiServiceCase implements IWikiServiceCase {
     @Override
     public WikiGraphDataDTO getGraph(String projectId) {
         WikiGraphDataEntity graph = graphService.buildGraph(projectId);
+        return convertGraphData(graph);
+    }
+
+    @Override
+    public WikiGraphDataDTO getGraph(String projectId, String edgeType) {
+        WikiGraphDataEntity graph;
+        if (graphService instanceof waliapi.xiaofuge.cn.domain.wiki.service.graph.WikiGraphService wgs && edgeType != null) {
+            graph = wgs.buildGraph(projectId, edgeType);
+        } else {
+            graph = graphService.buildGraph(projectId);
+        }
+        return convertGraphData(graph);
+    }
+
+    @Override
+    public WikiGraphDataDTO getSubGraph(String projectId, String centerPath, int depth) {
+        WikiGraphDataEntity graph;
+        if (graphService instanceof waliapi.xiaofuge.cn.domain.wiki.service.graph.WikiGraphService wgs) {
+            graph = wgs.buildSubGraph(projectId, centerPath, depth);
+        } else {
+            graph = graphService.buildGraph(projectId);
+        }
+        return convertGraphData(graph);
+    }
+
+    @Override
+    public Map<String, Object> getGraphStats(String projectId) {
+        if (graphService instanceof waliapi.xiaofuge.cn.domain.wiki.service.graph.WikiGraphService wgs) {
+            return wgs.getGraphStats(projectId);
+        }
+        return Map.of();
+    }
+
+    @Override
+    public Map<String, Object> rebuildGraph(String projectId) {
+        graphService.rebuildGraph(projectId);
+        return Map.of("status", "ok", "message", "图谱重建完成");
+    }
+
+    @Override
+    public Map<String, Object> getGraphInsights(String projectId) {
+        if (graphService instanceof waliapi.xiaofuge.cn.domain.wiki.service.graph.WikiGraphService wgs) {
+            return wgs.getGraphInsights(projectId);
+        }
+        return Map.of();
+    }
+
+    private WikiGraphDataDTO convertGraphData(WikiGraphDataEntity graph) {
         return WikiGraphDataDTO.builder()
                 .nodes(graph.getNodes() != null ? graph.getNodes().stream()
                         .map(n -> WikiGraphDataDTO.GraphNode.builder()
@@ -293,6 +364,7 @@ public class WikiServiceCase implements IWikiServiceCase {
                                 .path(n.getPath())
                                 .nodeType(n.getNodeType())
                                 .linkCount(n.getLinkCount())
+                                .community(n.getCommunity())
                                 .build())
                         .collect(Collectors.toList()) : List.of())
                 .edges(graph.getEdges() != null ? graph.getEdges().stream()
@@ -436,8 +508,8 @@ public class WikiServiceCase implements IWikiServiceCase {
 
     private List<String> extractWikilinks(String content) {
         List<String> links = new ArrayList<>();
-        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\\\[\\\\[([^\\]]+?)\\\\]\\\\]").matcher(content);
-        while (m.find()) links.add(m.group(1));
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\[\\[([^\\]]+?)(?:\\|[^\\]]+?)?\\]\\]").matcher(content);
+        while (m.find()) links.add(m.group(1).trim());
         return links;
     }
 }

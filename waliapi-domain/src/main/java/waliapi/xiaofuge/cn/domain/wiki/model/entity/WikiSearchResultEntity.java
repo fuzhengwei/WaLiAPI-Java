@@ -12,4 +12,6 @@ public class WikiSearchResultEntity {
     private Double score;
     private String snippet;
     private String pageType;
+    /** 搜索模式: keyword | vector | hybrid */
+    private String searchMode;
 }

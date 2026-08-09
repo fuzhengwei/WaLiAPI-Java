@@ -32,6 +32,90 @@ function statusBadge(on){return on?'<span class="badge badge-green">启用</span
 function codeBadge(code){return code===200?'<span class="badge badge-green">'+esc(code)+'</span>':'<span class="badge badge-red">'+esc(code)+'</span>'}
 function truncate(s,n){s=s||'';return s.length>n?s.substring(0,n)+'...':s}
 
+// Markdown 渲染（增强版：支持表格/引用/有序列表/嵌套/图片/分隔线/高亮）
+function renderMd(text){
+  if(!text)return'';
+  let html=esc(text);
+
+  // 1. 代码块 ```lang\ncode\n```
+  html=html.replace(/```(\w*)\n?([\s\S]*?)```/g,(m,lang,code)=>{
+    return '\u0000CODEBLOCK'+(lang||'')+'\u0000'+code.replace(/\n$/,'')+'\u0000END\u0000';
+  });
+
+  // 2. 行内代码 `code`
+  html=html.replace(/`([^`]+)`/g,'<code class="md-code-inline">$1</code>');
+
+  // 3. 标题
+  html=html.replace(/^#### (.+)$/gm,'<h4 class="md-h4">$1</h4>');
+  html=html.replace(/^### (.+)$/gm,'<h3 class="md-h3">$1</h3>');
+  html=html.replace(/^## (.+)$/gm,'<h2 class="md-h2">$1</h2>');
+  html=html.replace(/^# (.+)$/gm,'<h2 class="md-h2">$1</h2>');
+
+  // 4. 水平线
+  html=html.replace(/^---+$/gm,'<hr class="md-hr">');
+
+  // 5. 图片 ![alt](url)
+  html=html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g,'<img src="$2" alt="$1" class="md-img" loading="lazy">');
+
+  // 6. 链接 [text](url)
+  html=html.replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener" class="md-link">$1</a>');
+
+  // 7. 粗体 **text** / 斜体 *text* / 删除线 ~~text~~ / 高亮 ==text==
+  html=html.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  html=html.replace(/~~([^~]+)~~/g,'<del>$1</del>');
+  html=html.replace(/==([^=]+)==/g,'<mark>$1</mark>');
+  html=html.replace(/\*([^*]+)\*/g,'<em>$1</em>');
+
+  // 8. 表格 | a | b |\n|---|---|\n| 1 | 2 |
+  html=html.replace(/((?:^\|.+\|\n?)+)/gm,(m)=>{
+    const lines=m.trim().split('\n').filter(l=>l.trim());
+    if(lines.length<2)return m;
+    // 检查第二行是否是分隔行
+    if(!/^\|[-:\s|]+$/.test(lines[1]))return m;
+    const parseRow=(l)=>l.replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+    const headers=parseRow(lines[0]);
+    let table='<table class="md-table"><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>';
+    for(let i=2;i<lines.length;i++){const cells=parseRow(lines[i]);table+='<tr>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>'}
+    table+='</tbody></table>';
+    return table;
+  });
+
+  // 9. 引用块 > text
+  html=html.replace(/^&gt; (.+)$/gm,'<blockquote class="md-quote">$1</blockquote>');
+  html=html.replace(/(<\/blockquote>\n)(?=&gt; )/g,'$1');
+  html=html.replace(/(?:<blockquote[^>]*>.*?<\/blockquote>\n?)+/gs,(m)=>{
+    const content=m.replace(/<\/?blockquote[^>]*>/g,'').replace(/\n/g,'<br>');
+    return '<blockquote class="md-quote">'+content+'</blockquote>';
+  });
+
+  // 10. 有序列表 1. item
+  html=html.replace(/^(\d+)\. (.+)$/gm,'<li class="md-oli" data-num="$1">$2</li>');
+  html=html.replace(/((?:<li class="md-oli"[^>]*>.*?<\/li>\n?)+)/g,(m)=>{
+    return '<ol class="md-ol">'+m.replace(/\n/g,'')+'</ol>';
+  });
+
+  // 11. 无序列表 - item / * item
+  html=html.replace(/^- (.+)$/gm,'<li class="md-li">$1</li>');
+  html=html.replace(/((?:<li class="md-li">.*?<\/li>\n?)+)/g,(m)=>{
+    return '<ul class="md-ul">'+m.replace(/\n/g,'')+'</ul>';
+  });
+
+  // 12. 段落换行
+  html=html.replace(/\n\n/g,'</p><p class="md-p">');
+  html=html.replace(/\n/g,'<br>');
+
+  // 13. 修复块级元素内的换行
+  html=html.replace(/<br>(?=<\w+>)/g,'');
+  html=html.replace(/(<\/(?:pre|h[2-4]|ul|ol|li|table|blockquote|hr|img)>)/g,'$1');
+
+  // 14. 还原代码块
+  html=html.replace(/\u0000CODEBLOCK(\w*)\u0000([\s\S]*?)\u0000END\u0000/g,(m,lang,code)=>{
+    return '<pre class="md-code-block'+(lang?' lang-'+lang:'')+'"><code>'+code+'</code></pre>';
+  });
+
+  return '<div class="md-content"><p class="md-p">'+html+'</p></div>';
+}
+
 // Toast 通知
 function toast(msg,type='success'){
   const c=document.getElementById('toastContainer');
@@ -61,3 +145,22 @@ function confirmDel(type,name,callback){
   window._delCallback=callback;
 }
 function confirmDelOk(){closeModal();if(window._delCallback){window._delCallback();window._delCallback=null}}
+
+// 复制文本到剪贴板
+function copyText(text){
+  navigator.clipboard.writeText(text).then(()=>toast("已复制","success")).catch(()=>{const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);toast("已复制","success")});
+}
+
+// 搜索结果关键词高亮
+function highlightText(escapedHtml,query){
+  if(!query||!query.trim())return escapedHtml;
+  const words=query.trim().split(/\s+/).filter(w=>w.length>=2);
+  if(!words.length)return escapedHtml;
+  let result=escapedHtml;
+  for(const w of words){
+    // 转义正则特殊字符
+    const safe=w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    result=result.replace(new RegExp("("+safe+")","gi"),"<mark>$1</mark>");
+  }
+  return result;
+}

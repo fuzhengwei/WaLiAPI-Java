@@ -19,6 +19,23 @@ public interface IWikiGraphService {
     WikiGraphDataEntity buildGraph(String projectId);
 
     /**
+     * 构建项目 wiki 图谱（可按边类型筛选）
+     *
+     * @param projectId     项目ID
+     * @param edgeTypeFilter 边类型筛选（null = 全部）
+     * @return 图谱数据（节点 + 边）
+     */
+    WikiGraphDataEntity buildGraph(String projectId, String edgeTypeFilter);
+
+    /**
+     * 获取图谱洞察信息（惊喜连接、知识空白）
+     *
+     * @param projectId 项目ID
+     * @return 洞察信息 Map
+     */
+    java.util.Map<String, Object> getGraphInsights(String projectId);
+
+    /**
      * 从页面 wikilinks 重建图谱边
      *
      * @param projectId 项目ID

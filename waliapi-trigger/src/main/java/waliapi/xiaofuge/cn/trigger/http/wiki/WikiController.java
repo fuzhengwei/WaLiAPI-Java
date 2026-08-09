@@ -2,9 +2,12 @@ package waliapi.xiaofuge.cn.trigger.http.wiki;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import waliapi.xiaofuge.cn.api.dto.*;
 import waliapi.xiaofuge.cn.cases.wiki.IWikiServiceCase;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 
@@ -109,6 +112,29 @@ public class WikiController {
         return wikiService.rescanSources(projectId);
     }
 
+    // ==================== 文件上传 ====================
+
+    @PostMapping("/projects/{projectId}/upload")
+    public Map<String, Object> uploadFile(@PathVariable String projectId,
+                                          @RequestParam("file") MultipartFile file) {
+        if (file.isEmpty()) {
+            throw new RuntimeException("文件为空");
+        }
+        String filename = file.getOriginalFilename();
+        String content;
+        try {
+            content = new String(file.getBytes(), StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new RuntimeException("读取文件失败: " + e.getMessage());
+        }
+        AddWikiSourceDTO dto = new AddWikiSourceDTO();
+        dto.setSourceType("file");
+        dto.setFilename(filename);
+        dto.setContent(content);
+        Map<String, Object> result = wikiService.addSource(projectId, dto);
+        return result;
+    }
+
     // ==================== Ingest 任务 ====================
 
     @GetMapping("/projects/{projectId}/tasks")
@@ -131,8 +157,9 @@ public class WikiController {
     @GetMapping("/projects/{projectId}/search")
     public List<WikiSearchResultDTO> search(@PathVariable String projectId,
                                              @RequestParam String q,
-                                             @RequestParam(required = false, defaultValue = "10") Integer limit) {
-        return wikiService.search(projectId, q, limit);
+                                             @RequestParam(required = false, defaultValue = "10") Integer limit,
+                                             @RequestParam(required = false, defaultValue = "keyword") String mode) {
+        return wikiService.search(projectId, q, limit, mode);
     }
 
     // ==================== 问答 ====================
@@ -145,8 +172,31 @@ public class WikiController {
     // ==================== 图谱 ====================
 
     @GetMapping("/projects/{projectId}/graph")
-    public WikiGraphDataDTO getGraph(@PathVariable String projectId) {
-        return wikiService.getGraph(projectId);
+    public WikiGraphDataDTO getGraph(@PathVariable String projectId,
+                                      @RequestParam(required = false) String edgeType) {
+        return wikiService.getGraph(projectId, edgeType);
+    }
+
+    @GetMapping("/projects/{projectId}/graph/subgraph")
+    public WikiGraphDataDTO getSubGraph(@PathVariable String projectId,
+                                         @RequestParam String center,
+                                         @RequestParam(required = false, defaultValue = "1") int depth) {
+        return wikiService.getSubGraph(projectId, center, depth);
+    }
+
+    @GetMapping("/projects/{projectId}/graph/stats")
+    public Map<String, Object> getGraphStats(@PathVariable String projectId) {
+        return wikiService.getGraphStats(projectId);
+    }
+
+    @PostMapping("/projects/{projectId}/graph/rebuild")
+    public Map<String, Object> rebuildGraph(@PathVariable String projectId) {
+        return wikiService.rebuildGraph(projectId);
+    }
+
+    @GetMapping("/projects/{projectId}/graph/insights")
+    public Map<String, Object> getGraphInsights(@PathVariable String projectId) {
+        return wikiService.getGraphInsights(projectId);
     }
 
     // ==================== 标签 ====================

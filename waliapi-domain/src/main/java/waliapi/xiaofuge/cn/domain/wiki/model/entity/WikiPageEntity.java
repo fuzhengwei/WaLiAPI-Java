@@ -20,4 +20,7 @@ public class WikiPageEntity {
     private String content;
     private String createdAt;
     private String updatedAt;
+    private String embeddingStatus;
+    private String embeddingModel;
+    private byte[] embedding;
 }
