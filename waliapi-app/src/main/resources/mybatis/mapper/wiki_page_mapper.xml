@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="waliapi.xiaofuge.cn.infrastructure.dao.IWikiPageDao">
+
+    <resultMap id="WikiPageMap" type="waliapi.xiaofuge.cn.infrastructure.dao.po.WikiPagePO">
+        <id column="id" property="id"/>
+        <result column="project_id" property="projectId"/>
+        <result column="path" property="path"/>
+        <result column="title" property="title"/>
+        <result column="page_type" property="pageType"/>
+        <result column="content_hash" property="contentHash"/>
+        <result column="token_count" property="tokenCount"/>
+        <result column="wikilinks" property="wikilinks"/>
+        <result column="frontmatter" property="frontmatter"/>
+        <result column="tags" property="tags"/>
+        <result column="status" property="status"/>
+        <result column="content" property="content"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+        <result column="embedding_status" property="embeddingStatus"/>
+        <result column="embedding_model" property="embeddingModel"/>
+        <result column="embedding" property="embedding"/>
+    </resultMap>
+
+    <sql id="allColumns">
+        id, project_id, path, title, page_type, content_hash, token_count, wikilinks,
+        frontmatter, tags, status, content, created_at, updated_at,
+        embedding_status, embedding_model, embedding
+    </sql>
+
+    <insert id="insert" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.WikiPagePO">
+        INSERT INTO wiki_pages (id, project_id, path, title, page_type, content_hash, token_count, wikilinks,
+                               frontmatter, tags, status, content, created_at, updated_at,
+                               embedding_status, embedding_model)
+        VALUES (#{id}, #{projectId}, #{path}, #{title}, #{pageType}, #{contentHash}, #{tokenCount}, #{wikilinks},
+                #{frontmatter}, #{tags}, #{status}, #{content}, #{createdAt}, #{updatedAt},
+                #{embeddingStatus}, #{embeddingModel})
+    </insert>
+
+    <select id="selectByProjectIdAndPath" resultMap="WikiPageMap">
+        SELECT <include refid="allColumns"/>
+        FROM wiki_pages
+        WHERE project_id = #{projectId} AND path = #{path}
+    </select>
+
+    <select id="selectByProjectId" parameterType="java.lang.String" resultMap="WikiPageMap">
+        SELECT <include refid="allColumns"/>
+        FROM wiki_pages
+        WHERE project_id = #{projectId}
+        ORDER BY title ASC
+    </select>
+
+    <insert id="upsertPage" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.WikiPagePO">
+        INSERT INTO wiki_pages (id, project_id, path, title, page_type, content_hash, token_count, wikilinks,
+                               frontmatter, tags, status, content, created_at, updated_at,
+                               embedding_status, embedding_model)
+        VALUES (#{id}, #{projectId}, #{path}, #{title}, #{pageType}, #{contentHash}, #{tokenCount}, #{wikilinks},
+                #{frontmatter}, #{tags}, #{status}, #{content}, #{createdAt}, #{updatedAt},
+                COALESCE(#{embeddingStatus}, 'none'), #{embeddingModel})
+        ON DUPLICATE KEY UPDATE
+            title         = VALUES(title),
+            page_type     = VALUES(page_type),
+            content_hash  = VALUES(content_hash),
+            token_count   = VALUES(token_count),
+            wikilinks     = VALUES(wikilinks),
+            frontmatter   = VALUES(frontmatter),
+            tags          = VALUES(tags),
+            status        = VALUES(status),
+            content       = VALUES(content),
+            updated_at    = VALUES(updated_at)
+    </insert>
+
+    <delete id="deleteByProjectIdAndPath">
+        DELETE FROM wiki_pages WHERE project_id = #{projectId} AND path = #{path}
+    </delete>
+
+    <select id="searchByTitleOrPath" resultMap="WikiPageMap">
+        SELECT <include refid="allColumns"/>
+        FROM wiki_pages
+        WHERE project_id = #{projectId}
+          AND (title LIKE #{pattern} OR path LIKE #{pattern} OR content LIKE #{pattern})
+        LIMIT #{limit}
+    </select>
+
+    <select id="selectActiveByProjectId" parameterType="java.lang.String" resultMap="WikiPageMap">
+        SELECT <include refid="allColumns"/>
+        FROM wiki_pages
+        WHERE project_id = #{projectId} AND status = 'active'
+        ORDER BY title ASC
+    </select>
+
+    <select id="countByProjectId" parameterType="java.lang.String" resultType="int">
+        SELECT COUNT(*) FROM wiki_pages WHERE project_id = #{projectId}
+    </select>
+
+    <select id="countPageTypesByProjectId" parameterType="java.lang.String" resultType="java.util.Map">
+        SELECT page_type AS pageType, COUNT(*) AS cnt
+        FROM wiki_pages
+        WHERE project_id = #{projectId}
+        GROUP BY page_type
+    </select>
+
+    <select id="selectPathByTitle" resultType="java.lang.String">
+        SELECT path FROM wiki_pages
+        WHERE project_id = #{projectId} AND LOWER(title) = LOWER(#{title})
+        LIMIT 1
+    </select>
+
+    <select id="selectTagsByProjectId" parameterType="java.lang.String" resultType="java.lang.String">
+        SELECT tags FROM wiki_pages
+        WHERE project_id = #{projectId} AND tags IS NOT NULL AND tags != ''
+    </select>
+
+    <!-- ==================== FTS Full-text Search ==================== -->
+
+    <select id="ftsSearch" resultMap="WikiPageMap">
+        SELECT p.id, p.project_id, p.path, p.title, p.page_type, p.content_hash, p.token_count,
+               p.wikilinks, p.frontmatter, p.tags, p.status, p.content, p.created_at, p.updated_at,
+               p.embedding_status, p.embedding_model
+        FROM wiki_pages_fts f
+        JOIN wiki_pages p ON f.page_id = p.id
+        WHERE f.project_id = #{projectId}
+          AND MATCH(f.title, f.content, f.tags) AGAINST(#{query} IN BOOLEAN MODE)
+        ORDER BY MATCH(f.title, f.content, f.tags) AGAINST(#{query} IN BOOLEAN MODE) DESC
+        LIMIT #{limit}
+    </select>
+
+    <insert id="upsertFts">
+        INSERT INTO wiki_pages_fts (page_id, project_id, title, path, content, tags)
+        VALUES (#{pageId}, #{projectId}, #{title}, #{path}, #{content}, #{tags})
+        ON DUPLICATE KEY UPDATE
+            title   = VALUES(title),
+            path    = VALUES(path),
+            content = VALUES(content),
+            tags    = VALUES(tags)
+    </insert>
+
+    <delete id="deleteFtsByProjectId">
+        DELETE FROM wiki_pages_fts WHERE project_id = #{projectId}
+    </delete>
+
+    <delete id="deleteFtsByPageId">
+        DELETE FROM wiki_pages_fts WHERE page_id = #{pageId}
+    </delete>
+
+    <!-- ==================== Embedding Status ==================== -->
+
+    <update id="updateEmbeddingStatus">
+        UPDATE wiki_pages SET embedding_status = #{status}, embedding_model = #{model}
+        WHERE id = #{pageId}
+    </update>
+
+    <update id="updateEmbedding">
+        UPDATE wiki_pages SET embedding = #{embedding}, embedding_status = #{status}, embedding_model = #{model}
+        WHERE id = #{pageId}
+    </update>
+
+    <select id="selectPendingEmbeddingPages" resultMap="WikiPageMap">
+        SELECT <include refid="allColumns"/>
+        FROM wiki_pages
+        WHERE project_id = #{projectId} AND embedding_status = 'none' AND status = 'active'
+        LIMIT #{limit}
+    </select>
+
+    <select id="selectContentForEmbedding" resultMap="WikiPageMap">
+        SELECT <include refid="allColumns"/>
+        FROM wiki_pages
+        WHERE project_id = #{projectId} AND path IN
+        <foreach collection="paths" item="p" open="(" separator="," close=")">
+            #{p}
+        </foreach>
+    </select>
+
+</mapper>

@@ -1,4 +1,4 @@
-package waliapi.xiaofuge.cn.domain.security.adapter.port;
+package waliapi.xiaofuge.cn.domain.security.adapter.repository;
 
 import waliapi.xiaofuge.cn.domain.security.model.entity.SecurityBuiltinRuleEntity;
 import waliapi.xiaofuge.cn.domain.security.model.entity.SecurityCustomRuleEntity;

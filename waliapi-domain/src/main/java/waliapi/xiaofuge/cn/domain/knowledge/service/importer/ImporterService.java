@@ -1,7 +1,7 @@
 package waliapi.xiaofuge.cn.domain.knowledge.service.importer;
 
 import lombok.extern.slf4j.Slf4j;
-import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IKbRepository;
+import waliapi.xiaofuge.cn.domain.knowledge.adapter.repository.IKbRepository;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IEmbedderService;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IImporterService;
 import waliapi.xiaofuge.cn.domain.knowledge.service.ITextSplitter;

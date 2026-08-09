@@ -5,7 +5,7 @@ import com.alibaba.fastjson.JSON;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import waliapi.xiaofuge.cn.api.dto.*;
-import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IKbRepository;
+import waliapi.xiaofuge.cn.domain.knowledge.adapter.repository.IKbRepository;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.KbChunkEntity;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.KbDocumentEntity;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.KbKnowledgeBaseEntity;

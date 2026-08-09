@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="waliapi.xiaofuge.cn.infrastructure.dao.IWikiSourceDao">
+
+    <resultMap id="WikiSourceMap" type="waliapi.xiaofuge.cn.infrastructure.dao.po.WikiSourcePO">
+        <id column="id" property="id"/>
+        <result column="project_id" property="projectId"/>
+        <result column="source_type" property="sourceType"/>
+        <result column="filename" property="filename"/>
+        <result column="file_path" property="filePath"/>
+        <result column="source_url" property="sourceUrl"/>
+        <result column="content_hash" property="contentHash"/>
+        <result column="file_size" property="fileSize"/>
+        <result column="status" property="status"/>
+        <result column="page_count" property="pageCount"/>
+        <result column="error_message" property="errorMessage"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="ingested_at" property="ingestedAt"/>
+        <result column="content" property="content"/>
+    </resultMap>
+
+    <sql id="allColumns">
+        id, project_id, source_type, filename, file_path, source_url, content_hash, file_size,
+        status, page_count, error_message, created_at, ingested_at, content
+    </sql>
+
+    <insert id="insert" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.WikiSourcePO">
+        INSERT INTO wiki_sources (id, project_id, source_type, filename, file_path, source_url, content_hash, file_size,
+                                 status, page_count, error_message, created_at, ingested_at, content)
+        VALUES (#{id}, #{projectId}, #{sourceType}, #{filename}, #{filePath}, #{sourceUrl}, #{contentHash}, #{fileSize},
+                #{status}, #{pageCount}, #{errorMessage}, #{createdAt}, #{ingestedAt}, #{content})
+    </insert>
+
+    <select id="selectByProjectId" parameterType="java.lang.String" resultMap="WikiSourceMap">
+        SELECT <include refid="allColumns"/>
+        FROM wiki_sources
+        WHERE project_id = #{projectId}
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectById" parameterType="java.lang.String" resultMap="WikiSourceMap">
+        SELECT <include refid="allColumns"/>
+        FROM wiki_sources
+        WHERE id = #{id}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE wiki_sources
+        SET status        = #{status},
+            page_count    = #{pageCount},
+            error_message = #{errorMessage},
+            ingested_at   = CASE WHEN #{status} = 'ready' THEN NOW() ELSE ingested_at END
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.String">
+        DELETE FROM wiki_sources WHERE id = #{id}
+    </delete>
+
+    <select id="countByProjectIdAndStatus" resultType="int">
+        SELECT COUNT(*) FROM wiki_sources WHERE project_id = #{projectId} AND status = #{status}
+    </select>
+
+</mapper>

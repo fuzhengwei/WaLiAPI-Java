@@ -1,4 +1,4 @@
-package waliapi.xiaofuge.cn.domain.channel.adapter.port;
+package waliapi.xiaofuge.cn.domain.channel.adapter.repository;
 
 import waliapi.xiaofuge.cn.domain.channel.model.entity.ApiKeyEntity;
 import waliapi.xiaofuge.cn.domain.channel.model.entity.ApiKeyStatsEntity;

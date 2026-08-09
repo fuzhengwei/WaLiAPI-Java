@@ -5,10 +5,10 @@ import org.springframework.stereotype.Service;
 import waliapi.xiaofuge.cn.api.IDashboardService;
 import waliapi.xiaofuge.cn.api.dto.DashboardStatsDTO;
 import waliapi.xiaofuge.cn.api.dto.RequestLogDTO;
-import waliapi.xiaofuge.cn.domain.log.adapter.port.ILogRepository;
+import waliapi.xiaofuge.cn.domain.log.adapter.repository.ILogRepository;
 import waliapi.xiaofuge.cn.domain.log.model.entity.LogStatsEntity;
 import waliapi.xiaofuge.cn.domain.log.model.entity.RequestLogEntity;
-import waliapi.xiaofuge.cn.domain.stats.adapter.port.IStatsRepository;
+import waliapi.xiaofuge.cn.domain.stats.adapter.repository.IStatsRepository;
 
 import java.util.List;
 import java.util.stream.Collectors;

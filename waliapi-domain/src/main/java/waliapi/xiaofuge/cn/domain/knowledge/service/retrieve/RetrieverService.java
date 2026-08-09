@@ -2,11 +2,14 @@ package waliapi.xiaofuge.cn.domain.knowledge.service.retrieve;
 import waliapi.xiaofuge.cn.domain.knowledge.service.IRetrieverService;
 
 import lombok.extern.slf4j.Slf4j;
-import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedder;
-import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IKbRepository;
+import waliapi.xiaofuge.cn.domain.knowledge.adapter.port.IEmbedderPort;
+import waliapi.xiaofuge.cn.domain.knowledge.adapter.repository.IKbRepository;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.KbChunkEntity;
 import waliapi.xiaofuge.cn.domain.knowledge.model.entity.SearchResultEntity;
+import waliapi.xiaofuge.cn.domain.knowledge.service.IIndexService;
 
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -17,11 +20,13 @@ import java.util.stream.Collectors;
 public class RetrieverService implements IRetrieverService {
 
     private final IKbRepository kbRepository;
-    private final IEmbedder embedder;
+    private final IEmbedderPort embedder;
+    private final IIndexService indexService;
 
-    public RetrieverService(IKbRepository kbRepository, IEmbedder embedder) {
+    public RetrieverService(IKbRepository kbRepository, IEmbedderPort embedder, IIndexService indexService) {
         this.kbRepository = kbRepository;
         this.embedder = embedder;
+        this.indexService = indexService;
     }
 
     /**
@@ -36,6 +41,21 @@ public class RetrieverService implements IRetrieverService {
     public List<SearchResultEntity> search(String kbId, float[] queryEmbedding, int topK) {
         log.info("向量搜索: kbId={}, topK={}", kbId, topK);
 
+        // 优先使用 HNSW 索引搜索（性能优势明显）
+        try {
+            Map<String, String> indexMeta = kbRepository.findIndexMetaByKbId(kbId);
+            if (indexMeta != null && "ready".equals(indexMeta.get("status"))) {
+                List<SearchResultEntity> indexResults = indexService.searchWithIndex(kbId, queryEmbedding, topK);
+                if (!indexResults.isEmpty()) {
+                    log.info("HNSW 索引搜索命中: kbId={}, results={}", kbId, indexResults.size());
+                    return indexResults;
+                }
+            }
+        } catch (Exception e) {
+            log.warn("HNSW 索引搜索失败，回退全量扫描: {}", e.getMessage());
+        }
+
+        // 回退：全量扫描
         List<KbChunkEntity> chunks = kbRepository.findChunkByKbId(kbId);
         if (chunks.isEmpty()) {
             return List.of();
@@ -101,16 +121,18 @@ public class RetrieverService implements IRetrieverService {
             return List.of();
         }
 
-        // FULLTEXT 不返回分数，用 1.0 作为基准 score
-        return chunks.stream().map(chunk -> SearchResultEntity.builder()
-                .chunkId(chunk.getId())
-                .docId(chunk.getDocId())
-                .filename(extractFilename(chunk))
-                .content(chunk.getContent())
-                .score(1.0f)
-                .metadata(parseMetadata(chunk.getMetadata()))
-                .build()
-        ).collect(Collectors.toList());
+        // 基于 BM25 相关性估算分数：利用内容长度和查询词命中位置
+        return chunks.stream().map(chunk -> {
+            float score = computeKeywordScore(query, chunk.getContent());
+            return SearchResultEntity.builder()
+                    .chunkId(chunk.getId())
+                    .docId(chunk.getDocId())
+                    .filename(extractFilename(chunk))
+                    .content(chunk.getContent())
+                    .score(score)
+                    .metadata(parseMetadata(chunk.getMetadata()))
+                    .build();
+        }).collect(Collectors.toList());
     }
 
     /**
@@ -293,28 +315,26 @@ public class RetrieverService implements IRetrieverService {
 
     /**
      * 反序列化嵌入向量（BLOB → float[]）
+     * 使用小端序（LITTLE_ENDIAN），与 IndexService.deserializeVector / KbServiceCase.serializeEmbedding 保持一致
      */
     private float[] deserializeEmbedding(byte[] blob) {
         if (blob == null || blob.length == 0) {
             return null;
         }
 
-        // 假设 BLOB 存储的是 4 字节 float 的二进制数据
-        // 实际序列化方式由 Infrastructure 层决定
         int floatCount = blob.length / 4;
         float[] result = new float[floatCount];
+        ByteBuffer buffer = ByteBuffer.wrap(blob);
+        buffer.order(ByteOrder.LITTLE_ENDIAN);
         for (int i = 0; i < floatCount; i++) {
-            int bits = ((blob[i * 4] & 0xFF)) |
-                    ((blob[i * 4 + 1] & 0xFF) << 8) |
-                    ((blob[i * 4 + 2] & 0xFF) << 16) |
-                    ((blob[i * 4 + 3] & 0xFF) << 24);
-            result[i] = Float.intBitsToFloat(bits);
+            result[i] = buffer.getFloat();
         }
         return result;
     }
 
     /**
      * 归一化分数到 0-1 范围
+     * 当只有一个结果时（range=0），给该结果赋 1.0 分数
      */
     private void normalizeScores(List<SearchResultEntity> results) {
         if (results.isEmpty()) {
@@ -327,7 +347,58 @@ public class RetrieverService implements IRetrieverService {
             for (SearchResultEntity r : results) {
                 r.setScore((r.getScore() - minScore) / range);
             }
+        } else {
+            // range=0 时所有分数相同，统一赋 1.0
+            for (SearchResultEntity r : results) {
+                r.setScore(1.0f);
+            }
         }
+    }
+
+    /**
+     * 计算关键词相关性分数（简化 BM25 估算）
+     * 基于查询词在内容中的命中次数、命中位置（标题/开头权重更高）
+     */
+    private float computeKeywordScore(String query, String content) {
+        if (query == null || content == null || content.isEmpty()) {
+            return 0.5f;
+        }
+        String lowerContent = content.toLowerCase();
+        String lowerQuery = query.toLowerCase();
+        int hits = 0;
+        int earlyHits = 0;
+
+        // 英文整词匹配
+        String[] words = lowerQuery.split("\\s+");
+        for (String word : words) {
+            if (word.length() < 2) continue;
+            int idx = lowerContent.indexOf(word);
+            while (idx >= 0) {
+                hits++;
+                if (idx < 200) earlyHits++;
+                idx = lowerContent.indexOf(word, idx + word.length());
+            }
+        }
+
+        // CJK bigram 匹配
+        for (int i = 0; i < lowerQuery.length() - 1; i++) {
+            char c1 = lowerQuery.charAt(i);
+            char c2 = lowerQuery.charAt(i + 1);
+            if (isCjkChar(c1) && isCjkChar(c2)) {
+                String bigram = "" + c1 + c2;
+                int idx = lowerContent.indexOf(bigram);
+                while (idx >= 0) {
+                    hits++;
+                    if (idx < 200) earlyHits++;
+                    idx = lowerContent.indexOf(bigram, idx + 2);
+                }
+            }
+        }
+
+        if (hits == 0) return 0.3f;
+        // 命中次数 + 早期命中加权
+        float score = Math.min(1.0f, 0.4f + hits * 0.08f + earlyHits * 0.05f);
+        return score;
     }
 
     /**

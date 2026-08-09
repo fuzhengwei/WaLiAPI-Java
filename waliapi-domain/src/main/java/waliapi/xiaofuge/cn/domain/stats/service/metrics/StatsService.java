@@ -4,7 +4,7 @@ package waliapi.xiaofuge.cn.domain.stats.service.metrics;
 import lombok.extern.slf4j.Slf4j;
 import waliapi.xiaofuge.cn.domain.log.model.entity.LogStatsEntity;
 import waliapi.xiaofuge.cn.domain.stats.service.IStatsService;
-import waliapi.xiaofuge.cn.domain.stats.adapter.port.IStatsRepository;
+import waliapi.xiaofuge.cn.domain.stats.adapter.repository.IStatsRepository;
 import waliapi.xiaofuge.cn.domain.stats.model.valobj.DashboardStatsVO;
 /**
  * @author xiaofuge bugstack.cn @小傅哥

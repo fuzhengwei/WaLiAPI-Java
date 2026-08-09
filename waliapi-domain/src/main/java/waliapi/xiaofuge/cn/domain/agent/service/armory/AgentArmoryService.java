@@ -7,7 +7,7 @@ import com.google.common.collect.ImmutableList;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import lombok.extern.slf4j.Slf4j;
-import waliapi.xiaofuge.cn.domain.agent.adapter.port.IAgentRepository;
+import waliapi.xiaofuge.cn.domain.agent.adapter.repository.IAgentRepository;
 import waliapi.xiaofuge.cn.domain.agent.model.entity.AgentConfigEntity;
 import waliapi.xiaofuge.cn.domain.agent.model.entity.AgentRegisterEntity;
 import waliapi.xiaofuge.cn.domain.agent.service.IAgentArmoryService;

@@ -6,7 +6,7 @@ import waliapi.xiaofuge.cn.api.IAgentService;
 import waliapi.xiaofuge.cn.api.dto.AgentChatRequestDTO;
 import waliapi.xiaofuge.cn.api.dto.AgentChatResponseDTO;
 import waliapi.xiaofuge.cn.api.dto.AgentConfigDTO;
-import waliapi.xiaofuge.cn.domain.agent.adapter.port.IAgentRepository;
+import waliapi.xiaofuge.cn.domain.agent.adapter.repository.IAgentRepository;
 import waliapi.xiaofuge.cn.domain.agent.model.entity.AgentConfigEntity;
 import waliapi.xiaofuge.cn.domain.agent.service.IAgentArmoryService;
 import waliapi.xiaofuge.cn.domain.agent.service.IAgentChatService;

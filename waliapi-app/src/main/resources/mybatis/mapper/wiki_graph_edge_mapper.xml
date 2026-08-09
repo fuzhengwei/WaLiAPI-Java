@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="waliapi.xiaofuge.cn.infrastructure.dao.IWikiGraphEdgeDao">
+
+    <resultMap id="WikiGraphEdgeMap" type="waliapi.xiaofuge.cn.infrastructure.dao.po.WikiGraphEdgePO">
+        <id column="id" property="id"/>
+        <result column="project_id" property="projectId"/>
+        <result column="source_page" property="sourcePage"/>
+        <result column="target_page" property="targetPage"/>
+        <result column="edge_type" property="edgeType"/>
+        <result column="weight" property="weight"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <sql id="allColumns">
+        id, project_id, source_page, target_page, edge_type, weight, created_at
+    </sql>
+
+    <insert id="insert" parameterType="waliapi.xiaofuge.cn.infrastructure.dao.po.WikiGraphEdgePO">
+        INSERT INTO wiki_graph_edges (id, project_id, source_page, target_page, edge_type, weight, created_at)
+        VALUES (#{id}, #{projectId}, #{sourcePage}, #{targetPage}, #{edgeType}, #{weight}, #{createdAt})
+    </insert>
+
+    <insert id="insertBatch" parameterType="java.util.List">
+        INSERT INTO wiki_graph_edges (id, project_id, source_page, target_page, edge_type, weight, created_at)
+        VALUES
+        <foreach collection="edges" item="e" separator=",">
+            (#{e.id}, #{e.projectId}, #{e.sourcePage}, #{e.targetPage}, #{e.edgeType}, #{e.weight}, #{e.createdAt})
+        </foreach>
+    </insert>
+
+    <delete id="deleteByProjectId" parameterType="java.lang.String">
+        DELETE FROM wiki_graph_edges WHERE project_id = #{projectId}
+    </delete>
+
+    <delete id="deleteByProjectIdAndSourcePage">
+        DELETE FROM wiki_graph_edges WHERE project_id = #{projectId} AND source_page = #{sourcePage}
+    </delete>
+
+    <delete id="deleteByProjectIdAndEdgeType">
+        DELETE FROM wiki_graph_edges WHERE project_id = #{projectId} AND edge_type = #{edgeType}
+    </delete>
+
+    <select id="selectByProjectId" parameterType="java.lang.String" resultMap="WikiGraphEdgeMap">
+        SELECT <include refid="allColumns"/>
+        FROM wiki_graph_edges
+        WHERE project_id = #{projectId}
+    </select>
+
+    <select id="selectByProjectIdAndEdgeType" resultMap="WikiGraphEdgeMap">
+        SELECT <include refid="allColumns"/>
+        FROM wiki_graph_edges
+        WHERE project_id = #{projectId} AND edge_type = #{edgeType}
+    </select>
+
+    <select id="selectNeighbors" resultMap="WikiGraphEdgeMap">
+        SELECT <include refid="allColumns"/>
+        FROM wiki_graph_edges
+        WHERE project_id = #{projectId}
+          AND (source_page = #{pagePath} OR target_page = #{pagePath})
+    </select>
+
+</mapper>
