@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>WaLiAPI · 管理后台登录</title>
+<link rel="stylesheet" href="css/variables.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
+  background:var(--background-gradient);
+  color:var(--foreground);
+  -webkit-font-smoothing:antialiased;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ===== 动态背景 ===== */
+.bg-decor{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg-blob{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(80px);
+  opacity:.35;
+  animation:float 14s ease-in-out infinite;
+}
+.bg-blob.b1{width:460px;height:460px;background:radial-gradient(circle,#3478f6,transparent 70%);top:-120px;left:-100px;animation-delay:0s}
+.bg-blob.b2{width:380px;height:380px;background:radial-gradient(circle,#7c3aed,transparent 70%);bottom:-80px;right:-60px;animation-delay:-5s}
+.bg-blob.b3{width:300px;height:300px;background:radial-gradient(circle,#0891b2,transparent 70%);top:50%;right:20%;animation-delay:-9s;opacity:.2}
+[data-theme="dark"] .bg-blob{opacity:.18}
+
+@keyframes float{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(30px,-30px) scale(1.05)}
+  66%{transform:translate(-20px,20px) scale(.97)}
+}
+
+/* ===== 登录卡片 ===== */
+.login-card{
+  position:relative;
+  z-index:1;
+  width:420px;
+  max-width:calc(100vw - 32px);
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--rs-2xl);
+  box-shadow:var(--shadow-xl);
+  padding:40px 36px;
+  animation:cardIn .5s cubic-bezier(.16,1,.3,1);
+}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(24px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* ===== Logo 区 ===== */
+.login-logo{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:28px;
+}
+.login-logo-icon{
+  width:48px;height:48px;
+  border-radius:var(--rs-lg);
+  background:linear-gradient(135deg,#3478f6,#2f6fed);
+  color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:22px;
+  box-shadow:var(--shadow-primary);
+  flex-shrink:0;
+}
+.login-logo-text h1{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.login-logo-text p{font-size:12px;color:var(--muted-foreground);margin-top:4px}
+
+/* ===== 表单 ===== */
+.form-group{margin-bottom:20px}
+.form-label{
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  color:var(--foreground);
+  margin-bottom:8px;
+  letter-spacing:.01em;
+}
+.form-input-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+.form-input-icon{
+  position:absolute;
+  left:14px;
+  width:18px;height:18px;
+  color:var(--muted-foreground);
+  pointer-events:none;
+  display:flex;
+  align-items:center;
+}
+.form-input-icon svg{width:18px;height:18px}
+.form-input{
+  width:100%;
+  padding:12px 14px 12px 42px;
+  border:1.5px solid var(--border-strong);
+  border-radius:var(--rs-lg);
+  font-size:14px;
+  color:var(--foreground);
+  background:var(--card);
+  transition:border-color .2s,box-shadow .2s;
+  outline:none;
+}
+.form-input::placeholder{color:var(--muted-foreground);opacity:.7}
+.form-input:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px var(--primary-ll);
+}
+[data-theme="dark"] .form-input{background:var(--muted)}
+
+/* 密码切换按钮 */
+.pwd-toggle{
+  position:absolute;
+  right:12px;
+  width:28px;height:28px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted-foreground);
+  border-radius:var(--rs-sm);
+  transition:color .2s,background .2s;
+}
+.pwd-toggle:hover{color:var(--primary);background:var(--primary-ll)}
+.pwd-toggle svg{width:16px;height:16px}
+
+/* ===== 登录按钮 ===== */
+.btn-login{
+  width:100%;
+  padding:13px;
+  border:none;
+  border-radius:var(--rs-lg);
+  background:linear-gradient(135deg,#3478f6,#2f6fed);
+  color:#fff;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:.02em;
+  cursor:pointer;
+  transition:transform .15s,box-shadow .2s,opacity .2s;
+  box-shadow:var(--shadow-primary);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:4px;
+}
+.btn-login:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(47,111,237,.3)}
+.btn-login:active{transform:translateY(0)}
+.btn-login:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn-login .spinner{
+  width:16px;height:16px;
+  border:2px solid rgba(255,255,255,.3);
+  border-top-color:#fff;
+  border-radius:50%;
+  animation:spin .6s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== 测试账号提示 ===== */
+.test-account{
+  margin-top:20px;
+  padding:12px 14px;
+  background:var(--primary-ll);
+  border:1px dashed rgba(47,111,237,.25);
+  border-radius:var(--rs-lg);
+  font-size:12px;
+  color:var(--muted-foreground);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+  transition:background .2s;
+}
+.test-account:hover{background:rgba(47,111,237,.15)}
+.test-account svg{width:16px;height:16px;color:var(--primary);flex-shrink:0}
+.test-account strong{color:var(--foreground);font-weight:600}
+
+/* ===== 错误提示 ===== */
+.error-msg{
+  margin-top:16px;
+  padding:10px 14px;
+  background:var(--destructive-l);
+  border:1px solid rgba(220,76,100,.2);
+  border-radius:var(--rs-lg);
+  font-size:13px;
+  color:var(--destructive);
+  display:none;
+  align-items:center;
+  gap:8px;
+  animation:shake .3s ease;
+}
+.error-msg.show{display:flex}
+.error-msg svg{width:16px;height:16px;flex-shrink:0}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-6px)}
+  75%{transform:translateX(6px)}
+}
+
+/* ===== 页脚 ===== */
+.login-footer{
+  margin-top:24px;
+  text-align:center;
+  font-size:12px;
+  color:var(--muted-foreground);
+}
+.login-footer a{color:var(--primary);text-decoration:none}
+
+/* ===== 主题切换 ===== */
+.theme-btn{
+  position:fixed;
+  top:20px;right:20px;
+  width:38px;height:38px;
+  border-radius:var(--rs-full);
+  background:var(--card);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-md);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted-foreground);
+  cursor:pointer;
+  transition:color .2s,border-color .2s;
+  z-index:10;
+}
+.theme-btn:hover{color:var(--primary);border-color:rgba(47,111,237,.3)}
+.theme-btn svg{width:16px;height:16px}
+
+/* ===== 响应式 ===== */
+@media(max-width:480px){
+  .login-card{padding:32px 24px;border-radius:var(--rs-xl)}
+  .login-logo-icon{width:42px;height:42px;font-size:19px}
+  .login-logo-text h1{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- 动态背景 -->
+<div class="bg-decor">
+  <div class="bg-blob b1"></div>
+  <div class="bg-blob b2"></div>
+  <div class="bg-blob b3"></div>
+</div>
+
+<!-- 主题切换 -->
+<button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="切换主题"></button>
+
+<!-- 登录卡片 -->
+<div class="login-card">
+  <div class="login-logo">
+    <div class="login-logo-icon">W</div>
+    <div class="login-logo-text">
+      <h1>WaLiAPI</h1>
+      <p>AI 网关 · 管理后台</p>
+    </div>
+  </div>
+
+  <form id="loginForm" onsubmit="return doLogin(event)">
+    <div class="form-group">
+      <label class="form-label" for="username">用户名</label>
+      <div class="form-input-wrap">
+        <span class="form-input-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+        <input type="text" id="username" class="form-input" placeholder="请输入用户名" autocomplete="username" value="">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="password">密码</label>
+      <div class="form-input-wrap">
+        <span class="form-input-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </span>
+        <input type="password" id="password" class="form-input" placeholder="请输入密码" autocomplete="current-password" value="">
+        <button type="button" class="pwd-toggle" onclick="togglePwd()" id="pwdToggleBtn">
+          <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-login" id="loginBtn">
+      <span id="btnText">登 录</span>
+    </button>
+
+    <div class="error-msg" id="errorMsg">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span id="errorText">用户名或密码错误</span>
+    </div>
+  </form>
+
+  <!-- 测试账号 -->
+  <div class="test-account" onclick="fillTestAccount()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg>
+    <span>点击使用测试账号登录：<strong>admin / admin</strong></span>
+  </div>
+
+  <div class="login-footer">
+    <p>WaLiAPI-Java v1.0 · <a href="https://bugstack.cn" target="_blank">bugstack.cn</a></p>
+  </div>
+</div>
+
+<script>
+// 主题
+function initTheme(){
+  const saved=localStorage.getItem('waliapi-theme')||'light';
+  document.documentElement.setAttribute('data-theme',saved);
+  updateThemeBtn();
+}
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme')||'light';
+  const next=cur==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('waliapi-theme',next);
+  updateThemeBtn();
+}
+function updateThemeBtn(){
+  const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  const btn=document.getElementById('themeBtn');
+  if(btn)btn.innerHTML=dark
+    ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>'
+    :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
+}
+
+// 密码显隐
+function togglePwd(){
+  const inp=document.getElementById('password');
+  const icon=document.getElementById('eyeIcon');
+  if(inp.type==='password'){
+    inp.type='text';
+    icon.innerHTML='<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+  }else{
+    inp.type='password';
+    icon.innerHTML='<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+  }
+}
+
+// 填充测试账号
+function fillTestAccount(){
+  document.getElementById('username').value='admin';
+  document.getElementById('password').value='admin';
+  // 添加一个微动画反馈
+  const card=document.querySelector('.login-card');
+  card.style.animation='none';
+  void card.offsetWidth;
+  card.style.animation='cardIn .3s ease';
+}
+
+// 登录
+async function doLogin(e){
+  e.preventDefault();
+  const username=document.getElementById('username').value.trim();
+  const password=document.getElementById('password').value.trim();
+  const btn=document.getElementById('loginBtn');
+  const btnText=document.getElementById('btnText');
+  const errorMsg=document.getElementById('errorMsg');
+  const errorText=document.getElementById('errorText');
+
+  if(!username||!password){
+    errorText.textContent='请输入用户名和密码';
+    errorMsg.classList.add('show');
+    return false;
+  }
+
+  // loading
+  btn.disabled=true;
+  btnText.innerHTML='<span class="spinner"></span> 登录中...';
+  errorMsg.classList.remove('show');
+
+  try{
+    const res=await fetch('/api/v1/login',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({username,password})
+    });
+    const data=await res.json();
+
+    if(res.ok&&data.code==='0000'){
+      btnText.innerHTML='✓ 登录成功';
+      btn.style.background='linear-gradient(135deg,#1f8f5f,#17805a)';
+      setTimeout(()=>{
+        window.location.href='/';
+      },500);
+    }else{
+      errorText.textContent=data.info||'用户名或密码错误';
+      errorMsg.classList.add('show');
+      btn.disabled=false;
+      btnText.textContent='登 录';
+    }
+  }catch(err){
+    errorText.textContent='网络错误，请稍后重试';
+    errorMsg.classList.add('show');
+    btn.disabled=false;
+    btnText.textContent='登 录';
+  }
+
+  return false;
+}
+
+// 回车键提交
+document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'){
+    doLogin(e);
+  }
+});
+
+// 初始化
+initTheme();
+document.getElementById('username').focus();
+</script>
+</body>
+</html>
