@@ -71,7 +71,7 @@ function pgWiki(){
           </div>`:''}
           ${w.currentProjectId&&w.currentTab==='sources'?`<button class="btn btn-secondary btn-sm" onclick="showWikiSourceModal()">${I.plus}添加来源</button>`:''}
         </div>
-        <div class="kb-panel-body">
+        <div class="kb-panel-body" id="wiki-main-content">
           ${w.currentProjectId?renderWikiContent():emptyState('选择 Wiki 项目','从左侧选择或创建新项目')}
         </div>
         ${w.currentProjectId&&w.currentTab==='chat'?`<div class="kb-chat-footer">
@@ -147,7 +147,7 @@ function renderWikiContent(){
     const results=w.searchResults||[];
     if(!results.length)return emptyState('无搜索结果','尝试更换关键词');
     const wikiHlQuery=(w._lastSearchQuery||'').trim();
-    return results.map((r,i)=>{const snippet=(r.content||r.snippet||'').substring(0,300);const fullLen=(r.content||'').length;
+    return results.map((r,i)=>{const snippet=(r.snippet||r.content||'').substring(0,300);const fullLen=(r.snippet||r.content||'').length;
       return`<div class="kb-search-result">
       <div class="kb-search-result-header">
         <div style="display:flex;gap:6px;align-items:center">
@@ -420,12 +420,15 @@ async function loadWikiConv(projectId){
 }
 
 function updateWikiContent(){
-  const el=document.querySelector('.kb-panel-body');
-  if(el&&state.activeTab==='wiki')el.innerHTML=renderWikiContent();
+  if(state.activeTab!=='wiki')return;
+  const el=document.getElementById('wiki-main-content');
+  if(el)el.innerHTML=renderWikiContent();
 }
 
 function updateWikiChatMessages(){
-  const el=document.querySelector('.kb-chat-messages');
+  const container=document.querySelector('.page-container[data-page="wiki"]');
+  if(!container)return;
+  const el=container.querySelector('.kb-chat-messages');
   if(!el)return;
   const convs=state.data.wikiData.conv||[];
   if(!convs.length){
@@ -467,8 +470,8 @@ function renderWikiChatMessages(convs){
 function scrollWikiChatToBottom(){
   requestAnimationFrame(()=>{
     requestAnimationFrame(()=>{
-      const panel=document.querySelector('.kb-panel-body');
-      const msgs=document.querySelector('.kb-chat-messages');
+      const panel=document.getElementById('wiki-main-content');
+      const msgs=document.querySelector('.page-container[data-page="wiki"] .kb-chat-messages');
       if(panel)panel.scrollTop=panel.scrollHeight;
       if(msgs)msgs.scrollTop=msgs.scrollHeight;
       setTimeout(()=>{if(panel)panel.scrollTop=panel.scrollHeight},100);
