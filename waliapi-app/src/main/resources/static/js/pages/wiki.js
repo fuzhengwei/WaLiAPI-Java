@@ -200,66 +200,32 @@ function renderWikiContent(){
     if(!g)return emptyState('图谱数据加载中','点击下方按钮加载或重建图谱');
     const nodes=g.nodes||[];
     const edges=g.edges||[];
-    const stats=g.stats||{};
-    // 简易图谱可视化：列表展示 + 统计
-    let html=`<div style="padding:16px 20px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-        <div>
-          <div style="font-weight:700;font-size:15px">图谱统计</div>
-          <div style="font-size:12px;color:var(--muted-foreground);margin-top:4px">${nodes.length} 节点 · ${edges.length} 边 · ${stats.communities||0} 社区</div>
+    if(!nodes.length)return emptyState('暂无图谱数据','添加来源并摄入后将自动生成图谱');
+    // 统计信息栏 + Canvas 力导向动画图
+    const edgeTypes={};
+    edges.forEach(e=>{const t=e.edgeType||e.type||'unknown';edgeTypes[t]=(edgeTypes[t]||0)+1;});
+    const typeColors={'wikilink':'#3b82f6','tag_share':'#10b981','same_type':'#f59e0b','reference':'#8b5cf6','unknown':'#6b7280'};
+    let legendHtml='';
+    for(const[t,c]of Object.entries(edgeTypes)){legendHtml+=`<div class="kb-graph-legend-item"><span class="kb-graph-legend-dot" style="background:${typeColors[t]||'#6b7280'}"></span><span>${esc(t)}</span><span class="kb-graph-legend-count">${c}</span></div>`;}
+    return `<div class="kb-graph-wrap">
+      <div class="kb-graph-toolbar">
+        <div class="kb-graph-stats">
+          <span class="kb-graph-stat"><strong>${nodes.length}</strong> 节点</span>
+          <span class="kb-graph-stat"><strong>${edges.length}</strong> 边</span>
+          <span class="kb-graph-stat"><strong>${Object.keys(edgeTypes).length}</strong> 类型</span>
         </div>
-        <div style="display:flex;gap:8px">
+        <div class="kb-graph-legend">${legendHtml}</div>
+        <div class="kb-graph-actions">
           <button class="btn btn-secondary btn-sm" onclick="loadWikiGraph('${w.currentProjectId}')">🔄 刷新</button>
-          <button class="btn btn-secondary btn-sm" onclick="rebuildWikiGraph('${w.currentProjectId}')">🔧 重建图谱</button>
+          <button class="btn btn-secondary btn-sm" onclick="rebuildWikiGraph('${w.currentProjectId}')">🔧 重建</button>
+          <button class="btn btn-ghost btn-sm" onclick="resetGraphLayout()" title="重置布局">⚡ 重排</button>
         </div>
-      </div>`;
-
-      // 边类型统计
-      if(stats.edgeTypes){
-        html+=`<div style="margin-bottom:16px">
-          <div style="font-size:13px;font-weight:600;margin-bottom:8px">边类型分布</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">`;
-        for(const[type,count]of Object.entries(stats.edgeTypes)){
-          html+=`<span class="badge badge-slate">${esc(type)}: ${count}</span>`;
-        }
-        html+=`</div></div>`;
-      }
-
-      // 连接最多的节点 (Top 10)
-      const sorted=[...nodes].sort((a,b)=>(b.linkCount||0)-(a.linkCount||0)).slice(0,15);
-      html+=`<div style="margin-bottom:16px">
-        <div style="font-size:13px;font-weight:600;margin-bottom:8px">连接最多的页面 (Top 15)</div>
-        <div class="kb-doc-list">`;
-      sorted.forEach((n,i)=>{
-        html+=`<div class="kb-doc-item" style="cursor:pointer" onclick="viewWikiPage('${esc(n.id||n.path||'')}')">
-          <div class="kb-doc-item-header">
-            <div class="kb-doc-item-info">
-              <span class="badge badge-blue" style="margin-right:6px">#${i+1}</span>
-              <span style="font-weight:600;font-size:13px">${esc(n.label||n.id||'')}</span>
-            </div>
-            <span class="badge badge-slate">${n.linkCount||0} 连接</span>
-          </div>
-        </div>`;
-      });
-      html+=`</div></div>`;
-
-      // 边列表 (Top 20)
-      const topEdges=edges.slice(0,20);
-      html+=`<div>
-        <div style="font-size:13px;font-weight:600;margin-bottom:8px">边关系 (前20条)</div>
-        <div style="display:flex;flex-direction:column;gap:4px">`;
-      topEdges.forEach(e=>{
-        html+=`<div style="display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--slate);border-radius:var(--rs);font-size:12px">
-          <span style="font-weight:600">${esc(e.source||e.from||'')}</span>
-          <span class="badge badge-blue" style="font-size:10px">${esc(e.edgeType||e.type||'')}</span>
-          <span style="color:var(--muted-foreground)">→</span>
-          <span style="font-weight:600">${esc(e.target||e.to||'')}</span>
-        </div>`;
-      });
-      html+=`</div>`;
-      if(edges.length>20)html+=`<div style="text-align:center;color:var(--muted-foreground);font-size:12px;margin-top:8px">还有 ${edges.length-20} 条边未展示</div>`;
-      html+=`</div></div>`;
-    return html;
+      </div>
+      <div class="kb-graph-container">
+        <canvas id="wikiGraphCanvas"></canvas>
+        <div class="kb-graph-tooltip" id="wikiGraphTooltip" style="display:none"></div>
+      </div>
+    </div>`;
   }
   if(w.currentTab==='tags'){
     const tags=w.tags||[];
@@ -284,10 +250,12 @@ function renderWikiContent(){
 function switchWikiTab(tab){
   const w=state.data.wikiData;
   w.currentTab=tab;
+  // 停止上一个 tab 的动画
+  if(w._graphAnim){cancelAnimationFrame(w._graphAnim);w._graphAnim=null;}
   if(w.currentProjectId){
     if(tab==='sources'&&!w.sources)loadWikiSources(w.currentProjectId);
     if(tab==='tags'&&!w.tags)loadWikiTags(w.currentProjectId);
-    if(tab==='graph'&&!w.graphData)loadWikiGraph(w.currentProjectId);
+    if(tab==='graph')loadWikiGraph(w.currentProjectId);
   }
   updatePage('wiki');
 }
@@ -387,7 +355,11 @@ async function loadWikiGraph(projectId){
   }else{
     state.data.wikiData.graphData=r;
   }
-  if(state.activeTab==='wiki'&&state.data.wikiData.currentTab==='graph')updatePage('wiki');
+  if(state.activeTab==='wiki'&&state.data.wikiData.currentTab==='graph'){
+    updatePage('wiki');
+    // 启动 Canvas 力导向动画
+    if(r&&!r.__error&&r.nodes&&r.nodes.length)initWikiGraphCanvas(r);
+  }
 }
 
 // 重建图谱
@@ -428,11 +400,13 @@ async function loadWikiProjects(){
 
 async function selectWikiProject(id){
   const w=state.data.wikiData;
+  if(w._graphAnim){cancelAnimationFrame(w._graphAnim);w._graphAnim=null;}
   w.currentProjectId=id;
   w.searchResults=null;
   await Promise.all([loadWikiPages(id),loadWikiConv(id)]);
   if(w.currentTab==='sources')await loadWikiSources(id);
   if(w.currentTab==='tags')await loadWikiTags(id);
+  if(w.currentTab==='graph')loadWikiGraph(id);
   updatePage('wiki');
 }
 
@@ -714,4 +688,279 @@ async function clearWikiConv(projectId){
   const r=await wikiFetch('/projects/'+projectId+'/conversations',{method:'DELETE'});
   if(r.__error){toast(r.msg||'清空失败','error');return}
   toast('对话已清空');state.data.wikiData.conv=[];updateWikiChatMessages();
+}
+
+// ==================== Wiki 图谱 Canvas 力导向动画 ====================
+function initWikiGraphCanvas(gData){
+  const w=state.data.wikiData;
+  if(w._graphAnim){cancelAnimationFrame(w._graphAnim);w._graphAnim=null;}
+  const canvas=document.getElementById('wikiGraphCanvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const tooltip=document.getElementById('wikiGraphTooltip');
+  const dpr=window.devicePixelRatio||1;
+
+  function resize(){
+    const rect=canvas.parentElement.getBoundingClientRect();
+    canvas.width=rect.width*dpr;
+    canvas.height=rect.height*dpr;
+    canvas.style.width=rect.width+'px';
+    canvas.style.height=rect.height+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();
+
+  const nodes=(gData.nodes||[]).map(n=>({
+    id:n.id||n.path||'',
+    label:n.label||n.id||n.path||'',
+    type:n.nodeType||'note',
+    linkCount:n.linkCount||0,
+    x:0,y:0,vx:0,vy:0,
+    radius:0,
+    color:'#3b82f6',
+  }));
+  const nodeMap={};nodes.forEach(n=>nodeMap[n.id]=n);
+  const edges=(gData.edges||[]).map(e=>({
+    source:nodeMap[e.source||e.from],
+    target:nodeMap[e.target||e.to],
+    type:e.edgeType||e.type||'unknown',
+    weight:e.weight||1,
+  })).filter(e=>e.source&&e.target);
+
+  // 节点类型/边类型颜色
+  const typeColors={'wikilink':'#3b82f6','tag_share':'#10b981','same_type':'#f59e0b','reference':'#8b5cf6','unknown':'#6b7280'};
+  const nodeTypeColors={'note':'#3b82f6','doc':'#10b981','guide':'#f59e0b','api':'#8b5cf6','concept':'#ec4899','default':'#6b7280'};
+  // 按边类型为节点着色
+  const nodeEdgeTypes={};
+  edges.forEach(e=>{
+    const st=nodeEdgeTypes[e.source.id]||{};
+    st[e.type]=(st[e.type]||0)+1;
+    nodeEdgeTypes[e.source.id]=st;
+    const tt=nodeEdgeTypes[e.target.id]||{};
+    tt[e.type]=(tt[e.type]||0)+1;
+    nodeEdgeTypes[e.target.id]=tt;
+  });
+  nodes.forEach(n=>{
+    const ets=nodeEdgeTypes[n.id];
+    if(ets){const top=Object.entries(ets).sort((a,b)=>b[1]-a[1])[0];n.color=typeColors[top[0]]||nodeTypeColors['default'];}
+    else n.color=nodeTypeColors[n.type]||nodeTypeColors['default'];
+  });
+
+  // 初始圆形布局
+  const cx=canvas.width/(2*dpr),cy=canvas.height/(2*dpr);
+  const R=Math.min(cx,cy)*0.7;
+  nodes.forEach((n,i)=>{
+    const a=(i/nodes.length)*Math.PI*2;
+    n.x=cx+Math.cos(a)*R+(Math.random()-0.5)*20;
+    n.y=cy+Math.sin(a)*R+(Math.random()-0.5)*20;
+    n.vx=0;n.vy=0;
+  });
+
+  // 节点半径：基于连接数
+  const maxLinks=Math.max(...nodes.map(n=>n.linkCount),1);
+  nodes.forEach(n=>{n.radius=6+((n.linkCount/maxLinks)*16);});
+
+  // 交互状态
+  let hoverNode=null,dragNode=null,mouseX=0,mouseY=0;
+  let isMouseDown=false,dragOffX=0,dragOffY=0;
+
+  function getNodeAt(x,y){
+    for(let i=nodes.length-1;i>=0;i--){
+      const n=nodes[i];
+      const dx=x-n.x,dy=y-n.y;
+      if(dx*dx+dy*dy<=n.radius*n.radius)return n;
+    }
+    return null;
+  }
+
+  canvas.onmousemove=function(e){
+    const rect=canvas.getBoundingClientRect();
+    mouseX=e.clientX-rect.left;
+    mouseY=e.clientY-rect.top;
+    if(dragNode){
+      dragNode.x=mouseX-dragOffX;
+      dragNode.y=mouseY-dragOffY;
+      dragNode.vx=0;dragNode.vy=0;
+      return;
+    }
+    hoverNode=getNodeAt(mouseX,mouseY);
+    canvas.style.cursor=hoverNode?'pointer':'default';
+    if(hoverNode){
+      const neighborIds=new Set();
+      edges.forEach(ed=>{
+        if(ed.source===hoverNode)neighborIds.add(ed.target.id);
+        if(ed.target===hoverNode)neighborIds.add(ed.source.id);
+      });
+      const edgeTypesOfNode=new Set();
+      edges.forEach(ed=>{
+        if(ed.source===hoverNode||ed.target===hoverNode)edgeTypesOfNode.add(ed.type);
+      });
+      tooltip.innerHTML=`<div class="kb-graph-tip-title">${esc(hoverNode.label)}</div>
+        <div class="kb-graph-tip-meta">${hoverNode.type} · ${hoverNode.linkCount} 连接</div>`;
+      tooltip.style.display='block';
+      const tr=canvas.getBoundingClientRect();
+      let tx=mouseX+12,ty=mouseY+12;
+      if(tx+200>tr.width)tx=mouseX-200-12;
+      tooltip.style.left=tx+'px';
+      tooltip.style.top=ty+'px';
+    }else{
+      tooltip.style.display='none';
+    }
+  };
+
+  canvas.onmousedown=function(e){
+    const rect=canvas.getBoundingClientRect();
+    const x=e.clientX-rect.left,y=e.clientY-rect.top;
+    const n=getNodeAt(x,y);
+    if(n){dragNode=n;dragOffX=x-n.x;dragOffY=y-n.y;isMouseDown=true;canvas.style.cursor='grabbing';}
+  };
+  canvas.onmouseup=function(){
+    if(dragNode&&!isMouseDown)return;
+    if(dragNode&&hoverNode&&dragNode!==hoverNode){
+      // 双击查看页面
+    }
+    dragNode=null;isMouseDown=false;canvas.style.cursor=hoverNode?'pointer':'default';
+  };
+  canvas.onmouseleave=function(){dragNode=null;isMouseDown=false;hoverNode=null;tooltip.style.display='none';canvas.style.cursor='default';};
+
+  canvas.ondblclick=function(e){
+    const rect=canvas.getBoundingClientRect();
+    const x=e.clientX-rect.left,y=e.clientY-rect.top;
+    const n=getNodeAt(x,y);
+    if(n&&w.currentProjectId){
+      // 尝试查看页面
+      if(typeof viewWikiPage==='function')viewWikiPage(n.id);
+    }
+  };
+
+  // 力导向模拟参数
+  const REPULSION=800;
+  const ATTRACTION=0.04;
+  const CENTER_FORCE=0.003;
+  const DAMPING=0.85;
+  const MAX_SPEED=8;
+  const edgeColorMap={'wikilink':'rgba(59,130,246,0.35)','tag_share':'rgba(16,185,129,0.3)','same_type':'rgba(245,158,11,0.25)','reference':'rgba(139,92,246,0.3)','unknown':'rgba(107,114,128,0.2)'};
+
+  let frame=0;
+  function animate(){
+    frame++;
+    const W=canvas.width/dpr,H=canvas.height/dpr;
+    // 排斥力
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        const a=nodes[i],b=nodes[j];
+        let dx=b.x-a.x,dy=b.y-a.y;
+        let dist=Math.sqrt(dx*dx+dy*dy)||1;
+        const force=REPULSION/(dist*dist);
+        const fx=(dx/dist)*force,fy=(dy/dist)*force;
+        a.vx-=fx;a.vy-=fy;
+        b.vx+=fx;b.vy+=fy;
+      }
+    }
+    // 弹簧吸引力
+    edges.forEach(e=>{
+      const dx=e.target.x-e.source.x,dy=e.target.y-e.source.y;
+      const dist=Math.sqrt(dx*dx+dy*dy)||1;
+      const force=ATTRACTION*(dist-80)*e.weight;
+      const fx=(dx/dist)*force,fy=(dy/dist)*force;
+      e.source.vx+=fx;e.source.vy+=fy;
+      e.target.vx-=fx;e.target.vy-=fy;
+    });
+    // 中心引力 + 速度更新
+    nodes.forEach(n=>{
+      if(n===dragNode)return;
+      n.vx+=(cx-n.x)*CENTER_FORCE;
+      n.vy+=(cy-n.y)*CENTER_FORCE;
+      n.vx*=DAMPING;n.vy*=DAMPING;
+      const sp=Math.sqrt(n.vx*n.vx+n.vy*n.vy);
+      if(sp>MAX_SPEED){n.vx=(n.vx/sp)*MAX_SPEED;n.vy=(n.vy/sp)*MAX_SPEED;}
+      n.x+=n.vx;n.y+=n.vy;
+      // 边界
+      n.x=Math.max(n.radius+4,Math.min(W-n.radius-4,n.x));
+      n.y=Math.max(n.radius+4,Math.min(H-n.radius-4,n.y));
+    });
+
+    // 渲染
+    ctx.clearRect(0,0,W,H);
+
+    // 找 hover 邻居
+    const hoverNeighbors=new Set();
+    if(hoverNode){
+      hoverNeighbors.add(hoverNode.id);
+      edges.forEach(ed=>{
+        if(ed.source===hoverNode)hoverNeighbors.add(ed.target.id);
+        if(ed.target===hoverNode)hoverNeighbors.add(ed.source.id);
+      });
+    }
+
+    // 画边
+    edges.forEach(e=>{
+      const isHoverEdge=hoverNode&&(e.source===hoverNode||e.target===hoverNode);
+      const baseColor=edgeColorMap[e.type]||edgeColorMap['unknown'];
+      ctx.strokeStyle=isHoverEdge?baseColor.replace(/[\d.]+\)$/,'0.9)'):baseColor;
+      ctx.lineWidth=isHoverEdge?2.2:1.2;
+      ctx.beginPath();
+      ctx.moveTo(e.source.x,e.source.y);
+      ctx.lineTo(e.target.x,e.target.y);
+      ctx.stroke();
+      // hover 时在边中间显示类型
+      if(isHoverEdge){
+        const mx=(e.source.x+e.target.x)/2,my=(e.source.y+e.target.y)/2;
+        ctx.fillStyle='var(--foreground)';
+        ctx.font='10px system-ui';
+        ctx.textAlign='center';
+        ctx.fillText(e.type,mx,my-4);
+      }
+    });
+
+    // 画节点
+    nodes.forEach(n=>{
+      const isHover=hoverNode===n;
+      const isNeighbor=hoverNode&&hoverNeighbors.has(n.id)&&!isHover;
+      const alpha=hoverNode?(!hoverNeighbors.has(n.id)?0.2:1):1;
+      // 外发光
+      if(isHover){
+        ctx.beginPath();
+        ctx.arc(n.x,n.y,n.radius+6,0,Math.PI*2);
+        ctx.fillStyle=n.color+'20';
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(n.x,n.y,n.radius,0,Math.PI*2);
+      ctx.globalAlpha=alpha;
+      ctx.fillStyle=n.color;
+      ctx.fill();
+      // 边框
+      ctx.strokeStyle=isHover?'#fff':isNeighbor?n.color:'rgba(255,255,255,0.3)';
+      ctx.lineWidth=isHover?2.5:1;
+      ctx.stroke();
+      ctx.globalAlpha=1;
+      // 标签
+      if(n.radius>10||isHover||isNeighbor){
+        ctx.globalAlpha=hoverNode?alpha:0.85;
+        ctx.fillStyle='var(--foreground)';
+        ctx.font=(isHover?'bold ':'')+'11px system-ui';
+        ctx.textAlign='center';
+        const lbl=n.label.length>14?n.label.substring(0,13)+'…':n.label;
+        ctx.fillText(lbl,n.x,n.y+n.radius+14);
+        ctx.globalAlpha=1;
+      }
+    });
+
+    w._graphAnim=requestAnimationFrame(animate);
+  }
+  animate();
+
+  // resize 监听
+  const resizeObserver=new ResizeObserver(()=>{resize();cx=canvas.width/(2*dpr);cy=canvas.height/(2*dpr);});
+  resizeObserver.observe(canvas.parentElement);
+  w._graphResizeObserver=resizeObserver;
+}
+
+function resetGraphLayout(){
+  const w=state.data.wikiData;
+  if(w.graphData&&w.currentTab==='graph'){
+    w.graphData._resetFlag=Date.now();
+    initWikiGraphCanvas(w.graphData);
+  }
 }

@@ -243,9 +243,19 @@ public class WikiGraphService implements IWikiGraphService {
     }
 
     private String find(Map<String, String> parent, String x) {
-        while (!parent.getOrDefault(x, x).equals(x)) {
-            parent.put(x, parent.get(parent.get(x))); // path compression
-            x = parent.get(x);
+        String root = parent.getOrDefault(x, x);
+        if (root == null) {
+            root = x;
+            parent.put(x, x);
+        }
+        while (!root.equals(x)) {
+            String next = parent.get(root);
+            if (next == null) {
+                next = root;
+            }
+            parent.put(x, next); // path compression
+            x = root;
+            root = next;
         }
         return x;
     }
