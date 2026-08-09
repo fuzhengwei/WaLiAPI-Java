@@ -109,6 +109,10 @@ public class RagService implements IRagService {
                                          String chatModel, int topK, int maxRounds) {
         log.info("深度研究: kbId={}, query={}, maxRounds={}", kbId, query, maxRounds);
 
+        // 整体超时上限：5 分钟
+        long startTime = System.currentTimeMillis();
+        long maxTotalTimeMs = 5 * 60 * 1000L;
+
         List<SearchResultEntity> allResults = new ArrayList<>();
         List<ConversationMessage> history = new ArrayList<>();
         history.add(new ConversationMessage("user", query));
@@ -117,6 +121,11 @@ public class RagService implements IRagService {
         StringBuilder accumulatedAnswer = new StringBuilder();
 
         for (int round = 0; round < maxRounds; round++) {
+            // 超时检查
+            if (System.currentTimeMillis() - startTime > maxTotalTimeMs) {
+                log.warn("深度研究整体超时（{}ms），已完成 {} 轮，提前结束", maxTotalTimeMs, round);
+                break;
+            }
             log.info("深度研究 第{}轮, query={}", round + 1, currentQuery);
 
             float[] queryEmbedding = embedderService.embed(currentQuery, embeddingModel);
@@ -147,6 +156,11 @@ public class RagService implements IRagService {
 
                 if (round < maxRounds - 1) {
                     history.add(new ConversationMessage("assistant", answer));
+                    // 超时检查：如果已接近整体超时上限，不再生成追问
+                    if (System.currentTimeMillis() - startTime > maxTotalTimeMs - 30000) {
+                        log.info("接近整体超时上限，跳过后续追问");
+                        break;
+                    }
                     currentQuery = generateFollowUpQuery(query, answer, chatModel);
                     history.add(new ConversationMessage("user", currentQuery));
 

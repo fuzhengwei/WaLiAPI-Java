@@ -78,7 +78,7 @@
     <select id="sampleContents" resultType="java.lang.String">
         SELECT content FROM kb_chunks
         WHERE kb_id = #{kbId}
-        ORDER BY RAND()
+        ORDER BY id
         LIMIT #{limit}
     </select>
 

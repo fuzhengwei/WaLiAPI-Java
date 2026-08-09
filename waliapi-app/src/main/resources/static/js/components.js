@@ -35,6 +35,7 @@ const menus=[
   {section:'智能',items:[
     {id:'agents',label:'Agent 管理',icon:I.agents},
     {id:'knowledge',label:'知识库',icon:I.knowledge},
+    {id:'wiki',label:'Wiki',icon:I.wiki},
   ]},
   {section:'运维',items:[
     {id:'logs',label:'请求日志',icon:I.logs},
@@ -82,5 +83,9 @@ async function renderSidebarFooter(){
         <code>${esc(url)}</code>
       </div>
     </div>
+    <button class="btn btn-secondary" style="width:100%;margin-top:12px;padding:9px;font-size:13px" onclick="doLogout()">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;vertical-align:-2px"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      退出登录
+    </button>
   </div>`;
 }

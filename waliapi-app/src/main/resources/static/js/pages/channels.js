@@ -55,4 +55,4 @@ async function saveChannel(id){
 }
 async function delChannel(id){const r=await api('/channels/'+id,{method:'DELETE'});if(r.code==='0000'){toast('渠道已删除');loadChannels();loadDashboard()}else toast(r.info||'删除失败','error')}
 async function testChannel(id){toast('正在测试渠道连通性...','info');const r=await api('/channels/'+id+'/test',{method:'POST'});if(r.code==='0000')toast('渠道测试成功，连接正常');else toast(r.info||'测试失败','error')}
-async function toggleChannelStatus(id,status){const r=await api('/channels/'+id,{method:'PUT',body:JSON.stringify({status})});if(r.code==='0000'){toast(status===1?'渠道已启用':'渠道已禁用');loadChannels()}else toast(r.info||'操作失败','error')}
+async function toggleChannelStatus(id,status){const r=await api('/channels/'+id+'/status?status='+status,{method:'PATCH'});if(r.code==='0000'){toast(status===1?'渠道已启用':'渠道已禁用');loadChannels()}else toast(r.info||'操作失败','error')}

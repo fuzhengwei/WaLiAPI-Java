@@ -207,6 +207,21 @@
 .typing-dot:nth-child(3){animation-delay:.2s}
 @keyframes typingBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
 
+/* ===== Wiki Markdown render ===== */
+.wiki-md{font-size:14px;line-height:1.7}
+.wiki-md-p{margin:0 0 8px}
+.wiki-md-h2{font-size:18px;font-weight:700;margin:16px 0 8px;color:var(--foreground)}
+.wiki-md-h3{font-size:16px;font-weight:600;margin:14px 0 6px;color:var(--foreground)}
+.wiki-md-h4{font-size:14px;font-weight:600;margin:12px 0 4px;color:var(--foreground)}
+.wiki-md-code{background:#0f172a;color:#e2e8f0;padding:12px 16px;border-radius:var(--rs);font-size:12px;overflow-x:auto;margin:8px 0;font-family:'SF Mono',Monaco,monospace}
+.wiki-md-inline{background:var(--slate-l);padding:2px 6px;border-radius:var(--rs-xs);font-size:12px;font-family:'SF Mono',Monaco,monospace;border:1px solid var(--border)}
+.wiki-md-link{color:var(--primary);text-decoration:underline;cursor:pointer}
+.wiki-md-link:hover{opacity:.8}
+.wiki-md-ul{margin:4px 0 8px;padding-left:20px}
+.wiki-md-li{margin:2px 0;font-size:14px;line-height:1.6}
+.wiki-md strong{font-weight:700;color:var(--foreground)}
+.wiki-md em{font-style:italic}
+
 /* ===== Responsive ===== */
 @media(max-width:860px){
   .kb-layout{flex-direction:column;height:auto}
@@ -218,3 +233,67 @@
   .expand-grid{grid-template-columns:1fr}
   .chat-bubble{max-width:88%}
 }
+
+/* Markdown 渲染样式 */
+.md-content{line-height:1.7}
+.md-content .md-code-block{background:var(--slate-l);border:1px solid var(--border);border-radius:var(--rs);padding:14px 16px;margin:8px 0;overflow-x:auto;font-family:'SF Mono',Monaco,'Courier New',monospace;font-size:12px;line-height:1.5}
+.md-content .md-code-block code{background:none;padding:0;color:var(--foreground)}
+.md-content .md-code-inline{background:var(--slate-l);border:1px solid var(--border);border-radius:3px;padding:1px 5px;font-family:'SF Mono',Monaco,monospace;font-size:0.9em;color:var(--primary)}
+.md-content .md-h2{font-size:16px;font-weight:700;margin:12px 0 6px}
+.md-content .md-h3{font-size:15px;font-weight:700;margin:10px 0 4px}
+.md-content .md-h4{font-size:14px;font-weight:600;margin:8px 0 4px}
+.md-content strong{font-weight:700;color:var(--foreground)}
+.md-content em{font-style:italic}
+.md-content a{color:var(--primary);text-decoration:underline;text-underline-offset:2px}
+.md-content ul{margin:6px 0;padding-left:20px}
+.md-content ol{margin:6px 0;padding-left:24px}
+.md-content li{margin:2px 0}
+.md-content br+br{display:none}
+.md-content .md-table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
+.md-content .md-table th{background:var(--slate-l);font-weight:600;text-align:left;padding:8px 12px;border:1px solid var(--border)}
+.md-content .md-table td{padding:8px 12px;border:1px solid var(--border)}
+.md-content .md-table tr:nth-child(even){background:var(--slate)}
+.md-content .md-quote{border-left:3px solid var(--primary);padding:8px 16px;margin:8px 0;background:var(--slate);border-radius:0 var(--rs) var(--rs) 0;color:var(--muted-foreground);font-style:italic}
+.md-content .md-hr{border:none;border-top:1px solid var(--border);margin:12px 0}
+.md-content .md-img{max-width:100%;border-radius:var(--rs);margin:8px 0}
+.md-content .md-link{color:var(--primary);text-decoration:underline;text-underline-offset:2px}
+.md-content .md-p{margin:0 0 8px}
+.md-content mark{background:rgba(250,204,21,.25);padding:1px 3px;border-radius:2px}
+.md-content del{color:var(--muted-foreground);text-decoration:line-through}
+.md-content pre.lang-\w+{border-left:3px solid var(--primary)}
+.md-content kbd{background:var(--slate-l);border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;padding:1px 6px;font-size:11px;font-family:'SF Mono',Monaco,monospace}
+/* chat toolbar right */
+.chat-toolbar-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.chat-toolbar-right .btn-sm{font-size:12px;padding:4px 10px}
+/* wiki page detail view */
+.kb-doc-detail{display:flex;flex-direction:column;height:100%}
+.kb-doc-detail-header{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--slate)}
+.kb-doc-detail-body{flex:1;overflow-y:auto;padding:16px 20px}
+/* btn-sm utility */
+.btn-sm{font-size:12px;padding:4px 10px;gap:4px}
+/* chat message actions */
+.chat-msg-actions{margin-top:8px;padding-top:8px;border-top:1px solid var(--border);display:flex;gap:6px;opacity:0;transition:opacity .15s}
+.chat-bubble:hover .chat-msg-actions{opacity:1}
+/* search result highlight */
+mark{background:rgba(250,204,21,.25);padding:1px 3px;border-radius:2px;color:inherit}
+/* markdown editor toolbar */
+.md-toolbar{border:1px solid var(--border);border-radius:6px;padding:4px 6px;background:var(--card)}
+.md-toolbar .btn{font-family:monospace;font-size:11px}
+
+/* ==================== Wiki 图谱 Canvas ==================== */
+.kb-graph-wrap{display:flex;flex-direction:column;height:100%}
+.kb-graph-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border);flex-shrink:0;flex-wrap:wrap}
+.kb-graph-stats{display:flex;gap:12px;font-size:12px;color:var(--muted-foreground)}
+.kb-graph-stat strong{color:var(--foreground);font-size:14px;font-weight:700}
+.kb-graph-legend{display:flex;gap:8px;flex-wrap:wrap}
+.kb-graph-legend-item{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted-foreground);padding:2px 8px;background:var(--slate);border-radius:10px}
+.kb-graph-legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.kb-graph-legend-count{font-weight:600;color:var(--foreground)}
+.kb-graph-actions{display:flex;gap:6px;flex-shrink:0;align-items:center}
+.kb-graph-zoom-group{display:flex;gap:2px;margin-left:6px;padding-left:6px;border-left:1px solid var(--border)}
+.kb-graph-zoom-group .btn{padding:2px 8px;min-width:30px;font-size:14px;line-height:1}
+.kb-graph-container{flex:1;position:relative;overflow:hidden;min-height:400px;background:var(--slate)}
+#wikiGraphCanvas{display:block;width:100%;height:100%}
+.kb-graph-tooltip{position:absolute;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-size:12px;pointer-events:none;z-index:10;max-width:240px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.kb-graph-tip-title{font-weight:700;font-size:13px;margin-bottom:4px}
+.kb-graph-tip-meta{color:var(--muted-foreground);font-size:11px}
