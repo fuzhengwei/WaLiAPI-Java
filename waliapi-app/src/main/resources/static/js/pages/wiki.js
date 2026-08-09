@@ -201,6 +201,11 @@ function renderWikiContent(){
           <button class="btn btn-secondary btn-sm" onclick="loadWikiGraph('${w.currentProjectId}')">🔄 刷新</button>
           <button class="btn btn-secondary btn-sm" onclick="rebuildWikiGraph('${w.currentProjectId}')">🔧 重建</button>
           <button class="btn btn-ghost btn-sm" onclick="resetGraphLayout()" title="重置布局">⚡ 重排</button>
+          <span class="kb-graph-zoom-group">
+            <button class="btn btn-ghost btn-sm" onclick="wikiGraphZoom(1.2)" title="放大">➕</button>
+            <button class="btn btn-ghost btn-sm" onclick="wikiGraphZoom(0.8)" title="缩小">➖</button>
+            <button class="btn btn-ghost btn-sm" onclick="wikiGraphResetView()" title="复原">🎯</button>
+          </span>
         </div>
       </div>
       <div class="kb-graph-container">
@@ -765,8 +770,21 @@ function initWikiGraphCanvas(gData){
   // 交互状态
   let hoverNode=null,dragNode=null,mouseX=0,mouseY=0;
   let isMouseDown=false,dragOffX=0,dragOffY=0;
+  // 缩放与平移
+  let scale=1,panX=0,panY=0;
+  let isPanning=false,panStartX=0,panStartY=0,panStartPanX=0,panStartPanY=0;
+
+  // 坐标转换：屏幕坐标 → 逻辑坐标
+  function screenToWorld(sx,sy){
+    return {x:(sx-panX)/scale, y:(sy-panY)/scale};
+  }
+  // 坐标转换：逻辑坐标 → 屏幕坐标
+  function worldToScreen(wx,wy){
+    return {x:wx*scale+panX, y:wy*scale+panY};
+  }
 
   function getNodeAt(x,y){
+    // x,y 已经是逻辑坐标，节点半径也在逻辑坐标系
     for(let i=nodes.length-1;i>=0;i--){
       const n=nodes[i];
       const dx=x-n.x,dy=y-n.y;
@@ -775,28 +793,38 @@ function initWikiGraphCanvas(gData){
     return null;
   }
 
+  // 缩放（以鼠标位置为中心）
+  function applyZoom(deltaScale,cxScreen,cyScreen){
+    const oldScale=scale;
+    scale=Math.max(0.2,Math.min(5,scale*deltaScale));
+    if(scale===oldScale)return;
+    // 缩放后保持鼠标点对应的世界坐标不变
+    const wx=(cxScreen-panX)/oldScale;
+    const wy=(cyScreen-panY)/oldScale;
+    panX=cxScreen-wx*scale;
+    panY=cyScreen-wy*scale;
+  }
+
   canvas.onmousemove=function(e){
     const rect=canvas.getBoundingClientRect();
     mouseX=e.clientX-rect.left;
     mouseY=e.clientY-rect.top;
+    // 平移拖拽
+    if(isPanning){
+      panX=panStartPanX+(mouseX-panStartX);
+      panY=panStartPanY+(mouseY-panStartY);
+      return;
+    }
+    const w2=screenToWorld(mouseX,mouseY);
     if(dragNode){
-      dragNode.x=mouseX-dragOffX;
-      dragNode.y=mouseY-dragOffY;
+      dragNode.x=w2.x-dragOffX;
+      dragNode.y=w2.y-dragOffY;
       dragNode.vx=0;dragNode.vy=0;
       return;
     }
-    hoverNode=getNodeAt(mouseX,mouseY);
-    canvas.style.cursor=hoverNode?'pointer':'default';
+    hoverNode=getNodeAt(w2.x,w2.y);
+    canvas.style.cursor=hoverNode?'pointer':(isPanning?'grabbing':'grab');
     if(hoverNode){
-      const neighborIds=new Set();
-      edges.forEach(ed=>{
-        if(ed.source===hoverNode)neighborIds.add(ed.target.id);
-        if(ed.target===hoverNode)neighborIds.add(ed.source.id);
-      });
-      const edgeTypesOfNode=new Set();
-      edges.forEach(ed=>{
-        if(ed.source===hoverNode||ed.target===hoverNode)edgeTypesOfNode.add(ed.type);
-      });
       tooltip.innerHTML=`<div class="kb-graph-tip-title">${esc(hoverNode.label)}</div>
         <div class="kb-graph-tip-meta">${hoverNode.type} · ${hoverNode.linkCount} 连接</div>`;
       tooltip.style.display='block';
@@ -812,25 +840,42 @@ function initWikiGraphCanvas(gData){
 
   canvas.onmousedown=function(e){
     const rect=canvas.getBoundingClientRect();
-    const x=e.clientX-rect.left,y=e.clientY-rect.top;
-    const n=getNodeAt(x,y);
-    if(n){dragNode=n;dragOffX=x-n.x;dragOffY=y-n.y;isMouseDown=true;canvas.style.cursor='grabbing';}
+    const sx=e.clientX-rect.left,sy=e.clientY-rect.top;
+    const w2=screenToWorld(sx,sy);
+    const n=getNodeAt(w2.x,w2.y);
+    if(n){
+      dragNode=n;dragOffX=w2.x-n.x;dragOffY=w2.y-n.y;isMouseDown=true;canvas.style.cursor='grabbing';
+    }else{
+      // 点击空白区域 → 平移
+      isPanning=true;panStartX=sx;panStartY=sy;panStartPanX=panX;panStartPanY=panY;
+      canvas.style.cursor='grabbing';
+    }
   };
   canvas.onmouseup=function(){
     if(dragNode&&!isMouseDown)return;
     if(dragNode&&hoverNode&&dragNode!==hoverNode){
       // 双击查看页面
     }
-    dragNode=null;isMouseDown=false;canvas.style.cursor=hoverNode?'pointer':'default';
+    dragNode=null;isMouseDown=false;isPanning=false;
+    canvas.style.cursor=hoverNode?'pointer':'default';
   };
-  canvas.onmouseleave=function(){dragNode=null;isMouseDown=false;hoverNode=null;tooltip.style.display='none';canvas.style.cursor='default';};
+  canvas.onmouseleave=function(){dragNode=null;isMouseDown=false;isPanning=false;hoverNode=null;tooltip.style.display='none';canvas.style.cursor='default';};
+
+  // 滚轮缩放
+  canvas.onwheel=function(e){
+    e.preventDefault();
+    const rect=canvas.getBoundingClientRect();
+    const sx=e.clientX-rect.left,sy=e.clientY-rect.top;
+    const delta=e.deltaY<0?1.1:0.9;
+    applyZoom(delta,sx,sy);
+  };
 
   canvas.ondblclick=function(e){
     const rect=canvas.getBoundingClientRect();
-    const x=e.clientX-rect.left,y=e.clientY-rect.top;
-    const n=getNodeAt(x,y);
+    const sx=e.clientX-rect.left,sy=e.clientY-rect.top;
+    const w2=screenToWorld(sx,sy);
+    const n=getNodeAt(w2.x,w2.y);
     if(n&&w.currentProjectId){
-      // 尝试查看页面
       if(typeof viewWikiPage==='function')viewWikiPage(n.id);
     }
   };
@@ -885,6 +930,11 @@ function initWikiGraphCanvas(gData){
     // 渲染
     ctx.clearRect(0,0,W,H);
 
+    // 应用缩放变换
+    ctx.save();
+    ctx.translate(panX,panY);
+    ctx.scale(scale,scale);
+
     // 找 hover 邻居
     const hoverNeighbors=new Set();
     if(hoverNode){
@@ -900,7 +950,7 @@ function initWikiGraphCanvas(gData){
       const isHoverEdge=hoverNode&&(e.source===hoverNode||e.target===hoverNode);
       const baseColor=edgeColorMap[e.type]||edgeColorMap['unknown'];
       ctx.strokeStyle=isHoverEdge?baseColor.replace(/[\d.]+\)$/,'0.9)'):baseColor;
-      ctx.lineWidth=isHoverEdge?2.2:1.2;
+      ctx.lineWidth=(isHoverEdge?2.2:1.2)/scale;
       ctx.beginPath();
       ctx.moveTo(e.source.x,e.source.y);
       ctx.lineTo(e.target.x,e.target.y);
@@ -911,7 +961,7 @@ function initWikiGraphCanvas(gData){
         ctx.fillStyle='var(--foreground)';
         ctx.font='10px system-ui';
         ctx.textAlign='center';
-        ctx.fillText(e.type,mx,my-4);
+        ctx.fillText(e.type,mx,my-4/scale);
       }
     });
 
@@ -934,7 +984,7 @@ function initWikiGraphCanvas(gData){
       ctx.fill();
       // 边框
       ctx.strokeStyle=isHover?'#fff':isNeighbor?n.color:'rgba(255,255,255,0.3)';
-      ctx.lineWidth=isHover?2.5:1;
+      ctx.lineWidth=(isHover?2.5:1)/scale;
       ctx.stroke();
       ctx.globalAlpha=1;
       // 标签
@@ -949,9 +999,15 @@ function initWikiGraphCanvas(gData){
       }
     });
 
+    ctx.restore(); // 恢复变换
+
     w._graphAnim=requestAnimationFrame(animate);
   }
   animate();
+
+  // 暴露缩放/复原函数供按钮调用
+  w._graphZoom=applyZoom;
+  w._graphResetView=function(){scale=1;panX=0;panY=0;};
 
   // resize 监听
   const resizeObserver=new ResizeObserver(()=>{resize();cx=canvas.width/(2*dpr);cy=canvas.height/(2*dpr);});
@@ -965,4 +1021,21 @@ function resetGraphLayout(){
     w.graphData._resetFlag=Date.now();
     initWikiGraphCanvas(w.graphData);
   }
+}
+
+// 图谱缩放控制（按钮触发）
+function wikiGraphZoom(factor){
+  const canvas=document.getElementById('wikiGraphCanvas');
+  if(!canvas)return;
+  const rect=canvas.getBoundingClientRect();
+  const cx=rect.width/2,cy=rect.height/2;
+  // 通过自定义事件触发缩放，因为 applyZoom 在闭包内
+  const w=state.data.wikiData;
+  if(w._graphZoom){w._graphZoom(factor,cx,cy);}
+}
+
+// 图谱复原（重置缩放和平移）
+function wikiGraphResetView(){
+  const w=state.data.wikiData;
+  if(w._graphResetView){w._graphResetView();}
 }
