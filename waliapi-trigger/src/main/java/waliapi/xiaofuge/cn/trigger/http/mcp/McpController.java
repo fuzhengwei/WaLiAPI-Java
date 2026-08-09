@@ -92,7 +92,13 @@ public class McpController {
         info.put("name", "WaLiAPI MCP Server");
         info.put("version", "1.0.0");
         info.put("transport", "sse");
-        info.put("tools", List.of("ask_knowledge_base", "search_knowledge_base", "list_knowledge_bases"));
+        info.put("tools", List.of(
+                "ask_knowledge_base", "search_knowledge_base", "list_knowledge_bases",
+                "list_wiki_projects", "get_wiki_project", "create_wiki_project", "delete_wiki_project",
+                "list_wiki_pages", "get_wiki_page", "save_wiki_page", "delete_wiki_page",
+                "search_wiki", "ask_wiki", "get_wiki_tags", "get_wiki_graph",
+                "list_wiki_sources", "ingest_wiki_source", "add_wiki_source", "delete_wiki_source"
+        ));
         return info;
     }
 }
