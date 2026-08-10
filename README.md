@@ -271,7 +271,6 @@ docker-compose -f docker-compose-environment-aliyun.yml up -d
 ```bash
 # 手动导入建表 SQL
 mysql -u root -p < docs/dev-ops/mysql/sql/waliapi.sql
-mysql -u root -p waliapi < docs/dev-ops/mysql/sql/wiki_upgrade_v2.sql
 ```
 
 ### 第 3 步：修改配置
